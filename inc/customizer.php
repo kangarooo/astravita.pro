@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function astravita_defaults() {
 	return array(
 		'astravita_designed_home' => true,
-		'astravita_hero_kicker'   => __( 'Open ecosystem · Rīga', 'astravita' ),
+		'astravita_hero_kicker'   => __( 'Open ecosystem · Love starts between stars', 'astravita' ),
 		'astravita_hero_title'    => 'ASTRA VITA',
 		'astravita_hero_tagline'  => __( 'One ecosystem for a better life.', 'astravita' ),
 		'astravita_hero_text'     => __( 'Connected civic, tech, health and creative projects that share one identity while each keeps its own purpose.', 'astravita' ),
