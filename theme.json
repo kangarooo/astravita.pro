@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": { "contentSize": "760px", "wideSize": "1240px" },
+		"color": {
+			"palette": [
+				{ "slug": "ink", "name": "Night", "color": "#060915" },
+				{ "slug": "ink-2", "name": "Deep sky", "color": "#0b1126" },
+				{ "slug": "text", "name": "Starlight", "color": "#eef1fb" },
+				{ "slug": "muted", "name": "Haze", "color": "#9aa4c7" },
+				{ "slug": "red", "name": "Star red", "color": "#ff3348" },
+				{ "slug": "carmine", "name": "Latvian carmine", "color": "#9e3039" },
+				{ "slug": "gold", "name": "Gold", "color": "#f0c06a" },
+				{ "slug": "green", "name": "Life green", "color": "#41d99a" },
+				{ "slug": "violet", "name": "Aurora violet", "color": "#7c6cff" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{ "slug": "display", "name": "Unbounded", "fontFamily": "\"Unbounded\", system-ui, sans-serif" },
+				{ "slug": "body", "name": "Manrope", "fontFamily": "\"Manrope\", system-ui, sans-serif" }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "#060915", "text": "#eef1fb" },
+		"typography": { "fontFamily": "var(--wp--preset--font-family--body)" },
+		"elements": {
+			"heading": { "typography": { "fontFamily": "var(--wp--preset--font-family--display)" } },
+			"link": { "color": { "text": "#eef1fb" } }
+		}
+	}
+}
