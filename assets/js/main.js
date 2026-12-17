@@ -55,6 +55,7 @@
 	}, { passive: true });
 
 	/* ---------- Constellation starfield ---------- */
+	const skies = [];
 	class Sky {
 		constructor(canvas) {
 			this.c = canvas;
@@ -63,7 +64,13 @@
 			this.running = false;
 			this.mouse = { x: -9999, y: -9999 };
 			this.shooting = null;
+			this.mine = [];      // stars the visitor places
+			this.bursts = [];    // expanding rings
+			this.hearts = [];    // heart constellations
+			this.warp = 0;
+			skies.push(this);
 			this.resize();
+			if (canvas.hasAttribute('data-interactive')) this.interactive();
 			window.addEventListener('resize', () => this.resize());
 			canvas.parentElement.addEventListener('pointermove', e => {
 				const r = this.c.getBoundingClientRect();
@@ -73,6 +80,42 @@
 			if (reduce) { this.draw(0); return; }
 			new IntersectionObserver(([en]) => en.isIntersecting ? this.start() : this.stop()).observe(canvas);
 			document.addEventListener('visibilitychange', () => document.hidden ? this.stop() : this.start());
+		}
+		interactive() {
+			const host = this.c.parentElement;
+			const pos = e => { const r = this.c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+			const skip = e => e.target.closest('a,button,input,textarea,select,label,.hero-title,.hero-sub,.hero-tagline');
+			let clickTimer = null;
+			host.addEventListener('click', e => {
+				if (skip(e)) return;
+				const [x, y] = pos(e);
+				clearTimeout(clickTimer);
+				clickTimer = setTimeout(() => {   // wait: a double click makes a heart instead
+					this.mine.push({ x, y, t0: performance.now() });
+					if (this.mine.length > 24) this.mine.shift();
+					this.bursts.push({ x, y, t0: performance.now(), col: '240,192,106' });
+					host.classList.add('has-stars');
+					if (!this.running) this.draw(performance.now());
+				}, 230);
+			});
+			host.addEventListener('dblclick', e => {
+				if (skip(e)) return;
+				clearTimeout(clickTimer);
+				const [x, y] = pos(e);
+				const k = Math.min(this.w, this.h) / 120;
+				const pts = [];
+				for (let i = 0; i < 16; i++) {
+					const t = (i / 16) * Math.PI * 2;
+					pts.push([x + 16 * Math.pow(Math.sin(t), 3) * k * 0.55,
+						y - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * k * 0.55]);
+				}
+				this.hearts.push({ pts, t0: performance.now() });
+				if (this.hearts.length > 3) this.hearts.shift();
+				this.bursts.push({ x, y, t0: performance.now(), col: '255,51,72' });
+				host.classList.add('has-stars');
+				const note = host.querySelector('.love-note');
+				if (note) { note.classList.remove('show'); void note.offsetWidth; note.classList.add('show'); }
+			});
 		}
 		resize() {
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -154,6 +197,71 @@
 					}
 				}
 			}
+			// warp speed: stars stream out from the centre
+			if (this.warp > 0.01) {
+				const cx = w / 2, cy = h * 0.42;
+				ctx.lineWidth = 1.2;
+				for (const s of stars) {
+					const dx = s.x - cx, dy = s.y - cy, d = Math.hypot(dx, dy) || 1;
+					const v = this.warp * (6 + d * 0.06) * s.z;
+					s.x += dx / d * v; s.y += dy / d * v;
+					ctx.strokeStyle = `rgba(${s.col},${Math.min(1, this.warp * 1.2)})`;
+					ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - dx / d * v * 5, s.y - dy / d * v * 5); ctx.stroke();
+					if (s.x < 0 || s.x > w || s.y < 0 || s.y > h) { s.x = cx + (Math.random() - 0.5) * 80; s.y = cy + (Math.random() - 0.5) * 80; }
+				}
+				this.warp *= 0.965;
+			}
+			// the visitor's own constellation
+			const now = performance.now();
+			const mine = this.mine;
+			if (mine.length) {
+				ctx.lineWidth = 1.2;
+				for (let i = 1; i < mine.length; i++) {
+					const a = mine[i - 1], b = mine[i];
+					const k = Math.min(1, (now - b.t0) / 600);
+					const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+					g.addColorStop(0, 'rgba(240,192,106,.75)'); g.addColorStop(1, 'rgba(255,51,72,.75)');
+					ctx.strokeStyle = g;
+					ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke();
+				}
+				for (const m of mine) {
+					const p = 0.6 + 0.4 * Math.sin((now - m.t0) * 0.004);
+					const rg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 16);
+					rg.addColorStop(0, `rgba(255,244,214,${p})`); rg.addColorStop(1, 'rgba(255,180,80,0)');
+					ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(m.x, m.y, 16, 0, Math.PI * 2); ctx.fill();
+					ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(m.x, m.y, 2.2, 0, Math.PI * 2); ctx.fill();
+				}
+			}
+			// heart constellations (double click)
+			for (const hz of this.hearts) {
+				const k = Math.min(1, (now - hz.t0) / 1400);
+				const n = hz.pts.length, upto = k * n;
+				ctx.strokeStyle = 'rgba(255,90,110,.8)'; ctx.lineWidth = 1.4;
+				ctx.shadowColor = '#ff3348'; ctx.shadowBlur = 10;
+				ctx.beginPath();
+				for (let i = 0; i <= Math.floor(upto) && i <= n; i++) {
+					const [x, y] = hz.pts[i % n];
+					if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+				}
+				if (upto < n) {
+					const i = Math.floor(upto), f = upto - i, [x1, y1] = hz.pts[i % n], [x2, y2] = hz.pts[(i + 1) % n];
+					ctx.lineTo(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f);
+				}
+				ctx.stroke(); ctx.shadowBlur = 0;
+				hz.pts.forEach(([x, y], i) => {
+					if (i > upto) return;
+					const tw = 0.6 + 0.4 * Math.sin(now * 0.005 + i);
+					ctx.fillStyle = `rgba(255,236,240,${tw})`; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, Math.PI * 2); ctx.fill();
+				});
+			}
+			// bursts
+			this.bursts = this.bursts.filter(b => now - b.t0 < 900);
+			for (const b of this.bursts) {
+				const k = (now - b.t0) / 900;
+				ctx.strokeStyle = `rgba(${b.col},${1 - k})`; ctx.lineWidth = 1.5;
+				ctx.beginPath(); ctx.arc(b.x, b.y, 6 + k * 60, 0, Math.PI * 2); ctx.stroke();
+				ctx.beginPath(); ctx.arc(b.x, b.y, 3 + k * 28, 0, Math.PI * 2); ctx.stroke();
+			}
 			// shooting star
 			if (!reduce) {
 				if (!this.shooting && Math.random() < 0.004) {
@@ -173,6 +281,46 @@
 		}
 	}
 	$$('canvas[data-constellation]').forEach(c => new Sky(c));
+
+	/* ---------- Warp speed jump (links with data-warp) ---------- */
+	$$('[data-warp]').forEach(a => a.addEventListener('click', e => {
+		const target = $(a.getAttribute('href'));
+		if (!target || reduce) return;
+		e.preventDefault();
+		skies.forEach(s => { s.warp = 1; });
+		document.body.classList.add('warping');
+		setTimeout(() => {
+			document.body.classList.remove('warping');
+			target.scrollIntoView({ behavior: 'smooth' });
+		}, 650);
+	}));
+
+	/* ---------- Stardust cursor trail ---------- */
+	if (finePointer && !reduce) {
+		const dust = document.createElement('canvas');
+		dust.className = 'stardust'; dust.setAttribute('aria-hidden', 'true');
+		document.body.appendChild(dust);
+		const dc = dust.getContext('2d');
+		let parts = [], active = false;
+		const fit = () => { const dpr = Math.min(devicePixelRatio || 1, 2); dust.width = innerWidth * dpr; dust.height = innerHeight * dpr; dc.setTransform(dpr, 0, 0, dpr, 0, 0); };
+		fit(); window.addEventListener('resize', fit);
+		const cols = ['255,244,214', '240,192,106', '255,51,72', '108,200,255'];
+		window.addEventListener('pointermove', e => {
+			for (let i = 0; i < 2; i++) parts.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 1.2, vy: (Math.random() - .2) * 1.2, life: 1, r: Math.random() * 1.8 + .6, c: cols[(Math.random() * cols.length) | 0] });
+			if (parts.length > 160) parts = parts.slice(-160);
+			if (!active) { active = true; requestAnimationFrame(tick); }
+		}, { passive: true });
+		function tick() {
+			dc.clearRect(0, 0, innerWidth, innerHeight);
+			parts = parts.filter(p => (p.life -= 0.022) > 0);
+			for (const p of parts) {
+				p.x += p.vx; p.y += p.vy; p.vy += 0.02;
+				dc.fillStyle = `rgba(${p.c},${p.life})`;
+				dc.beginPath(); dc.arc(p.x, p.y, p.r * p.life + .2, 0, Math.PI * 2); dc.fill();
+			}
+			if (parts.length) requestAnimationFrame(tick); else active = false;
+		}
+	}
 
 	/* ---------- Scroll reveal ---------- */
 	const revealIO = new IntersectionObserver(entries => {

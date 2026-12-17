@@ -20,7 +20,7 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 
 <section class="hero hero--logo" aria-labelledby="hero-title">
 	<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-	<canvas class="sky" data-constellation aria-hidden="true"></canvas>
+	<canvas class="sky" data-constellation data-interactive aria-hidden="true"></canvas>
 	<canvas class="rain" data-rain aria-hidden="true"></canvas>
 	<div class="horizon" aria-hidden="true"></div>
 
@@ -35,7 +35,7 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 		<p class="hero-tagline grad"><?php echo esc_html( astravita_opt( 'astravita_hero_tagline' ) ); ?></p>
 		<p class="hero-sub"><?php echo esc_html( astravita_opt( 'astravita_hero_text' ) ); ?></p>
 		<div class="btn-row">
-			<a class="btn magnetic" href="#projects"><?php esc_html_e( 'Explore the ecosystem', 'astravita' ); ?> <span class="arrow">→</span></a>
+			<a class="btn magnetic" href="#projects" data-warp><?php esc_html_e( 'Explore the ecosystem', 'astravita' ); ?> <span class="arrow">→</span></a>
 			<a class="btn btn--ghost magnetic" href="#get-involved"><?php esc_html_e( 'Get involved', 'astravita' ); ?></a>
 		</div>
 		<?php if ( $astravita_triad ) : ?>
@@ -46,6 +46,8 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 			</p>
 		<?php endif; ?>
 	</div>
+	<p class="sky-hint" aria-hidden="true"><?php esc_html_e( 'Click the sky to place your star · double-click for love', 'astravita' ); ?></p>
+	<p class="love-note" aria-hidden="true"><?php esc_html_e( 'Love starts between stars', 'astravita' ); ?></p>
 	<a class="scroll-cue" href="#about" aria-label="<?php esc_attr_e( 'Scroll down', 'astravita' ); ?>"></a>
 </section>
 
@@ -123,6 +125,7 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 
 <section class="seasons" id="how" data-seasons>
 	<div class="seasons-sticky">
+		<div class="borealis" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 		<div class="wrap seasons-grid">
 			<div class="seasons-sky" aria-hidden="true">
 				<div class="dial">

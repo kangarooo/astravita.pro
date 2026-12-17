@@ -158,20 +158,3 @@ function astravita_marquee_words() {
 		)
 	);
 }
-
-/**
- * Sister sites shown in the footer.
- *
- * @return array label => url
- */
-function astravita_network_links() {
-	return apply_filters(
-		'astravita_network_links',
-		array(
-			'latvijai.lv'         => 'https://latvijai.lv',
-			'virusstop.org'       => 'https://virusstop.org',
-			'scam.astravita.pro'  => 'https://scam.astravita.pro',
-			'phone.astravita.pro' => 'https://phone.astravita.pro',
-		)
-	);
-}

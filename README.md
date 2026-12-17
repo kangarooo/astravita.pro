@@ -20,6 +20,10 @@ Regenerate the SVGs with `python3 tools/gen_logo.py` (geometry is in the script)
 ## Effects
 - **Animated logo hero**: the infinity loop draws itself, then a light runs along it; Auseklis draws in gold and fills red with a pulsing halo; the four dippers appear star by star and slowly turn around Auseklis, like the sky around the pole star. The logo tilts with the mouse. A glowing planet horizon sits under the chrome ASTRA VITA title, with digital rain of Latvian letters (Ā Č Ē Ģ Š Ž …) at the sides.
 - **Seasons section**: as you scroll, the Big Dipper turns around Auseklis from Pavasaris to Ziema, and each season lights one step: Idea, Project, Team, Real result.
+- **Place your own stars**: click the hero sky to add stars; each new star links to the last one, so visitors draw their own constellation. **Double-click** draws a heart constellation and shows "Love starts between stars".
+- **Warp jump**: "Explore the ecosystem" sends the star field into warp speed before flying down to the projects.
+- **Stardust trail** follows the cursor (mouse only).
+- **Aurora borealis** curtains wave over the seasons section.
 - **Ornament band**: a moving jostiņa of small Auseklis stars.
 - **Hero starfield** (canvas): twinkling, drifting stars in brand colours, parallax on mouse, constellation lines that link stars around the cursor, shooting stars. Pauses when off-screen or the tab is hidden.
 - **Aurora** blobs, film grain, cursor glow.
@@ -46,6 +50,6 @@ Appearance → Customize → **Astra Vita**:
 
 Appearance → Menus: *Primary* and *Footer*. Appearance → Widgets: **Newsletter** — put the Hostinger Reach subscription block here; it shows under “Get involved”.
 
-Project list, pillars, steps, principles, marquee words and footer network links are in `inc/data.php` (or filter them, e.g. `astravita_projects`, from a child theme).
+Project list, pillars, steps, principles and marquee words are in `inc/data.php` (or filter them, e.g. `astravita_projects`, from a child theme).
 
 Pages built with Elementor render full width without the theme's page header. Template **Full width (no title)** is also available.

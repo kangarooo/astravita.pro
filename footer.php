@@ -44,15 +44,6 @@ $astravita_socials = array_filter(
 			</div>
 
 			<div>
-				<h4><?php esc_html_e( 'Network', 'astravita' ); ?></h4>
-				<ul>
-					<?php foreach ( astravita_network_links() as $astravita_label => $astravita_url ) : ?>
-						<li><a href="<?php echo esc_url( $astravita_url ); ?>"><?php echo esc_html( $astravita_label ); ?></a></li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-
-			<div>
 				<h4><?php esc_html_e( 'Contact', 'astravita' ); ?></h4>
 				<ul>
 					<?php if ( $astravita_email ) : ?>
