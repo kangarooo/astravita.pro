@@ -24,6 +24,7 @@
 		lastY = y;
 		scrubText();
 		stepsProgress();
+		seasonsProgress();
 		ticking = false;
 	};
 	window.addEventListener('scroll', () => {
@@ -323,6 +324,68 @@
 
 	/* ---------- Back to top ---------- */
 	$$('.to-top').forEach(b => b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })));
+
+
+	/* ---------- Digital rain with Latvian letters (hero sides) ---------- */
+	$$('canvas[data-rain]').forEach(c => {
+		if (reduce) return;
+		const ctx = c.getContext('2d');
+		const chars = 'ĀČĒĢĪĶĻŅŠŪŽ01◇✦↑ΛΥЖ'.split('');
+		let cols = [], fs = 14, w = 0, h = 0, run = false, last = 0;
+		const size = () => {
+			const r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+			w = r.width; h = r.height; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			fs = w < 700 ? 11 : 14;
+			cols = Array.from({ length: Math.ceil(w / (fs * 1.6)) }, () => ({ y: Math.random() * -h, v: 0.6 + Math.random() * 1.4 }));
+		};
+		size(); window.addEventListener('resize', size);
+		const frame = t => {
+			if (!run) return;
+			requestAnimationFrame(frame);
+			if (t - last < 50) return; last = t;
+			ctx.fillStyle = 'rgba(6,9,21,.16)'; ctx.fillRect(0, 0, w, h);
+			ctx.font = `${fs}px ui-monospace, monospace`;
+			cols.forEach((col, i) => {
+				const x = i * fs * 1.6;
+				if (x > w * 0.27 && x < w * 0.73) return;           // keep the centre clean
+				ctx.fillStyle = Math.random() < 0.06 ? '#d9fff0' : 'rgba(65,217,154,.75)';
+				ctx.fillText(chars[(Math.random() * chars.length) | 0], x, col.y);
+				col.y += fs * col.v;
+				if (col.y > h + 20) col.y = Math.random() * -200;
+			});
+		};
+		new IntersectionObserver(([en]) => { run = en.isIntersecting; if (run) requestAnimationFrame(frame); }).observe(c);
+	});
+
+	/* ---------- Logo parallax ---------- */
+	const plx = $('[data-parallax]');
+	if (plx && finePointer && !reduce) {
+		plx.closest('section').addEventListener('pointermove', e => {
+			const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+			plx.style.setProperty('--pry', (x * 14) + 'deg');
+			plx.style.setProperty('--prx', (-y * 10) + 'deg');
+		});
+	}
+
+	/* ---------- Seasons: the Great Dipper turns around the pole star ---------- */
+	const seasons = $('[data-seasons]');
+	function seasonsProgress() {
+		if (!seasons) return;
+		const r = seasons.getBoundingClientRect();
+		const total = r.height - innerHeight;
+		const k = reduce ? 0 : Math.min(1, Math.max(0, -r.top / total));
+		const steps = $$('.season-step', seasons);
+		const n = steps.length;
+		// spring (top) -> summer (left) -> autumn (bottom) -> winter (right): counter-clockwise
+		const angle = 90 - k * 90 * (n - 1);
+		const dd = $('.dial-dipper', seasons);
+		if (dd) dd.setAttribute('transform', `rotate(${angle.toFixed(2)})`);
+		seasons.style.setProperty('--deg', (k * 90 * (n - 1) + 20) + 'deg');
+		seasons.style.setProperty('--sp', k.toFixed(3));
+		const idx = Math.min(n - 1, Math.round(k * (n - 1)));
+		steps.forEach((s, i) => s.classList.toggle('on', i === idx));
+		$$('.season-name', seasons).forEach((s, i) => s.classList.toggle('on', i === idx % 4));
+	}
 
 	onScroll();
 })();

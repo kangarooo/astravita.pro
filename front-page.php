@@ -18,16 +18,20 @@ $astravita_triad    = array_values( array_filter( array_map( 'trim', explode( ',
 $astravita_title    = astravita_opt( 'astravita_hero_title' );
 ?>
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--logo" aria-labelledby="hero-title">
 	<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 	<canvas class="sky" data-constellation aria-hidden="true"></canvas>
+	<canvas class="rain" data-rain aria-hidden="true"></canvas>
+	<div class="horizon" aria-hidden="true"></div>
 
 	<div class="wrap hero-inner">
-		<span class="kicker" style="opacity:0;animation:fadeUp 1s var(--ease) .1s forwards"><?php echo esc_html( astravita_opt( 'astravita_hero_kicker' ) ); ?></span>
+		<div class="hero-logo" data-parallax aria-hidden="true"><?php echo astravita_svg( 'mark' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
+		<span class="kicker hero-kicker"><?php echo esc_html( astravita_opt( 'astravita_hero_kicker' ) ); ?></span>
 		<h1 class="hero-title" id="hero-title">
 			<span class="screen-reader-text"><?php echo esc_html( $astravita_title ); ?></span>
 			<?php echo astravita_split_chars( $astravita_title ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped per char. ?>
 		</h1>
+		<p class="hero-pro" aria-hidden="true"><i></i>pro<i></i></p>
 		<p class="hero-tagline grad"><?php echo esc_html( astravita_opt( 'astravita_hero_tagline' ) ); ?></p>
 		<p class="hero-sub"><?php echo esc_html( astravita_opt( 'astravita_hero_text' ) ); ?></p>
 		<div class="btn-row">
@@ -54,6 +58,8 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 		<?php endfor; ?>
 	</div>
 </div>
+
+<div class="ornament" aria-hidden="true"></div>
 
 <section class="section" id="about">
 	<div class="wrap">
@@ -115,22 +121,38 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 	</div>
 </section>
 
-<section class="section" id="how">
-	<div class="wrap">
-		<div class="reveal" style="max-width:760px">
-			<span class="kicker"><?php esc_html_e( 'How it connects', 'astravita' ); ?></span>
-			<h2 class="h-xl" style="margin:.4em 0 .3em"><?php esc_html_e( 'From idea to real result', 'astravita' ); ?></h2>
-			<p class="lead"><?php esc_html_e( 'Idea, project, team, real result: supported by shared infrastructure and safety.', 'astravita' ); ?></p>
-		</div>
-		<div class="steps" data-steps>
-			<div class="steps-line" aria-hidden="true"><i></i></div>
-			<?php foreach ( astravita_steps() as $astravita_i => $astravita_s ) : ?>
-				<div class="step">
-					<div class="dot"><?php echo esc_html( sprintf( '%02d', $astravita_i + 1 ) ); ?></div>
-					<h3><?php echo esc_html( $astravita_s[0] ); ?></h3>
-					<p><?php echo esc_html( $astravita_s[1] ); ?></p>
+<section class="seasons" id="how" data-seasons>
+	<div class="seasons-sticky">
+		<div class="wrap seasons-grid">
+			<div class="seasons-sky" aria-hidden="true">
+				<div class="dial">
+					<span class="season-name s-0"><?php esc_html_e( 'Pavasaris', 'astravita' ); ?></span>
+					<span class="season-name s-1"><?php esc_html_e( 'Vasara', 'astravita' ); ?></span>
+					<span class="season-name s-2"><?php esc_html_e( 'Rudens', 'astravita' ); ?></span>
+					<span class="season-name s-3"><?php esc_html_e( 'Ziema', 'astravita' ); ?></span>
+					<div class="dial-ring"></div>
+					<div class="dial-trail"></div>
+					<?php echo astravita_svg( 'dial' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?>
 				</div>
-			<?php endforeach; ?>
+			</div>
+			<div class="seasons-text">
+				<span class="kicker"><?php esc_html_e( 'How it connects', 'astravita' ); ?></span>
+				<h2 class="h-lg" style="margin:.5em 0 .3em"><?php esc_html_e( 'From idea to real result', 'astravita' ); ?></h2>
+				<p class="lead"><?php esc_html_e( 'Like the Great Dipper turning around the pole star through the year, every project moves through four seasons.', 'astravita' ); ?></p>
+				<ol class="season-steps">
+					<?php
+					$astravita_season_names = array( __( 'Spring', 'astravita' ), __( 'Summer', 'astravita' ), __( 'Autumn', 'astravita' ), __( 'Winter', 'astravita' ) );
+					foreach ( astravita_steps() as $astravita_i => $astravita_s ) :
+						?>
+						<li class="season-step" data-step="<?php echo (int) $astravita_i; ?>">
+							<span class="ss-num"><?php echo esc_html( sprintf( '%02d', $astravita_i + 1 ) ); ?> · <?php echo esc_html( $astravita_season_names[ $astravita_i % 4 ] ); ?></span>
+							<h3><?php echo esc_html( $astravita_s[0] ); ?></h3>
+							<p><?php echo esc_html( $astravita_s[1] ); ?></p>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+				<div class="season-bar" aria-hidden="true"><i></i></div>
+			</div>
 		</div>
 	</div>
 </section>

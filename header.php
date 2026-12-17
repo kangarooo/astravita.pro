@@ -25,7 +25,7 @@
 		<?php else : ?>
 			<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 				<?php astravita_mark(); ?>
-				<span><?php bloginfo( 'name' ); ?></span>
+				<span class="brand-name"><?php bloginfo( 'name' ); ?><small>pro</small></span>
 			</a>
 		<?php endif; ?>
 

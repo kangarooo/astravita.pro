@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.0.0' );
+define( 'ASTRAVITA_VERSION', '1.1.0' );
 
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';
@@ -137,22 +137,43 @@ function astravita_use_designed_home() {
 }
 
 /**
- * The brand mark: constellation with the red star.
+ * Inline one of the theme's own SVG files (assets/img/NAME.svg).
+ *
+ * @param string $name File name without extension.
+ * @return string
+ */
+function astravita_svg( $name ) {
+	static $cache = array();
+	if ( ! isset( $cache[ $name ] ) ) {
+		$file           = get_template_directory() . '/assets/img/' . sanitize_file_name( $name ) . '.svg';
+		$cache[ $name ] = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+	return $cache[ $name ];
+}
+
+/**
+ * The small brand mark: Auseklis with the Big Dipper in its four seasons.
  *
  * @param string $class Extra class.
  */
 function astravita_mark( $class = '' ) {
-	?>
-	<svg class="brand-mark <?php echo esc_attr( $class ); ?>" viewBox="0 0 40 60" aria-hidden="true" focusable="false">
-		<path class="edge" d="M20 8 L36 36 L6 54 L2 26 L20 8 M2 26 L38 50" />
-		<circle class="node" cx="2" cy="26" r="2.4" />
-		<circle class="node" cx="36" cy="36" r="2.4" />
-		<circle class="node" cx="6" cy="54" r="2.4" />
-		<circle class="node" cx="38" cy="50" r="2.4" />
-		<path class="star" d="M20 0 l2.35 4.8 5.3.77-3.83 3.73.9 5.27L20 12.08l-4.72 2.49.9-5.27-3.83-3.73 5.3-.77z" />
-	</svg>
-	<?php
+	echo '<span class="brand-mark ' . esc_attr( $class ) . '" aria-hidden="true">' . astravita_svg( 'mark-simple' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- theme file.
 }
+
+/**
+ * Favicon and social image fallbacks (only when WordPress or an SEO plugin does not set them).
+ */
+function astravita_head_meta() {
+	$img = get_template_directory_uri() . '/assets/img/';
+	if ( ! has_site_icon() ) {
+		printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( $img . 'favicon.svg' ) );
+	}
+	if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) && ! class_exists( 'All_in_One_SEO_Pack' ) && ! defined( 'AIOSEO_VERSION' ) ) {
+		printf( '<meta property="og:image" content="%s">' . "\n", esc_url( $img . 'og-image.jpg' ) );
+		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+	}
+}
+add_action( 'wp_head', 'astravita_head_meta', 2 );
 
 /**
  * Fallback menu when none is assigned.
