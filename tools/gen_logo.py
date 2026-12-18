@@ -70,6 +70,7 @@ def infinity(A=588, B=158, q=0.72, r=0.9, steps=120):
 
 
 INF_L, INF_R = infinity()
+INF = INF_L + 'L' + INF_R[1:]  # one continuous stroke: left loop, then right loop
 
 # ---- shared defs ---------------------------------------------------------
 DEFS = '''<defs>
@@ -119,7 +120,7 @@ def dippers_full():
     out = []
     for k, name in enumerate(NAMES):
         pts = dipper_pts(k)
-        d = tube_d(pts, rim=48)
+        d = tube_d(pts)
         stars = ''.join(sparkle(x, y, 0.72 + 0.16 * (3.4 - MAG[j]), j) for j, (x, y) in enumerate(pts))
         out.append(
             f'<g class="dipper dipper--{name}" style="--k:{k}">'
@@ -142,14 +143,10 @@ full = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-640 -490 1280 980" 
 <circle class="lg-halo" r="520" fill="url(#avHalo)"/>
 <g class="lg-rays" stroke="#ffd08a" stroke-width="2" opacity=".28">{rays}</g>
 <g class="lg-inf" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="inf-glow" d="{INF_L}" stroke="#4fb6ff" stroke-width="30" opacity=".35" filter="url(#avBlur)"/>
-<path class="inf-a" d="{INF_L}" stroke="#8fd3ff" stroke-width="13" pathLength="1000"/>
-<path class="inf-b" d="{INF_L}" stroke="#f2fbff" stroke-width="3.2" pathLength="1000"/>
-<path class="inf-run" d="{INF_L}" stroke="#ffffff" stroke-width="8" pathLength="1000" opacity="0"/>
-<path class="inf-glow" d="{INF_R}" stroke="#4fb6ff" stroke-width="30" opacity=".35" filter="url(#avBlur)"/>
-<path class="inf-a" d="{INF_R}" stroke="#8fd3ff" stroke-width="13" pathLength="1000"/>
-<path class="inf-b" d="{INF_R}" stroke="#f2fbff" stroke-width="3.2" pathLength="1000"/>
-<path class="inf-run" d="{INF_R}" stroke="#ffffff" stroke-width="8" pathLength="1000" opacity="0"/>
+<path class="inf-glow" d="{INF}" stroke="#4fb6ff" stroke-width="30" opacity=".35" filter="url(#avBlur)"/>
+<path class="inf-a" d="{INF}" stroke="#8fd3ff" stroke-width="13" pathLength="1000"/>
+<path class="inf-b" d="{INF}" stroke="#f2fbff" stroke-width="3.2" pathLength="1000"/>
+<path class="inf-run" d="{INF}" stroke="#ffffff" stroke-width="8" pathLength="1000" opacity="0"/>
 </g>
 <g class="lg-dippers"><g class="lg-spin" fill="none" stroke-linecap="round" stroke-linejoin="round">{dippers_full()}</g></g>
 {medallion()}
@@ -166,7 +163,7 @@ SM_DEFS = DEFS.replace('id="av', 'id="avm').replace('url(#av', 'url(#avm')
 
 
 def small_mark():
-    tubes = ''.join(f'<path d="{tube_d(dipper_pts(k), rim=50)}"/>' for k in range(4))
+    tubes = ''.join(f'<path d="{tube_d(dipper_pts(k))}"/>' for k in range(4))
     dots = ''.join(f'<circle cx="{f(x)}" cy="{f(y)}" r="15"/>' for k in range(4) for x, y in dipper_pts(k))
     med = medallion(R=205, S=62, L=182, ticks=False, cls='m-medal').replace('url(#av', 'url(#avm')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 -480 960 960" class="av-mark">
