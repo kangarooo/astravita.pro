@@ -13,8 +13,6 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 ?>
 
 <section class="hero hero--logo" aria-labelledby="hero-title">
-	<div class="hero-space" aria-hidden="true"></div>
-	<div class="hero-beam" aria-hidden="true"></div>
 	<canvas class="sky" data-constellation data-interactive aria-hidden="true"></canvas>
 	<canvas class="rain" data-rain aria-hidden="true"></canvas>
 
@@ -29,6 +27,7 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 			<div class="lg-l lg-l--flare"></div>
 		</div>
 		<span class="kicker hero-kicker"><?php echo esc_html( astravita_opt( 'astravita_hero_kicker' ) ); ?></span>
+		<div class="hero-anchor" aria-hidden="true"><div class="hero-space"></div><div class="hero-beam"></div></div>
 		<h1 class="hero-title" id="hero-title">
 			<span class="screen-reader-text"><?php echo esc_html( $astravita_title ); ?></span>
 			<?php echo astravita_split_chars( $astravita_title ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped per char. ?>

@@ -513,19 +513,9 @@
 		new IntersectionObserver(([en]) => { run = en.isIntersecting; if (run) requestAnimationFrame(frame); }).observe(c);
 	});
 
-	/* ---------- Hero: horizon above the title; pause logo motion off screen ---------- */
+	/* ---------- Hero: pause logo motion off screen ---------- */
 	const heroL = $('.hero--logo');
-	if (heroL) {
-		const title = $('.hero-title', heroL);
-		const place = () => {
-			if (!title) return;
-			const y = title.getBoundingClientRect().top - heroL.getBoundingClientRect().top;
-			heroL.style.setProperty('--hy', Math.round(y - 22) + 'px');
-		};
-		place(); window.addEventListener('resize', place);
-		if (document.fonts) document.fonts.ready.then(place);
-		new IntersectionObserver(([en]) => heroL.classList.toggle('is-off', !en.isIntersecting)).observe(heroL);
-	}
+	if (heroL) new IntersectionObserver(([en]) => heroL.classList.toggle('is-off', !en.isIntersecting)).observe(heroL);
 
 	/* ---------- Logo parallax ---------- */
 	const plx = $('[data-parallax]');

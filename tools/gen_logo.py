@@ -102,7 +102,8 @@ def medallion(R=205, S=66, L=196, ticks=False, cls='lg-medal', halo=True):
 
 
 def sparkle(x, y, s, j):
-    return (f'<g transform="translate({f(x)} {f(y)})"><g class="ds" style="--j:{j}">'
+    tw = ' tw' if j in (1, 4) else ''   # these twinkle later, on all four dippers together
+    return (f'<g transform="translate({f(x)} {f(y)})"><g class="ds{tw}" style="--j:{j}">'
             f'<circle r="{f(30 * s)}" fill="url(#avStar)"/>'
             f'<path d="M{f(-44 * s)} 0L0 {f(-2.6 * s)}L{f(44 * s)} 0L0 {f(2.6 * s)}ZM0 {f(-38 * s)}L{f(2.6 * s)} 0L0 {f(38 * s)}L{f(-2.6 * s)} 0Z" fill="#fff6d8" opacity=".9"/>'
             f'<circle r="{f(9.5 * s)}" fill="#fffdf3"/></g></g>')
