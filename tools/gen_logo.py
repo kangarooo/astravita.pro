@@ -70,7 +70,16 @@ def infinity(A=588, B=158, q=0.72, r=0.9, steps=120):
 
 
 INF_L, INF_R = infinity()
-INF = INF_L + 'L' + INF_R[1:]  # one continuous stroke: left loop, then right loop
+def lemniscate(a=582, ry=0.62, n=240):  # the first infinity (lemniscate of Bernoulli), scaled up
+    pts = []
+    for i in range(n + 1):
+        t = 2 * math.pi * i / n
+        d = 1 + math.sin(t) ** 2
+        pts.append((a * math.cos(t) / d, ry * 2.0 * a * math.sin(t) * math.cos(t) / d))
+    return 'M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in pts) + 'Z'
+
+
+INF = lemniscate()
 
 # ---- shared defs ---------------------------------------------------------
 DEFS = '''<defs>
@@ -143,10 +152,10 @@ full = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-640 -490 1280 980" 
 <circle class="lg-halo" r="520" fill="url(#avHalo)"/>
 <g class="lg-rays" stroke="#ffd08a" stroke-width="2" opacity=".28">{rays}</g>
 <g class="lg-inf" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="inf-glow" d="{INF}" stroke="#4fb6ff" stroke-width="30" opacity=".35" filter="url(#avBlur)"/>
-<path class="inf-a" d="{INF}" stroke="#8fd3ff" stroke-width="13" pathLength="1000"/>
-<path class="inf-b" d="{INF}" stroke="#f2fbff" stroke-width="3.2" pathLength="1000"/>
-<path class="inf-run" d="{INF}" stroke="#ffffff" stroke-width="8" pathLength="1000" opacity="0"/>
+<path class="inf-glow" d="{INF}" stroke="#4fb6ff" stroke-width="23" opacity=".35" filter="url(#avBlur)"/>
+<path class="inf-a" d="{INF}" stroke="#6cc8ff" stroke-width="6.4" pathLength="1000"/>
+<path class="inf-b" d="{INF}" stroke="#e8f6ff" stroke-width="2" pathLength="1000"/>
+<path class="inf-run" d="{INF}" stroke="#ffffff" stroke-width="6.4" pathLength="1000" opacity="0"/>
 </g>
 <g class="lg-dippers"><g class="lg-spin" fill="none" stroke-linecap="round" stroke-linejoin="round">{dippers_full()}</g></g>
 {medallion()}
