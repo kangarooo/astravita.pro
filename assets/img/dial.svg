@@ -1,22 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-430 -430 860 860" class="av-dial">
 <defs>
-<radialGradient id="avdHalo"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".42"/><stop offset=".7" stop-color="#ff6a00" stop-opacity=".12"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
-<radialGradient id="avdDisc" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a2a6a"/><stop offset=".45" stop-color="#18235e"/><stop offset="1" stop-color="#080d2c"/></radialGradient>
+<radialGradient id="avdHalo"><stop offset="0" stop-color="#fff0e0" stop-opacity=".95"/><stop offset=".14" stop-color="#ff6a5a" stop-opacity=".55"/><stop offset=".4" stop-color="#5a8cff" stop-opacity=".12"/><stop offset="1" stop-color="#2a4cff" stop-opacity="0"/></radialGradient>
 <radialGradient id="avdCore" r=".75"><stop offset="0" stop-color="#ff9a7c"/><stop offset=".55" stop-color="#f0434e"/><stop offset="1" stop-color="#b8182a"/></radialGradient>
 <linearGradient id="avdRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d5c"/><stop offset="1" stop-color="#a5111f"/></linearGradient>
 <linearGradient id="avdGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f3b84f"/><stop offset=".75" stop-color="#c8831f"/><stop offset="1" stop-color="#ffe29a"/></linearGradient>
 <radialGradient id="avdStar"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#fff1c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
 <linearGradient id="avdFlare" x1="0" x2="1"><stop offset="0" stop-color="#bfe8ff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/></linearGradient>
-<linearGradient id="avdShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<filter id="avdBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-<filter id="avdBlurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="avdRay" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></linearGradient>
 </defs>
 <g class="dial-dipper" transform="rotate(90)" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M-202 -305L-180 -243M-180 -243L-202 -180M-202 -180L-208 -115M-208 -115L-172 5M-172 5L-240 5M-240 5L-260 -87M-260 -87L-208 -115" stroke="#c9681a" stroke-width="13"/><path d="M-202 -305L-180 -243M-180 -243L-202 -180M-202 -180L-208 -115M-208 -115L-172 5M-172 5L-240 5M-240 5L-260 -87M-260 -87L-208 -115" stroke="#f59c34" stroke-width="8"/><path d="M-202 -305L-180 -243M-180 -243L-202 -180M-202 -180L-208 -115M-208 -115L-172 5M-172 5L-240 5M-240 5L-260 -87M-260 -87L-208 -115" stroke="#ffe0a0" stroke-width="2.4" transform="translate(-1.5 -2)"/>
 <circle cx="-240" cy="5" r="7.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-172" cy="5" r="9.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-260" cy="-87" r="7.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-208" cy="-115" r="4.4" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-202" cy="-180" r="9.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-180" cy="-243" r="8.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-202" cy="-305" r="9.2" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/>
 </g>
-<g class="dial-medal">
-<circle r="73.2" fill="url(#avdHalo)" opacity=".55"/>
+<g class="dial-medal"><circle r="73.2" fill="url(#avdHalo)" opacity=".55"/>
 <g class="lg-star">
 <path class="sf" d="M-34 -104L0 -69L34 -104L34 -34L-34 -34ZM104 -34L69 0L104 34L34 34L34 -34ZM34 104L0 69L-34 104L-34 34L34 34ZM-104 34L-69 0L-104 -34L-34 -34L-34 34Z" fill="url(#avdRed)"/>
 <path class="sc" d="M-34 -34H34V34H-34Z" fill="url(#avdCore)"/>

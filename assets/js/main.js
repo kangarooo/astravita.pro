@@ -119,7 +119,7 @@
 			});
 		}
 		resize() {
-			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 			const r = this.c.getBoundingClientRect();
 			this.w = r.width; this.h = r.height;
 			this.c.width = r.width * dpr; this.c.height = r.height * dpr;
@@ -482,7 +482,7 @@
 		const chars = 'ĀČĒĢĪĶĻŅŠŪŽ01◇✦↑ΛΥЖ'.split('');
 		let cols = [], fs = 14, w = 0, h = 0, run = false, last = 0;
 		const size = () => {
-			const r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+			const r = c.getBoundingClientRect(), dpr = 1;
 			w = r.width; h = r.height; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 			fs = w < 700 ? 11 : 14;
 			cols = Array.from({ length: Math.ceil(w / (fs * 1.6)) }, () => ({ y: Math.random() * -h, v: 0.6 + Math.random() * 1.4 }));
@@ -492,11 +492,16 @@
 			if (!run) return;
 			requestAnimationFrame(frame);
 			if (t - last < 50) return; last = t;
-			ctx.fillStyle = 'rgba(6,9,21,.16)'; ctx.fillRect(0, 0, w, h);
+			// only the two side strips are drawn (the centre stays clean), faded toward the middle
+			const side = w * 0.27;
+			ctx.globalAlpha = 1;
+			ctx.fillStyle = 'rgba(6,9,21,.16)'; ctx.fillRect(0, 0, side, h); ctx.fillRect(w - side, 0, side, h);
 			ctx.font = `${fs}px ui-monospace, monospace`;
 			cols.forEach((col, i) => {
 				const x = i * fs * 1.6;
-				if (x > w * 0.27 && x < w * 0.73) return;           // keep the centre clean
+				if (x > side && x < w - side) return;
+				const edge = Math.min(x, w - x) / w;                 // 0 at the edge .. .27 at the strip end
+				ctx.globalAlpha = edge < 0.13 ? 1 : Math.max(0, 1 - (edge - 0.13) / 0.14);
 				ctx.fillStyle = Math.random() < 0.06 ? '#d9fff0' : 'rgba(65,217,154,.75)';
 				ctx.fillText(chars[(Math.random() * chars.length) | 0], x, col.y);
 				col.y += fs * col.v;
@@ -505,6 +510,20 @@
 		};
 		new IntersectionObserver(([en]) => { run = en.isIntersecting; if (run) requestAnimationFrame(frame); }).observe(c);
 	});
+
+	/* ---------- Hero: horizon above the title; pause logo motion off screen ---------- */
+	const heroL = $('.hero--logo');
+	if (heroL) {
+		const title = $('.hero-title', heroL);
+		const place = () => {
+			if (!title) return;
+			const y = title.getBoundingClientRect().top - heroL.getBoundingClientRect().top;
+			heroL.style.setProperty('--hy', Math.round(y - 22) + 'px');
+		};
+		place(); window.addEventListener('resize', place);
+		if (document.fonts) document.fonts.ready.then(place);
+		new IntersectionObserver(([en]) => heroL.classList.toggle('is-off', !en.isIntersecting)).observe(heroL);
+	}
 
 	/* ---------- Logo parallax ---------- */
 	const plx = $('[data-parallax]');

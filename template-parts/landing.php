@@ -13,13 +13,21 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 ?>
 
 <section class="hero hero--logo" aria-labelledby="hero-title">
-	<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+	<div class="hero-space" aria-hidden="true"></div>
+	<div class="hero-beam" aria-hidden="true"></div>
 	<canvas class="sky" data-constellation data-interactive aria-hidden="true"></canvas>
 	<canvas class="rain" data-rain aria-hidden="true"></canvas>
-	<div class="horizon" aria-hidden="true"></div>
 
 	<div class="wrap hero-inner">
-		<div class="hero-logo" data-parallax aria-hidden="true"><?php echo astravita_svg( 'mark' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
+		<div class="hero-logo" data-parallax aria-hidden="true">
+			<?php // Stacked layers: the browser can turn and scale each one without repainting the others. ?>
+			<div class="lg-l lg-l--halo"></div>
+			<div class="lg-l lg-l--rays"><?php echo astravita_svg( 'mark-rays' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
+			<div class="lg-l lg-l--inf"><?php echo astravita_svg( 'mark-inf' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
+			<div class="lg-l lg-l--dippers"><div class="lg-spinner"><?php echo astravita_svg( 'mark-dippers' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div></div>
+			<div class="lg-l lg-l--star"><?php echo astravita_svg( 'mark-star' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
+			<div class="lg-l lg-l--flare"></div>
+		</div>
 		<span class="kicker hero-kicker"><?php echo esc_html( astravita_opt( 'astravita_hero_kicker' ) ); ?></span>
 		<h1 class="hero-title" id="hero-title">
 			<span class="screen-reader-text"><?php echo esc_html( $astravita_title ); ?></span>

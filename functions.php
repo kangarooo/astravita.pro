@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.6.2' );
+define( 'ASTRAVITA_VERSION', '1.7.0' );
 
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';
@@ -88,7 +88,7 @@ add_action( 'wp_enqueue_scripts', 'astravita_assets' );
  */
 function astravita_preload_fonts() {
 	$uri = get_template_directory_uri() . '/assets/fonts/';
-	foreach ( array( 'orbitron-latin.woff2', 'unbounded-latin.woff2', 'manrope-latin.woff2' ) as $font ) {
+	foreach ( array( 'michroma-latin.woff2', 'unbounded-latin.woff2', 'manrope-latin.woff2' ) as $font ) {
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $uri . $font ) );
 	}
 	echo '<meta name="theme-color" content="#060915">' . "\n";

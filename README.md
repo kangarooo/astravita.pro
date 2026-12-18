@@ -5,14 +5,16 @@ A night-sky constellation theme for the ASTRA VITA open ecosystem.
 ![screenshot](screenshot.png)
 
 ## Logo
-The mark joins three things: **Auseklis** (the morning star) in the centre as the pole star, the **Big Dipper (Lielie Greizie Rati)** in its four positions around it, drawn as glowing gold tubes with sparkle stars around Auseklis, and a wide **infinity** loop with a horizontal light flare. The wordmark is ASTRA VITA in Orbitron (SIL OFL, bundled) with a glowing *pro* between two small Auseklis stars.
+The mark joins three things: **Auseklis** (the morning star) in the centre as the pole star, the **Big Dipper (Lielie Greizie Rati)** in its four positions around it, drawn as glowing gold tubes with sparkle stars around Auseklis, and a wide **infinity** loop with a horizontal light flare. The wordmark is ASTRA VITA in Michroma (SIL OFL, bundled), white with a soft blue glow, with a gold PRO between two small gold stars. The hero sits on a space photo with the Earth's horizon under the title (`assets/img/space.webp`).
 
 `assets/img/`:
-- `mark.svg`: full-colour mark (used in the hero)
+- `mark.svg`: full-colour mark (one file, for images)
+- `mark-rays.svg`, `mark-inf.svg`, `mark-dippers.svg`, `mark-star.svg`: the same mark as layers for the animated hero (the browser turns whole layers, so nothing heavy is repainted)
 - `mark-simple.svg`: small mark (header, footer)
 - `favicon.svg`
 - `dial.svg`: one dipper and the star, for the seasons section
 - `auseklis.svg`: small Auseklis ornament
+- `star8.svg`: small gold star (beside PRO)
 - `logo.png` (transparent) and `logo-dark.png`: mark + ASTRA VITA + pro
 - `og-image.jpg`: 1200×630 social image
 
@@ -59,3 +61,6 @@ Project list, pillars, steps, principles and marquee words are in `inc/data.php`
 To put the landing on another page (e.g. About): edit the page → Template → **Astra Vita landing**.
 
 Pages built with Elementor render full width without the theme's page header. Template **Full width (no title)** is also available.
+
+## Performance notes
+Avoid animating anything under a CSS `filter: blur()`, `mix-blend-mode` or `backdrop-filter`, and SVG blur filters: the browser repaints the blur on every frame. Glows here are soft gradients or stacked strokes. Continuous motion (logo turn, rays, halo pulse, flare) runs on whole HTML layers with `transform`/`opacity`, and the hero's motion pauses when it is off screen.
