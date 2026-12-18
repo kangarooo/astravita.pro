@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.4.0
+Version: 1.5.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -17,6 +17,7 @@ Tags: dark, one-column, custom-logo, custom-menu, featured-images, full-width-te
 /* ---------- Fonts (SIL OFL, bundled) ---------- */
 @font-face{font-family:"Unbounded";src:url(assets/fonts/unbounded-latin.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Unbounded";src:url(assets/fonts/unbounded-latin-ext.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Orbitron";src:url(assets/fonts/orbitron-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF}
 @font-face{font-family:"Manrope";src:url(assets/fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Manrope";src:url(assets/fonts/manrope-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
@@ -348,12 +349,12 @@ section[id]{scroll-margin-top:60px}
 /* =====================================================================
    v1.1 — Logo: Auseklis, the Great Dipper's four seasons, infinity
    ===================================================================== */
-.brand .brand-mark{display:block;width:44px;color:var(--gold);flex:none}
+.brand .brand-mark{display:block;width:50px;color:var(--gold);flex:none}
 .brand .brand-mark svg{width:100%;height:auto;overflow:visible}
 .brand .m-dippers{transform-box:fill-box;transform-origin:center;animation:ccw 90s linear infinite}
 .brand .m-line{stroke-dasharray:none}
 .brand:hover .m-dippers{animation-duration:6s}
-.brand-name{display:flex;align-items:baseline;gap:.45em;white-space:nowrap}
+.brand-name{display:flex;align-items:baseline;gap:.45em;white-space:nowrap;font-family:"Orbitron","Unbounded",sans-serif;font-weight:900;letter-spacing:.08em}
 .brand-name small{font:italic 700 .8rem var(--font-body);letter-spacing:.02em;color:#8fd6ff;text-shadow:0 0 12px rgba(108,200,255,.7)}
 @keyframes ccw{to{transform:rotate(-360deg)}}
 @keyframes cw{to{transform:rotate(360deg)}}
@@ -361,7 +362,7 @@ section[id]{scroll-margin-top:60px}
 /* hero */
 .hero--logo{padding:96px 0 80px;align-items:start}
 .hero--logo .hero-inner{z-index:2}
-.hero-logo{--lw:min(560px,92vw,60vh);width:var(--lw);margin:0 auto -28px;transform:perspective(1000px) rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg));transition:transform .8s var(--ease)}
+.hero-logo{--lw:min(720px,98vw,66vh);width:var(--lw);margin:0 auto 18px;transform:perspective(1000px) rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg));transition:transform .8s var(--ease)}
 .hero-logo svg{width:100%;height:auto;overflow:visible}
 .hero-logo .inf-a,.hero-logo .inf-b{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.6s cubic-bezier(.65,0,.35,1) .2s forwards}
 .hero-logo .inf-glow{opacity:0;animation:fadeTo35 1.4s ease 1.6s forwards}
@@ -369,12 +370,20 @@ section[id]{scroll-margin-top:60px}
 .hero-logo .lg-rays{transform-box:fill-box;transform-origin:center;opacity:0;animation:fadeTo35 2s ease 1.6s forwards,cw 120s linear infinite}
 .hero-logo .lg-halo{transform-box:fill-box;transform-origin:center;opacity:0;animation:fadeIn 1.2s ease 1.2s forwards,halo 4.5s ease-in-out 2.4s infinite}
 .hero-logo .lg-dippers{transform-box:fill-box;transform-origin:center;animation:ccw 240s linear 3s infinite}
-.hero-logo .dipper .dl{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.6s var(--ease) calc(1.7s + var(--k) * .22s) forwards;filter:drop-shadow(0 0 4px rgba(255,181,77,.8))}
-.hero-logo .ds{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .6s var(--ease) calc(1.5s + var(--k) * .22s) forwards,glint 3.4s ease-in-out calc(3s + var(--j) * .37s + var(--k) * .5s) infinite;filter:drop-shadow(0 0 5px #ffd98a)}
+.hero-logo .dipper .dl{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.6s var(--ease) calc(1.7s + var(--k) * .22s) forwards}
+.hero-logo .ds{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .6s var(--ease) calc(2.2s + var(--k) * .22s + var(--j) * .06s) forwards,sparkle 3.4s ease-in-out calc(3.6s + var(--j) * .37s + var(--k) * .5s) infinite}
+@keyframes sparkle{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.35) rotate(45deg)}55%{transform:scale(.85) rotate(45deg)}}
+.hero-logo .lg-medal{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.6);animation:starIn 1.2s var(--ease) .3s forwards}
+.hero-logo .lg-ticks{transform-box:fill-box;transform-origin:center;animation:cw 60s linear infinite}
+.hero-logo .lg-flare{transform-box:fill-box;transform-origin:center;opacity:0;animation:flare 1.4s var(--ease) 2.4s forwards,flareP 6s ease-in-out 4s infinite}
+@keyframes flare{0%{opacity:0;transform:scaleX(0)}60%{opacity:1;transform:scaleX(1.1)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes flareP{0%,100%{opacity:1}50%{opacity:.5}}
+.hero-logo .lg-shine{opacity:.9}
 .hero-logo .dipper{--j:0}
 .hero-logo .lg-star{transform-box:fill-box;transform-origin:center;animation:starBeat 4.5s ease-in-out 2.4s infinite}
 .hero-logo .sf{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.4) rotate(-45deg);animation:starIn 1.3s var(--ease) 1s forwards}
-.hero-logo .sl{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.8s var(--ease) .5s forwards;filter:drop-shadow(0 0 6px rgba(255,200,110,.85))}
+.hero-logo .sl{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.8s var(--ease) .5s forwards}
+.hero-logo .sc,.hero-logo .sl-s,.hero-logo .sl-h{opacity:0;animation:fadeIn 1s ease 1.4s forwards}
 @keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-1000}}
 @keyframes fadeIn{to{opacity:1}}
 @keyframes fadeTo35{to{opacity:.35}}
@@ -384,19 +393,20 @@ section[id]{scroll-margin-top:60px}
 @keyframes starIn{to{opacity:1;transform:none}}
 @keyframes halo{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
 @keyframes starBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.hero--logo .hero-title{font-size:clamp(2.4rem,8.4vw,6.4rem);letter-spacing:.02em;margin:.1em 0 0;gap:0 .3em;flex-wrap:nowrap;position:relative}
+.hero--logo .hero-title{font-family:"Orbitron","Unbounded",sans-serif;font-weight:900;font-size:clamp(2.2rem,8vw,6.2rem);letter-spacing:.06em;margin:.1em 0 0;gap:0 .3em;flex-wrap:nowrap;position:relative}
 .hero--logo .hero-title .ch,.hero--logo .hero-title .word:last-child .ch{background:linear-gradient(180deg,#ffffff 0%,#e3eaff 36%,#7d8cb6 50%,#f4f7ff 64%,#b8c4e6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero--logo .hero-title .word{filter:drop-shadow(0 3px 0 rgba(20,40,110,.6)) drop-shadow(0 0 22px rgba(108,200,255,.3))}
 .hero-kicker{opacity:0;animation:fadeUp 1s var(--ease) .1s forwards;margin-top:6px}
 .hero-pro{display:flex;align-items:center;gap:18px;margin:.2em 0 .9em;font:italic 700 clamp(1.3rem,2.6vw,2.1rem) var(--font-body);color:#8fd6ff;text-shadow:0 0 16px rgba(108,200,255,.75);opacity:0;animation:fadeUp 1s var(--ease) .8s forwards}
 .hero-pro i{display:block;width:clamp(50px,12vw,180px);height:1.5px;background:linear-gradient(90deg,transparent,#8fd6ff);position:relative}
-.hero-pro i::after{content:"";position:absolute;right:-4px;top:-3px;width:7px;height:7px;background:#8fd6ff;transform:rotate(45deg)}
+.hero-pro i::after{content:"";position:absolute;right:-30px;top:-11px;width:22px;height:22px;background:url(assets/img/auseklis.svg) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(255,90,90,.7));animation:cw 14s linear infinite}
+.hero-pro{gap:46px}
 .hero-pro i:last-child{transform:scaleX(-1)}
-.horizon{position:absolute;left:-30%;right:-30%;top:calc(96px + min(560px,92vw,60vh) * .86 + 70px);height:140vw;border-radius:50%;z-index:-1;background:radial-gradient(ellipse 50% 40% at 50% 0%,rgba(40,80,170,.45),transparent 70%),repeating-conic-gradient(from 0deg at 50% 50%,rgba(108,200,255,.05) 0 .4deg,transparent .4deg 6deg),#050817;border-top:2px solid rgba(140,215,255,.85);box-shadow:0 -6px 40px rgba(79,182,255,.55),0 -40px 160px rgba(79,182,255,.25),inset 0 30px 90px rgba(79,182,255,.25);opacity:0;animation:fadeIn 2s ease .6s forwards}
+.horizon{position:absolute;left:-30%;right:-30%;top:calc(96px + min(720px,98vw,66vh) * .766 + 104px);height:140vw;border-radius:50%;z-index:-1;background:radial-gradient(ellipse 50% 40% at 50% 0%,rgba(40,80,170,.45),transparent 70%),repeating-conic-gradient(from 0deg at 50% 50%,rgba(108,200,255,.05) 0 .4deg,transparent .4deg 6deg),#050817;border-top:2px solid rgba(140,215,255,.85);box-shadow:0 -6px 40px rgba(79,182,255,.55),0 -40px 160px rgba(79,182,255,.25),inset 0 30px 90px rgba(79,182,255,.25);opacity:0;animation:fadeIn 2s ease .6s forwards}
 .horizon::before{content:"";position:absolute;left:50%;top:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 0 20px 6px #bfe8ff,0 0 80px 20px rgba(108,200,255,.6)}
 .horizon::after{content:"";position:absolute;left:50%;top:-50vh;width:2px;height:50vh;margin-left:-1px;background:linear-gradient(transparent,rgba(190,232,255,.55));opacity:.6}
 canvas.rain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 13%,transparent 26%,transparent 74%,#000 87%,#000 100%);mask-image:linear-gradient(90deg,#000 0,#000 13%,transparent 26%,transparent 74%,#000 87%,#000 100%)}
-@media (max-width:700px){.hero--logo .hero-title{flex-wrap:wrap}.hero-logo{margin-bottom:-10px}canvas.rain{opacity:.3}}
+@media (max-width:700px){.hero--logo .hero-title{flex-wrap:wrap}.hero-logo{margin-bottom:12px}.horizon{top:calc(96px + min(720px,98vw,66vh) * .766 + 150px)}.horizon::before,.horizon::after{display:none}canvas.rain{opacity:.3}}
 
 /* ornament band (Auseklis jostiņa) */
 .ornament{height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40'%3E%3Cpath d='M19 5L19 15M29 5L29 15M19 5L29 15M29 5L19 15M19 15L29 15M39 15L29 15M39 25L29 25M39 15L29 25M39 25L29 15M29 15L29 25M29 35L29 25M19 35L19 25M29 35L19 25M19 35L29 25M29 25L19 25M9 25L19 25M9 15L19 15M9 25L19 15M9 15L19 25M19 25L19 15' fill='none' stroke='%23f0c06a' stroke-width='1.4'/%3E%3Cpath d='M0 1H48M0 39H48' stroke='%239e3039' stroke-width='2'/%3E%3Ccircle cx='0' cy='20' r='2' fill='%23ff3348'/%3E%3Ccircle cx='48' cy='20' r='2' fill='%23ff3348'/%3E%3C/svg%3E") 0 0/48px 40px repeat-x;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);animation:orn 40s linear infinite}
@@ -439,6 +449,7 @@ canvas.rain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:
 @media (prefers-reduced-motion:reduce){
 	.hero-logo *{opacity:1!important;stroke-dashoffset:0!important;transform:none!important}
 	.hero-logo .inf-run{opacity:0!important}
+	.hero-logo .lg-shine{opacity:.9!important}
 	.horizon,.hero-pro,.hero-kicker{opacity:1}
 	.seasons{height:auto}.seasons-sticky{position:static;height:auto;padding:100px 0}
 	.season-step{opacity:1}

@@ -5,13 +5,14 @@ A night-sky constellation theme for the ASTRA VITA open ecosystem.
 ![screenshot](screenshot.png)
 
 ## Logo
-The mark joins three things: **Auseklis** (the morning star) in the centre as the pole star, the **Big Dipper (Lielie Greizie Rati)** in its four seasonal positions around it (Pavasaris top, Vasara left, Rudens bottom, Ziema right), and the **infinity** loop.
+The mark joins three things: **Auseklis** (the morning star) in the centre as the pole star, the **Big Dipper (Lielie Greizie Rati)** in its four positions around it, drawn as glowing gold tubes with sparkle stars fixed to a dark medallion with a gold rim, and a wide **infinity** loop with a horizontal light flare. The wordmark is ASTRA VITA in Orbitron (SIL OFL, bundled) with a glowing *pro* between two small Auseklis stars.
 
 `assets/img/`:
 - `mark.svg`: full-colour mark (used in the hero)
 - `mark-simple.svg`: small mark (header, footer)
 - `favicon.svg`
 - `dial.svg`: one dipper and the star, for the seasons section
+- `auseklis.svg`: small Auseklis ornament
 - `logo.png` (transparent) and `logo-dark.png`: mark + ASTRA VITA + pro
 - `og-image.jpg`: 1200×630 social image
 

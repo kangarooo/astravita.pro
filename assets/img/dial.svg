@@ -1,4 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-430 -430 860 860" class="av-dial">
-<g class="dial-dipper" transform="rotate(90)" fill="none" stroke="#ffb54d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-202 -305L-180 -243M-180 -243L-202 -180M-202 -180L-208 -115M-208 -115L-172 5M-172 5L-240 5M-240 5L-260 -87M-260 -87L-208 -115"/><circle cx="-240" cy="5" r="6.6" fill="#fff3d0" stroke="none"/><circle cx="-172" cy="5" r="8.4" fill="#fff3d0" stroke="none"/><circle cx="-260" cy="-87" r="6.6" fill="#fff3d0" stroke="none"/><circle cx="-208" cy="-115" r="3.9" fill="#fff3d0" stroke="none"/><circle cx="-202" cy="-180" r="8.4" fill="#fff3d0" stroke="none"/><circle cx="-180" cy="-243" r="7.5" fill="#fff3d0" stroke="none"/><circle cx="-202" cy="-305" r="8.1" fill="#fff3d0" stroke="none"/></g>
-<path d="M-40 -118L0 -79L40 -118L40 -40L-40 -40ZM118 -40L79 0L118 40L40 40L40 -40ZM40 118L0 79L-40 118L-40 40L40 40ZM-118 40L-79 0L-118 -40L-40 -40L-40 40ZM-40 -40H40V40H-40Z" fill="#ff3348"/><path d="M-40 -118L-40 -40M40 -118L40 -40M-40 -118L40 -40M40 -118L-40 -40M-40 -40L40 -40M118 -40L40 -40M118 40L40 40M118 -40L40 40M118 40L40 -40M40 -40L40 40M40 118L40 40M-40 118L-40 40M40 118L-40 40M-40 118L40 40M40 40L-40 40M-118 40L-40 40M-118 -40L-40 -40M-118 40L-40 -40M-118 -40L-40 40M-40 40L-40 -40" fill="none" stroke="#f0c06a" stroke-width="7" stroke-linecap="round"/>
+<defs>
+<radialGradient id="avdHalo"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".42"/><stop offset=".7" stop-color="#ff6a00" stop-opacity=".12"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+<radialGradient id="avdDisc" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a2a6a"/><stop offset=".45" stop-color="#18235e"/><stop offset="1" stop-color="#080d2c"/></radialGradient>
+<radialGradient id="avdCore" r=".75"><stop offset="0" stop-color="#ff9a7c"/><stop offset=".55" stop-color="#f0434e"/><stop offset="1" stop-color="#b8182a"/></radialGradient>
+<linearGradient id="avdRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d5c"/><stop offset="1" stop-color="#a5111f"/></linearGradient>
+<linearGradient id="avdGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f3b84f"/><stop offset=".75" stop-color="#c8831f"/><stop offset="1" stop-color="#ffe29a"/></linearGradient>
+<radialGradient id="avdStar"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#fff1c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
+<linearGradient id="avdFlare" x1="0" x2="1"><stop offset="0" stop-color="#bfe8ff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="avdShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="avdBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="avdBlurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g class="dial-dipper" transform="rotate(90)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-202 -305L-180 -243M-180 -243L-202 -180M-202 -180L-208 -115M-208 -115L-172 5M-172 5L-240 5M-240 5L-260 -87M-260 -87L-208 -115" stroke="#c9681a" stroke-width="13"/><path d="M-202 -305L-180 -243M-180 -243L-202 -180M-202 -180L-208 -115M-208 -115L-172 5M-172 5L-240 5M-240 5L-260 -87M-260 -87L-208 -115" stroke="#f59c34" stroke-width="8"/><path d="M-202 -305L-180 -243M-180 -243L-202 -180M-202 -180L-208 -115M-208 -115L-172 5M-172 5L-240 5M-240 5L-260 -87M-260 -87L-208 -115" stroke="#ffe0a0" stroke-width="2.4" transform="translate(-1.5 -2)"/>
+<circle cx="-240" cy="5" r="7.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-172" cy="5" r="9.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-260" cy="-87" r="7.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-208" cy="-115" r="4.4" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-202" cy="-180" r="9.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-180" cy="-243" r="8.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-202" cy="-305" r="9.2" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/>
+</g>
+<g class="dial-medal">
+<circle r="118" fill="url(#avdDisc)"/>
+
+<g class="lg-star">
+<path class="sf" d="M-34 -104L0 -69L34 -104L34 -34L-34 -34ZM104 -34L69 0L104 34L34 34L34 -34ZM34 104L0 69L-34 104L-34 34L34 34ZM-104 34L-69 0L-104 -34L-34 -34L-34 34Z" fill="url(#avdRed)"/>
+<path class="sc" d="M-34 -34H34V34H-34Z" fill="url(#avdCore)"/>
+<path class="sl-s" d="M-34 -104L-34 -34M34 -104L34 -34M-34 -104L34 -34M34 -104L-34 -34M-34 -34L34 -34M104 -34L34 -34M104 34L34 34M104 -34L34 34M104 34L34 -34M34 -34L34 34M34 104L34 34M-34 104L-34 34M34 104L-34 34M-34 104L34 34M34 34L-34 34M-104 34L-34 34M-104 -34L-34 -34M-104 34L-34 -34M-104 -34L-34 34M-34 34L-34 -34" fill="none" stroke="#5a2c06" stroke-width="13" stroke-linecap="round" opacity=".7"/>
+<path class="sl" d="M-34 -104L-34 -34M34 -104L34 -34M-34 -104L34 -34M34 -104L-34 -34M-34 -34L34 -34M104 -34L34 -34M104 34L34 34M104 -34L34 34M104 34L34 -34M34 -34L34 34M34 104L34 34M-34 104L-34 34M34 104L-34 34M-34 104L34 34M34 34L-34 34M-104 34L-34 34M-104 -34L-34 -34M-104 34L-34 -34M-104 -34L-34 34M-34 34L-34 -34" fill="none" stroke="url(#avdGold)" stroke-width="8.5" stroke-linecap="round" pathLength="1000"/>
+<path class="sl-h" d="M-34 -104L-34 -34M34 -104L34 -34M-34 -104L34 -34M34 -104L-34 -34M-34 -34L34 -34M104 -34L34 -34M104 34L34 34M104 -34L34 34M104 34L34 -34M34 -34L34 34M34 104L34 34M-34 104L-34 34M34 104L-34 34M-34 104L34 34M34 34L-34 34M-104 34L-34 34M-104 -34L-34 -34M-104 34L-34 -34M-104 -34L-34 34M-34 34L-34 -34" fill="none" stroke="#fff6d6" stroke-width="2" stroke-linecap="round" opacity=".55" transform="translate(-1.5 -1.5)"/>
+</g>
+<ellipse class="lg-shine" cx="-30" cy="-59" rx="85" ry="49.6" fill="url(#avdShine)"/>
+<circle r="118" fill="none" stroke="#6b4310" stroke-width="16"/>
+<circle class="lg-rim" r="118" fill="none" stroke="url(#avdGold)" stroke-width="11"/>
+<circle r="109" fill="none" stroke="#ffe7a8" stroke-width="1.5" opacity=".6"/>
+</g>
 </svg>
