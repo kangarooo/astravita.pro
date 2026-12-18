@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.3.0' );
+define( 'ASTRAVITA_VERSION', '1.4.0' );
 
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';
@@ -128,13 +128,62 @@ function astravita_body_class( $classes ) {
 add_filter( 'body_class', 'astravita_body_class' );
 
 /**
- * Whether the front page should show the built-in designed homepage.
+ * Front page mode: landing | guests | page.
+ *
+ * @return string
+ */
+function astravita_front_mode() {
+	$mode = get_theme_mod( 'astravita_front_mode', '' );
+	if ( ! $mode ) { // Older setting from 1.0: a checkbox.
+		$mode = get_theme_mod( 'astravita_designed_home', true ) ? 'landing' : 'page';
+	}
+	return in_array( $mode, array( 'landing', 'guests', 'page' ), true ) ? $mode : 'landing';
+}
+
+/**
+ * What the front page shows to this visitor: landing | member | page.
+ *
+ * @return string
+ */
+function astravita_front_view() {
+	$mode = astravita_front_mode();
+	if ( 'guests' === $mode ) {
+		if ( ! is_user_logged_in() ) {
+			return 'landing';
+		}
+		$member = (int) astravita_opt( 'astravita_member_page' );
+		return ( $member && 'publish' === get_post_status( $member ) ) ? 'member' : 'page';
+	}
+	return $mode;
+}
+
+/**
+ * Whether this request shows the landing design.
  *
  * @return bool
  */
 function astravita_use_designed_home() {
-	return is_front_page() && get_theme_mod( 'astravita_designed_home', true );
+	if ( is_page_template( 'page-templates/landing.php' ) ) {
+		return true;
+	}
+	return is_front_page() && 'landing' === astravita_front_view();
 }
+
+/**
+ * Logged-in users: optionally redirect from the site address to the member page
+ * (use this for BuddyPress/BuddyBoss pages, which need their own address).
+ */
+function astravita_member_redirect() {
+	if ( ! is_front_page() || 'member' !== astravita_front_view() || ! astravita_opt( 'astravita_member_redirect' ) ) {
+		return;
+	}
+	$url = get_permalink( (int) astravita_opt( 'astravita_member_page' ) );
+	if ( $url && untrailingslashit( $url ) !== untrailingslashit( home_url() ) ) {
+		wp_safe_redirect( $url, 302 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'astravita_member_redirect' );
 
 /**
  * Inline one of the theme's own SVG files (assets/img/NAME.svg).

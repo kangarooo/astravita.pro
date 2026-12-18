@@ -16,7 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function astravita_defaults() {
 	return array(
-		'astravita_designed_home' => true,
+		'astravita_front_mode'      => '',
+		'astravita_member_page'     => 0,
+		'astravita_member_redirect' => false,
 		'astravita_hero_kicker'   => __( 'Open ecosystem · Love starts between stars', 'astravita' ),
 		'astravita_hero_title'    => 'ASTRA VITA',
 		'astravita_hero_tagline'  => __( 'One ecosystem for a better life.', 'astravita' ),
@@ -62,19 +64,60 @@ function astravita_customize( $wp_customize ) {
 	);
 
 	$wp_customize->add_setting(
-		'astravita_designed_home',
+		'astravita_front_mode',
 		array(
-			'default'           => true,
+			'default'           => astravita_front_mode(),
+			'sanitize_callback' => fn( $v ) => in_array( $v, array( 'landing', 'guests', 'page' ), true ) ? $v : 'landing',
+		)
+	);
+	$wp_customize->add_control(
+		'astravita_front_mode',
+		array(
+			'section'     => 'astravita',
+			'type'        => 'select',
+			'label'       => __( 'Front page shows', 'astravita' ),
+			'description' => __( 'To show the landing on another page, edit that page and pick the template "Astra Vita landing".', 'astravita' ),
+			'choices'     => array(
+				'landing' => __( 'Astra Vita landing, for everyone', 'astravita' ),
+				'guests'  => __( 'Landing for logged-out visitors, member page for logged-in users', 'astravita' ),
+				'page'    => __( 'Normal front page (Settings → Reading)', 'astravita' ),
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'astravita_member_page',
+		array(
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		'astravita_member_page',
+		array(
+			'section'         => 'astravita',
+			'type'            => 'dropdown-pages',
+			'label'           => __( 'Member page (for logged-in users)', 'astravita' ),
+			'description'     => __( 'For example your social network or activity page. Empty: logged-in users see the normal front page.', 'astravita' ),
+			'active_callback' => fn( $control ) => 'guests' === $control->manager->get_setting( 'astravita_front_mode' )->value(),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'astravita_member_redirect',
+		array(
+			'default'           => false,
 			'sanitize_callback' => 'wp_validate_boolean',
 		)
 	);
 	$wp_customize->add_control(
-		'astravita_designed_home',
+		'astravita_member_redirect',
 		array(
-			'section'     => 'astravita',
-			'type'        => 'checkbox',
-			'label'       => __( 'Use the designed home page', 'astravita' ),
-			'description' => __( 'Off: the front page shows its own page content (for example an Elementor layout).', 'astravita' ),
+			'section'         => 'astravita',
+			'type'            => 'checkbox',
+			'label'           => __( 'Send logged-in users to the member page address', 'astravita' ),
+			'description'     => __( 'Turn on for BuddyPress or BuddyBoss pages. Off: the member page is shown at the site address.', 'astravita' ),
+			'active_callback' => fn( $control ) => 'guests' === $control->manager->get_setting( 'astravita_front_mode' )->value(),
 		)
 	);
 

@@ -45,11 +45,16 @@ Zip the folder (or use the release zip) → WordPress → Appearance → Themes 
 
 ## Settings
 Appearance → Customize → **Astra Vita**:
-- *Use the designed home page* — off shows the front page's own content (e.g. the current Elementor layout).
+- **Front page shows**:
+  - *Astra Vita landing, for everyone* (default, the MVP);
+  - *Landing for logged-out visitors, member page for logged-in users*: pick the **Member page** (e.g. the social network). It is shown at the site address; tick *Send logged-in users to the member page address* for BuddyPress/BuddyBoss pages, which need their own URL;
+  - *Normal front page* (Settings → Reading).
 - Hero texts, rotating words, intro paragraph, e-mail, phone, social links, Volunteer/Partner links.
 
 Appearance → Menus: *Primary* and *Footer*. Appearance → Widgets: **Newsletter** — put the Hostinger Reach subscription block here; it shows under “Get involved”.
 
 Project list, pillars, steps, principles and marquee words are in `inc/data.php` (or filter them, e.g. `astravita_projects`, from a child theme).
+
+To put the landing on another page (e.g. About): edit the page → Template → **Astra Vita landing**.
 
 Pages built with Elementor render full width without the theme's page header. Template **Full width (no title)** is also available.
