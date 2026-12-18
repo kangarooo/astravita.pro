@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.7.3' );
+define( 'ASTRAVITA_VERSION', '1.7.4' );
 
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';

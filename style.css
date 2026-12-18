@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.7.3
+Version: 1.7.4
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -353,7 +353,8 @@ section[id]{scroll-margin-top:60px}
 .brand .brand-mark svg{width:100%;height:auto;overflow:visible}
 .brand .m-dippers{transform-box:fill-box;transform-origin:center;animation:ccw 90s linear infinite}
 .brand .m-line{stroke-dasharray:none}
-.brand:hover .m-dippers{animation-duration:6s}
+.brand .brand-mark svg{transition:transform .5s var(--ease)}
+.brand:hover .brand-mark svg{transform:scale(1.1)}
 .brand-name{display:flex;align-items:baseline;gap:.6em;white-space:nowrap;font-family:"Michroma","Unbounded",sans-serif;font-weight:400;letter-spacing:.2em;color:#f4f1ea;text-shadow:0 0 10px rgba(63,169,255,.45)}
 .brand-name small{font:400 .62rem "Michroma",sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#e8b962;text-shadow:none}
 @keyframes ccw{to{transform:rotate(-360deg)}}

@@ -22,7 +22,7 @@ Regenerate the SVGs with `python3 tools/gen_logo.py` (geometry is in the script)
 
 ## Effects
 - **Animated logo hero**: the infinity loop draws itself, then a light runs along it; Auseklis draws in gold and fills red with a pulsing halo; the four dippers appear star by star and slowly turn around Auseklis, like the sky around the pole star. The logo tilts with the mouse. A glowing planet horizon sits under the chrome ASTRA VITA title, with digital rain of Latvian letters (Ā Č Ē Ģ Š Ž …) at the sides.
-- **Seasons section**: as you scroll, the Big Dipper turns around Auseklis from Pavasaris to Ziema, and each season lights one step: Idea, Project, Team, Real result.
+- **Seasons section**: as you scroll, the Big Dipper turns around Auseklis from Spring to Winter, and each season lights one step: Idea, Project, Team, Real result.
 - **Place your own stars**: click the hero sky to add stars; each new star links to the last one, so visitors draw their own constellation. **Double-click** draws a heart constellation and shows "Love starts between stars".
 - **Warp jump**: "Explore the ecosystem" sends the star field into warp speed before flying down to the projects.
 - **Stardust trail** follows the cursor (mouse only).

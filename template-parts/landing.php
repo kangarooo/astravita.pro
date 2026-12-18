@@ -130,10 +130,10 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 		<div class="wrap seasons-grid">
 			<div class="seasons-sky" aria-hidden="true">
 				<div class="dial">
-					<span class="season-name s-0"><?php esc_html_e( 'Pavasaris', 'astravita' ); ?></span>
-					<span class="season-name s-1"><?php esc_html_e( 'Vasara', 'astravita' ); ?></span>
-					<span class="season-name s-2"><?php esc_html_e( 'Rudens', 'astravita' ); ?></span>
-					<span class="season-name s-3"><?php esc_html_e( 'Ziema', 'astravita' ); ?></span>
+					<span class="season-name s-0"><?php esc_html_e( 'Spring', 'astravita' ); ?></span>
+					<span class="season-name s-1"><?php esc_html_e( 'Summer', 'astravita' ); ?></span>
+					<span class="season-name s-2"><?php esc_html_e( 'Autumn', 'astravita' ); ?></span>
+					<span class="season-name s-3"><?php esc_html_e( 'Winter', 'astravita' ); ?></span>
 					<div class="dial-ring"></div>
 					<div class="dial-trail"></div>
 					<?php echo astravita_svg( 'dial' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?>
