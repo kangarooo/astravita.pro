@@ -154,7 +154,6 @@ function astravita_marquee_words() {
 			__( 'Local food', 'astravita' ),
 			__( 'Media', 'astravita' ),
 			__( 'Open source', 'astravita' ),
-			__( 'Rīga', 'astravita' ),
 		)
 	);
 }

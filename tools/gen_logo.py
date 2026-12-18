@@ -148,8 +148,8 @@ def svg(body, prefix, cls):
 
 
 INF_G = f'''<g class="lg-inf" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="inf-glow" d="{INF}" stroke="#4fb6ff" stroke-width="30" opacity=".1"/>
-<path class="inf-glow" d="{INF}" stroke="#6cc8ff" stroke-width="16" opacity=".18"/>
+<path class="inf-glow" d="{INF}" stroke="#4fb6ff" stroke-width="30" opacity=".1" pathLength="1000"/>
+<path class="inf-glow" d="{INF}" stroke="#6cc8ff" stroke-width="16" opacity=".18" pathLength="1000"/>
 <path class="inf-o" d="{INF_OUT}" stroke="#9fd8ff" stroke-width="1.6" opacity=".5" pathLength="1000"/>
 <path class="inf-a" d="{INF}" stroke="#8fd3ff" stroke-width="6.5" pathLength="1000"/>
 <path class="inf-b" d="{INF}" stroke="#f4fbff" stroke-width="2.2" pathLength="1000"/>
@@ -193,9 +193,9 @@ def small_mark():
 <path d="{INF}" stroke="#4fb6ff" stroke-width="62" opacity=".18"/>
 <path d="{INF}" stroke="#5cc0ff" stroke-width="34"/>
 <path d="{INF}" stroke="#e8f7ff" stroke-width="12"/></g>
-<g class="m-dippers"><g fill="none" stroke="#c9681a" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">{tubes}</g>
+<g class="m-spin"><g class="m-dippers"><g fill="none" stroke="#c9681a" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">{tubes}</g>
 <g fill="none" stroke="#ffc565" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">{tubes}</g>
-<g fill="#fffaf0">{dots}</g></g>
+<g fill="#fffaf0">{dots}</g></g></g>
 {med}
 </svg>'''
 

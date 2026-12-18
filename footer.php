@@ -12,7 +12,6 @@ $astravita_socials = array_filter(
 		'Facebook'  => astravita_opt( 'astravita_facebook' ),
 		'Instagram' => astravita_opt( 'astravita_instagram' ),
 		'TikTok'    => astravita_opt( 'astravita_tiktok' ),
-		'GitHub'    => astravita_opt( 'astravita_github' ),
 	)
 );
 ?>
@@ -61,7 +60,7 @@ $astravita_socials = array_filter(
 		</div>
 
 		<div class="footer-bottom">
-			<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> · <?php esc_html_e( 'Made in Rīga, Latvia', 'astravita' ); ?></span>
+			<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> · <?php esc_html_e( 'Made in Latvia', 'astravita' ); ?></span>
 			<button class="to-top" type="button"><?php esc_html_e( 'Back to the stars ↑', 'astravita' ); ?></button>
 		</div>
 	</div>

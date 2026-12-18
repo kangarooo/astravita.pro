@@ -517,14 +517,45 @@
 	const heroL = $('.hero--logo');
 	if (heroL) new IntersectionObserver(([en]) => heroL.classList.toggle('is-off', !en.isIntersecting)).observe(heroL);
 
-	/* ---------- Logo parallax ---------- */
-	const plx = $('[data-parallax]');
-	if (plx && finePointer && !reduce) {
-		plx.closest('section').addEventListener('pointermove', e => {
-			const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-			plx.style.setProperty('--pry', (x * 14) + 'deg');
-			plx.style.setProperty('--prx', (-y * 10) + 'deg');
-		});
+	/* ---------- Hero depth: layers follow the mouse, or the phone's tilt ---------- */
+	// Sets --mx / --my (-1..1) on the hero; CSS moves each layer by a different amount.
+	if (heroL && !reduce) {
+		let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+		const tick = () => {
+			x += (tx - x) * 0.07; y += (ty - y) * 0.07;
+			heroL.style.setProperty('--mx', x.toFixed(4));
+			heroL.style.setProperty('--my', y.toFixed(4));
+			raf = Math.abs(tx - x) > 0.0005 || Math.abs(ty - y) > 0.0005 ? requestAnimationFrame(tick) : 0;
+		};
+		const clamp = v => Math.max(-1, Math.min(1, v));
+		const aim = (a, b) => {
+			tx = clamp(a); ty = clamp(b);
+			if (!raf && !heroL.classList.contains('is-off')) raf = requestAnimationFrame(tick);
+		};
+		if (finePointer) {
+			heroL.addEventListener('pointermove', e => aim(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
+			heroL.addEventListener('pointerleave', () => aim(0, 0));
+		} else if ('DeviceOrientationEvent' in window) {
+			// phone: tilt from the angle it was held at; that rest angle slowly follows the hand
+			let base = null;
+			const onTilt = e => {
+				if (e.beta == null || e.gamma == null) return;
+				if (!base) base = [e.beta, e.gamma];
+				const db = e.beta - base[0], dg = e.gamma - base[1];
+				base[0] += db * 0.006; base[1] += dg * 0.006;
+				const turn = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+				if (turn === 90) aim(db / 18, -dg / 18);
+				else if (turn === -90 || turn === 270) aim(-db / 18, dg / 18);
+				else aim(dg / 18, db / 18);
+			};
+			const start = () => window.addEventListener('deviceorientation', onTilt);
+			if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+				// iPhone asks once, on the first tap in the hero
+				heroL.addEventListener('click', () => {
+					DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') start(); }).catch(() => {});
+				}, { once: true });
+			} else start();
+		}
 	}
 
 	/* ---------- Seasons: the Great Dipper turns around the pole star ---------- */

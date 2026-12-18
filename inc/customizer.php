@@ -24,13 +24,12 @@ function astravita_defaults() {
 		'astravita_hero_tagline'  => __( 'One ecosystem for a better life.', 'astravita' ),
 		'astravita_hero_text'     => __( 'Connected civic, tech, health and creative projects that share one identity while each keeps its own purpose.', 'astravita' ),
 		'astravita_triad'         => __( 'Life, Knowledge, Freedom', 'astravita' ),
-		'astravita_intro'         => __( 'Astra Vita is an umbrella brand and open ecosystem from Riga, Latvia. Projects share identity, teams, events, commerce, safety and AI, while each keeps its own purpose and site.', 'astravita' ),
+		'astravita_intro'         => __( 'Astra Vita is an umbrella brand and open ecosystem from Latvia. Projects share identity, teams, events, commerce, safety and AI, while each keeps its own purpose and site.', 'astravita' ),
 		'astravita_email'         => 'info@astravita.pro',
 		'astravita_phone'         => '',
 		'astravita_facebook'      => '',
 		'astravita_instagram'     => '',
 		'astravita_tiktok'        => '',
-		'astravita_github'        => 'https://github.com/kangarooo',
 		'astravita_cta_volunteer' => home_url( '/contact/' ),
 		'astravita_cta_partner'   => home_url( '/contact/' ),
 	);
@@ -155,7 +154,6 @@ function astravita_customize( $wp_customize ) {
 		'astravita_facebook'      => 'Facebook URL',
 		'astravita_instagram'     => 'Instagram URL',
 		'astravita_tiktok'        => 'TikTok URL',
-		'astravita_github'        => 'GitHub URL',
 	);
 	foreach ( $urls as $key => $label ) {
 		$wp_customize->add_setting(

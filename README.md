@@ -64,3 +64,6 @@ Pages built with Elementor render full width without the theme's page header. Te
 
 ## Performance notes
 Avoid animating anything under a CSS `filter: blur()`, `mix-blend-mode` or `backdrop-filter`, and SVG blur filters: the browser repaints the blur on every frame. Glows here are soft gradients or stacked strokes. Continuous motion (logo turn, rays, halo pulse, flare) runs on whole HTML layers with `transform`/`opacity`, and the hero's motion pauses when it is off screen.
+
+## Hero depth
+The hero's layers move by different amounts as the mouse moves (the space photo and stars against it, the logo, stars and title with it), and the logo tilts in 3D. On phones the same happens when the phone is tilted; iPhones ask for motion access on the first tap in the hero. It is off for visitors who prefer reduced motion.

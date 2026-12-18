@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.7.4
+Version: 1.8.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -351,7 +351,10 @@ section[id]{scroll-margin-top:60px}
    ===================================================================== */
 .brand .brand-mark{display:block;width:50px;color:var(--gold);flex:none}
 .brand .brand-mark svg{width:100%;height:auto;overflow:visible}
-.brand .m-dippers{transform-box:fill-box;transform-origin:center;animation:ccw 90s linear infinite}
+.brand .m-dippers{transform-box:view-box;transform-origin:0 0;animation:ccw 90s linear infinite}
+/* hover: a second, faster turn is added on top; it pauses (keeps its angle) when the mouse leaves, so nothing jumps */
+.brand .m-spin{transform-box:view-box;transform-origin:0 0;animation:ccw 3s linear infinite paused}
+.brand:hover .m-spin,.brand:focus-visible .m-spin{animation-play-state:running}
 .brand .m-line{stroke-dasharray:none}
 .brand .brand-mark svg{transition:transform .5s var(--ease)}
 .brand:hover .brand-mark svg{transform:scale(1.1)}
@@ -490,7 +493,19 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .hero--logo canvas.rain{opacity:.28}
 
 /* layered logo: continuous motion runs on whole layers (compositor), not inside the SVG */
-.hero-logo{--lw:min(720px,98vw,62vh);position:relative;width:var(--lw);aspect-ratio:1280/1040;margin:0 auto 18px;transform:perspective(1000px) rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg));transition:transform .8s var(--ease)}
+.hero-logo{--lw:min(720px,98vw,62vh);position:relative;width:var(--lw);aspect-ratio:1280/1040;margin:0 auto 18px;transform:perspective(900px) rotateX(calc(var(--my) * -13deg)) rotateY(calc(var(--mx) * 17deg));translate:calc(var(--mx) * 16px) calc(var(--my) * 10px)}
+/* depth: far layers move against the pointer, near layers with it */
+.hero--logo{--mx:0;--my:0}
+.hero-space{translate:calc(var(--mx) * -34px) calc(var(--my) * -22px)}
+.hero--logo canvas.sky{translate:calc(var(--mx) * -14px) calc(var(--my) * -9px)}
+.hero-beam{translate:calc(var(--mx) * -6px) 0}
+.lg-l--halo{translate:calc(var(--mx) * -6px) calc(var(--my) * -4px)}
+.lg-l--rays{translate:calc(var(--mx) * -12px) calc(var(--my) * -8px)}
+.lg-l--inf{translate:calc(var(--mx) * 4px) calc(var(--my) * 3px)}
+.lg-l--dippers{translate:calc(var(--mx) * 16px) calc(var(--my) * 11px)}
+.lg-l--star{translate:calc(var(--mx) * 26px) calc(var(--my) * 18px)}
+.lg-l--flare{translate:calc(var(--mx) * 30px) calc(var(--my) * 20px)}
+.hero--logo .hero-title,.hero--logo .hero-pro,.hero--logo .hero-kicker{translate:calc(var(--mx) * 8px) calc(var(--my) * 5px)}
 .lg-l{position:absolute;inset:0;pointer-events:none}
 .lg-l svg{display:block;width:100%;height:100%;overflow:visible}
 .lg-l--halo{inset:14% 26%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,240,224,.95),rgba(255,106,90,.5) 16%,rgba(90,140,255,.14) 45%,transparent 100%);opacity:0;transform:scale(.3);animation:haloIn 1.6s var(--ease) .1s forwards,halo 5s ease-in-out 4.8s infinite;will-change:transform,opacity}
@@ -508,9 +523,10 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .hero-logo .sf{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.55) rotate(-45deg);animation:starIn 1s var(--ease) .75s forwards}
 .hero-logo .sc{opacity:0;animation:fadeIn .8s ease .95s forwards}
 .hero-logo .sl-s,.hero-logo .sl-h{opacity:0;animation:fadeIn .6s ease 1.1s forwards}
-.hero-logo .inf-a,.hero-logo .inf-b,.hero-logo .inf-o{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.6s cubic-bezier(.65,0,.35,1) .2s forwards}
-.hero-logo .inf-o{animation-delay:.5s}
-.hero-logo .inf-glow,.hero-logo .inf-dust{opacity:0;animation:fadeIn 1.2s ease 2.2s forwards}
+/* the infinity is traced at an even speed, glow and all, starting once page setup is done */
+.hero-logo .inf-a,.hero-logo .inf-b,.hero-logo .inf-glow,.hero-logo .inf-o{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.3s cubic-bezier(.3,.05,.7,.95) .6s forwards}
+.hero-logo .inf-o{animation-delay:.85s}
+.hero-logo .inf-dust{opacity:0;animation:fadeIn 1s ease 2.8s forwards}
 .hero-logo .inf-run{opacity:0;stroke-dasharray:60 940;animation:run 6s linear 4.8s infinite,fadeTo90 .6s ease 4.8s forwards}
 .hero-logo .ds{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0);animation:pop .55s var(--ease) calc(2.75s + var(--j) * .24s) forwards}
 .hero-logo .ds.tw{animation:pop .55s var(--ease) calc(2.75s + var(--j) * .24s) forwards,sparkle 4.2s ease-in-out calc(5.2s + var(--j) * .9s) infinite}

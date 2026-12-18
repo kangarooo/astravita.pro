@@ -71,7 +71,7 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 				<span class="kicker"><?php esc_html_e( 'What is Astra Vita', 'astravita' ); ?></span>
 				<h2 class="h-lg" style="margin-top:.6em"><?php esc_html_e( 'Connected projects, shared capabilities', 'astravita' ); ?></h2>
 			</div>
-			<p class="scrub" data-scrub data-highlight="<?php echo esc_attr( __( 'open,ecosystem,Riga,Latvia,purpose', 'astravita' ) ); ?>"><?php echo esc_html( astravita_opt( 'astravita_intro' ) ); ?></p>
+			<p class="scrub" data-scrub data-highlight="<?php echo esc_attr( __( 'open,ecosystem,Latvia,purpose', 'astravita' ) ); ?>"><?php echo esc_html( astravita_opt( 'astravita_intro' ) ); ?></p>
 		</div>
 
 		<div class="cards">
@@ -195,7 +195,7 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 			<div class="cta-content">
 				<span class="kicker"><?php esc_html_e( 'Get involved', 'astravita' ); ?></span>
 				<h2 class="h-xl" style="margin:.4em 0 .3em"><?php esc_html_e( 'Volunteer, partner or follow along', 'astravita' ); ?></h2>
-				<p class="lead"><?php esc_html_e( 'Join as a volunteer, partner with a project, or get updates from the ecosystem. A real person in Riga reads every message.', 'astravita' ); ?></p>
+				<p class="lead"><?php esc_html_e( 'Join as a volunteer, partner with a project, or get updates from the ecosystem. A real person reads every message.', 'astravita' ); ?></p>
 				<div class="btn-row" style="margin-top:28px">
 					<a class="btn magnetic" href="<?php echo esc_url( astravita_opt( 'astravita_cta_volunteer' ) ); ?>"><?php esc_html_e( 'Volunteer', 'astravita' ); ?> <span class="arrow">→</span></a>
 					<a class="btn btn--gold magnetic" href="<?php echo esc_url( astravita_opt( 'astravita_cta_partner' ) ); ?>"><?php esc_html_e( 'Partner with us', 'astravita' ); ?></a>
