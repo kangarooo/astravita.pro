@@ -19,6 +19,7 @@ $astravita_socials = array_filter(
 </main>
 
 <?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'footer' ) ) : ?>
+<div class="josta" data-josta aria-hidden="true"><i></i></div>
 <footer class="site-footer">
 	<div class="wrap">
 		<p class="footer-word" aria-hidden="true">ASTRA VITA</p>

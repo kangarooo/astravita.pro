@@ -61,7 +61,7 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 	</div>
 </div>
 
-<div class="ornament" aria-hidden="true"></div>
+<div class="josta" data-josta aria-hidden="true"><i></i></div>
 
 <section class="section" id="about">
 	<div class="wrap">
@@ -184,6 +184,7 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 <section class="section" id="get-involved" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta reveal">
+			<div class="josta-v" aria-hidden="true"></div>
 			<svg class="orbits" viewBox="0 0 400 400" aria-hidden="true">
 				<g class="o1"><circle cx="200" cy="200" r="190"/><circle cx="390" cy="200" r="5" fill="#f0c06a" stroke="none"/></g>
 				<g class="o2"><circle cx="200" cy="200" r="135"/><circle cx="200" cy="65" r="6" fill="#41d99a" stroke="none"/></g>

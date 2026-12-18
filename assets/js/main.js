@@ -25,6 +25,7 @@
 		scrubText();
 		stepsProgress();
 		seasonsProgress();
+		beltDrift();
 		ticking = false;
 	};
 	window.addEventListener('scroll', () => {
@@ -533,6 +534,20 @@
 		const idx = Math.min(n - 1, Math.round(k * (n - 1)));
 		steps.forEach((s, i) => s.classList.toggle('on', i === idx));
 		$$('.season-name', seasons).forEach((s, i) => s.classList.toggle('on', i === idx % 4));
+	}
+
+	/* ---------- Lielvarde belts: weave in, drift with scroll ---------- */
+	const belts = $$('[data-josta]');
+	const weaveIO = new IntersectionObserver(entries => entries.forEach(en => {
+		if (en.isIntersecting) { en.target.classList.add('is-woven'); weaveIO.unobserve(en.target); }
+	}), { threshold: 0.3 });
+	belts.forEach(b => weaveIO.observe(b));
+	const ctaBelt = $('.josta-v');
+	function beltDrift() {
+		if (reduce) return;
+		const y = window.scrollY;
+		belts.forEach((b, i) => b.style.setProperty('--jx', ((i % 2 ? -1 : 1) * y * 0.25).toFixed(1)));
+		if (ctaBelt) ctaBelt.style.setProperty('--jy', (y * 0.2).toFixed(1));
 	}
 
 	onScroll();

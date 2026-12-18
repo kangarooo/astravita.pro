@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.2.0
+Version: 1.3.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -470,3 +470,23 @@ canvas.rain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:
 @keyframes curtain{0%{transform:skewX(-18deg) scaleY(.8) translateX(-4%);opacity:.45}50%{transform:skewX(12deg) scaleY(1.05) translateX(3%);opacity:1}100%{transform:skewX(-6deg) scaleY(.9) translateX(6%);opacity:.6}}
 @media (hover:none){.sky-hint{display:none}}
 @media (prefers-reduced-motion:reduce){.stardust,.sky-hint{display:none}.borealis i{animation:none}}
+
+
+/* =====================================================================
+   v1.3 — Lielvārde belt patterns (Lielvārdes jostas raksti)
+   ===================================================================== */
+.josta{--jx:0;--tile:url(assets/img/josta.svg);position:relative;height:54px;overflow:hidden;z-index:1}
+.josta > i{position:absolute;inset:0;background:var(--tile) calc(var(--jx) * 1px) 0/auto 100% repeat-x;box-shadow:inset 0 0 0 1px rgba(142,16,32,.6);clip-path:inset(0 100% 0 0);transition:clip-path 1.8s steps(36,end)}
+.josta.is-woven > i{clip-path:inset(0 0 0 0)}
+.josta.is-woven{box-shadow:0 10px 40px -12px rgba(179,24,44,.6)}
+.josta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:300% 100%;background-position:150% 0;mix-blend-mode:soft-light;animation:jostaShine 6s ease-in-out 2s infinite}
+@keyframes jostaShine{0%{background-position:150% 0}40%,100%{background-position:-50% 0}}
+.josta--dark{--tile:url(assets/img/josta-dark.svg)}
+.josta--thin{height:30px;position:absolute;left:0;right:0;bottom:0}
+.site-footer{margin-top:0}
+main + .josta{margin-top:clamp(40px,6vw,80px)}
+.josta + .site-footer{border-top:0}
+.cta .josta-v{position:absolute;left:0;top:0;bottom:0;width:46px;background:url(assets/img/josta-v.svg) 0 calc(var(--jy,0) * 1px)/100% auto repeat-y;box-shadow:4px 0 30px -6px rgba(179,24,44,.7);z-index:1}
+.cta{padding-left:calc(46px + clamp(24px,6vw,80px))}
+@media (max-width:700px){.josta{height:40px}.cta .josta-v{width:30px}.cta{padding-left:calc(30px + 22px)}}
+@media (prefers-reduced-motion:reduce){.josta > i{clip-path:none}.josta::after{animation:none}}

@@ -21,4 +21,5 @@ $astravita_args = wp_parse_args( $args ?? array(), array( 'title' => '', 'kicker
 			<p class="meta reveal" style="--d:.16s"><?php echo wp_kses_post( $astravita_args['meta'] ); ?></p>
 		<?php endif; ?>
 	</div>
+	<div class="josta josta--dark josta--thin" data-josta aria-hidden="true"><i></i></div>
 </header>
