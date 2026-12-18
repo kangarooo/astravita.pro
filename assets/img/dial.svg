@@ -16,8 +16,7 @@
 <circle cx="-240" cy="5" r="7.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-172" cy="5" r="9.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-260" cy="-87" r="7.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-208" cy="-115" r="4.4" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-202" cy="-180" r="9.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-180" cy="-243" r="8.5" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/><circle cx="-202" cy="-305" r="9.2" fill="#fffaf0" stroke="none" style="filter:drop-shadow(0 0 6px #ffb347)"/>
 </g>
 <g class="dial-medal">
-<circle r="118" fill="url(#avdDisc)"/>
-
+<circle r="73.2" fill="url(#avdHalo)" opacity=".55"/>
 <g class="lg-star">
 <path class="sf" d="M-34 -104L0 -69L34 -104L34 -34L-34 -34ZM104 -34L69 0L104 34L34 34L34 -34ZM34 104L0 69L-34 104L-34 34L34 34ZM-104 34L-69 0L-104 -34L-34 -34L-34 34Z" fill="url(#avdRed)"/>
 <path class="sc" d="M-34 -34H34V34H-34Z" fill="url(#avdCore)"/>
@@ -25,9 +24,5 @@
 <path class="sl" d="M-34 -104L-34 -34M34 -104L34 -34M-34 -104L34 -34M34 -104L-34 -34M-34 -34L34 -34M104 -34L34 -34M104 34L34 34M104 -34L34 34M104 34L34 -34M34 -34L34 34M34 104L34 34M-34 104L-34 34M34 104L-34 34M-34 104L34 34M34 34L-34 34M-104 34L-34 34M-104 -34L-34 -34M-104 34L-34 -34M-104 -34L-34 34M-34 34L-34 -34" fill="none" stroke="url(#avdGold)" stroke-width="8.5" stroke-linecap="round" pathLength="1000"/>
 <path class="sl-h" d="M-34 -104L-34 -34M34 -104L34 -34M-34 -104L34 -34M34 -104L-34 -34M-34 -34L34 -34M104 -34L34 -34M104 34L34 34M104 -34L34 34M104 34L34 -34M34 -34L34 34M34 104L34 34M-34 104L-34 34M34 104L-34 34M-34 104L34 34M34 34L-34 34M-104 34L-34 34M-104 -34L-34 -34M-104 34L-34 -34M-104 -34L-34 34M-34 34L-34 -34" fill="none" stroke="#fff6d6" stroke-width="2" stroke-linecap="round" opacity=".55" transform="translate(-1.5 -1.5)"/>
 </g>
-<ellipse class="lg-shine" cx="-30" cy="-59" rx="85" ry="49.6" fill="url(#avdShine)"/>
-<circle r="118" fill="none" stroke="#6b4310" stroke-width="16"/>
-<circle class="lg-rim" r="118" fill="none" stroke="url(#avdGold)" stroke-width="11"/>
-<circle r="109" fill="none" stroke="#ffe7a8" stroke-width="1.5" opacity=".6"/>
 </g>
 </svg>

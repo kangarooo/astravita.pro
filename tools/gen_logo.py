@@ -47,34 +47,29 @@ def dipper_pts(k, scale=1.0):
 
 def tube_d(pts, rim=None):
     d = ''.join(f'M{f(pts[a][0])} {f(pts[a][1])}L{f(pts[b][0])} {f(pts[b][1])}' for a, b in EDGES)
-    if rim:  # stem from Phecda into the medallion
+    if rim:  # stem from Phecda into the corner of Auseklis' centre square
         x, y = pts[6]
-        r = math.hypot(x, y)
-        d += f'M{f(x)} {f(y)}L{f(x * rim / r)} {f(y * rim / r)}'
+        cx, cy = math.copysign(rim, x), math.copysign(rim, y)
+        d += f'M{f(x)} {f(y)}L{f(cx)} {f(cy)}'
     return d
 
 
 # ---- Infinity: two superellipse loops joined behind the medallion --------
-def infinity(cx=388, rx=208, ry=146, n=2.35, th0=24, steps=90):
-    e = 2 / n
-
-    def loop(sign):  # sign -1 = left loop, +1 = right
+def infinity(A=588, B=158, q=0.72, r=0.9, steps=120):
+    """Smooth figure-eight. Returns (left, right) loops, each starting and ending at the centre."""
+    def half(sign):
         pts = []
         for i in range(steps + 1):
-            th = math.radians(-th0 - (360 - 2 * th0) * i / steps)  # inner-top -> top -> outer -> bottom -> inner-bottom
-            c, s = math.cos(th), math.sin(th)
-            x = rx * math.copysign(abs(c) ** e, c)
-            y = ry * math.copysign(abs(s) ** e, s)
-            pts.append((sign * (cx - x), y))
-        return pts
-
-    left, right = loop(-1), loop(1)
-    right = [(x, -y) for x, y in right]  # so the crossing runs through the centre
-    pts = [(0, 0)] + left + [(0, 0)] + right + [(0, 0)]
-    return 'M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in pts)
+            t = math.pi * i / steps
+            s2 = math.sin(2 * t)
+            x = A * math.sin(t) ** r
+            y = -B * math.copysign(abs(s2) ** q, s2)
+            pts.append((sign * x, y))
+        return 'M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in pts)
+    return half(-1), half(1)
 
 
-INF = infinity()
+INF_L, INF_R = infinity()
 
 # ---- shared defs ---------------------------------------------------------
 DEFS = '''<defs>
@@ -102,8 +97,7 @@ def medallion(R=205, S=60, L=180, ticks=True, cls='lg-medal'):
             segs.append(f'M{f(r1 * math.cos(a))} {f(r1 * math.sin(a))}L{f((R - 18) * math.cos(a))} {f((R - 18) * math.sin(a))}')
         tk = f'<path class="lg-ticks" d="{"".join(segs)}" stroke="#d6b06a" stroke-width="2.4" opacity=".55"/>'
     return f'''<g class="{cls}">
-<circle r="{R}" fill="url(#avDisc)"/>
-{tk}
+<circle r="{f(R * .62)}" fill="url(#avHalo)" opacity=".55"/>
 <g class="lg-star">
 <path class="sf" d="{fill}" fill="url(#avRed)"/>
 <path class="sc" d="{core}" fill="url(#avCore)"/>
@@ -111,10 +105,6 @@ def medallion(R=205, S=60, L=180, ticks=True, cls='lg-medal'):
 <path class="sl" d="{lines}" fill="none" stroke="url(#avGold)" stroke-width="8.5" stroke-linecap="round" pathLength="1000"/>
 <path class="sl-h" d="{lines}" fill="none" stroke="#fff6d6" stroke-width="2" stroke-linecap="round" opacity=".55" transform="translate(-1.5 -1.5)"/>
 </g>
-<ellipse class="lg-shine" cx="-30" cy="-{f(R * .5)}" rx="{f(R * .72)}" ry="{f(R * .42)}" fill="url(#avShine)"/>
-<circle r="{R}" fill="none" stroke="#6b4310" stroke-width="16"/>
-<circle class="lg-rim" r="{R}" fill="none" stroke="url(#avGold)" stroke-width="11"/>
-<circle r="{R - 9}" fill="none" stroke="#ffe7a8" stroke-width="1.5" opacity=".6"/>
 </g>'''
 
 
@@ -129,7 +119,7 @@ def dippers_full():
     out = []
     for k, name in enumerate(NAMES):
         pts = dipper_pts(k)
-        d = tube_d(pts, rim=190)
+        d = tube_d(pts, rim=48)
         stars = ''.join(sparkle(x, y, 0.72 + 0.16 * (3.4 - MAG[j]), j) for j, (x, y) in enumerate(pts))
         out.append(
             f'<g class="dipper dipper--{name}" style="--k:{k}">'
@@ -152,12 +142,16 @@ full = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-640 -490 1280 980" 
 <circle class="lg-halo" r="520" fill="url(#avHalo)"/>
 <g class="lg-rays" stroke="#ffd08a" stroke-width="2" opacity=".28">{rays}</g>
 <g class="lg-inf" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="inf-glow" d="{INF}" stroke="#4fb6ff" stroke-width="30" opacity=".35" filter="url(#avBlur)"/>
-<path class="inf-a" d="{INF}" stroke="#8fd3ff" stroke-width="13" pathLength="1000"/>
-<path class="inf-b" d="{INF}" stroke="#f2fbff" stroke-width="3.2" pathLength="1000"/>
-<path class="inf-run" d="{INF}" stroke="#ffffff" stroke-width="8" pathLength="1000" opacity="0"/>
+<path class="inf-glow" d="{INF_L}" stroke="#4fb6ff" stroke-width="30" opacity=".35" filter="url(#avBlur)"/>
+<path class="inf-a" d="{INF_L}" stroke="#8fd3ff" stroke-width="13" pathLength="1000"/>
+<path class="inf-b" d="{INF_L}" stroke="#f2fbff" stroke-width="3.2" pathLength="1000"/>
+<path class="inf-run" d="{INF_L}" stroke="#ffffff" stroke-width="8" pathLength="1000" opacity="0"/>
+<path class="inf-glow" d="{INF_R}" stroke="#4fb6ff" stroke-width="30" opacity=".35" filter="url(#avBlur)"/>
+<path class="inf-a" d="{INF_R}" stroke="#8fd3ff" stroke-width="13" pathLength="1000"/>
+<path class="inf-b" d="{INF_R}" stroke="#f2fbff" stroke-width="3.2" pathLength="1000"/>
+<path class="inf-run" d="{INF_R}" stroke="#ffffff" stroke-width="8" pathLength="1000" opacity="0"/>
 </g>
-<g class="lg-dippers" fill="none" stroke-linecap="round" stroke-linejoin="round">{dippers_full()}</g>
+<g class="lg-dippers"><g class="lg-spin" fill="none" stroke-linecap="round" stroke-linejoin="round">{dippers_full()}</g></g>
 {medallion()}
 <g class="lg-flare">
 <rect x="-640" y="-7" width="1280" height="14" fill="url(#avFlare)" opacity=".35" filter="url(#avBlurS)"/>
@@ -172,7 +166,7 @@ SM_DEFS = DEFS.replace('id="av', 'id="avm').replace('url(#av', 'url(#avm')
 
 
 def small_mark():
-    tubes = ''.join(f'<path d="{tube_d(dipper_pts(k), rim=190)}"/>' for k in range(4))
+    tubes = ''.join(f'<path d="{tube_d(dipper_pts(k), rim=50)}"/>' for k in range(4))
     dots = ''.join(f'<circle cx="{f(x)}" cy="{f(y)}" r="15"/>' for k in range(4) for x, y in dipper_pts(k))
     med = medallion(R=205, S=62, L=182, ticks=False, cls='m-medal').replace('url(#av', 'url(#avm')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 -480 960 960" class="av-mark">
@@ -190,7 +184,7 @@ open(os.path.join(OUT, 'mark-simple.svg'), 'w').write(simple)
 # ---- favicon: the medallion alone, bold --------------------------------------
 fill, core, lines = star_paths(66, 186)
 fav = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -250 500 500">
-<circle r="240" fill="#0b1240" stroke="#f0b44c" stroke-width="20"/>
+<rect x="-250" y="-250" width="500" height="500" rx="110" fill="#0b1240"/>
 <path d="{fill}" fill="#ff3348"/><path d="{core}" fill="#ff6a5a"/>
 <path d="{lines}" fill="none" stroke="#ffd98a" stroke-width="20" stroke-linecap="round"/></svg>'''
 open(os.path.join(OUT, 'favicon.svg'), 'w').write(fav)
