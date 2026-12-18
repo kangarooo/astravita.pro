@@ -189,6 +189,10 @@ def small_mark():
     med = medallion(R=205, S=62, L=182, cls='m-medal', halo=False).replace('url(#av', 'url(#avm')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 -480 960 960" class="av-mark">
 {SM_DEFS}
+<g class="m-inf" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="scale(.8)">
+<path d="{INF}" stroke="#4fb6ff" stroke-width="62" opacity=".18"/>
+<path d="{INF}" stroke="#5cc0ff" stroke-width="34"/>
+<path d="{INF}" stroke="#e8f7ff" stroke-width="12"/></g>
 <g class="m-dippers"><g fill="none" stroke="#c9681a" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">{tubes}</g>
 <g fill="none" stroke="#ffc565" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">{tubes}</g>
 <g fill="#fffaf0">{dots}</g></g>
