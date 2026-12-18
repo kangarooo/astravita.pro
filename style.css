@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.8.0
+Version: 1.8.1
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -364,7 +364,7 @@ section[id]{scroll-margin-top:60px}
 @keyframes cw{to{transform:rotate(360deg)}}
 
 /* hero */
-.hero--logo{padding:96px 0 80px;align-items:start}
+.hero--logo{padding:84px 0 80px;align-items:start}
 @keyframes haloIn{to{opacity:1;transform:scale(1)}}
 @keyframes coreIn{0%{opacity:0;filter:brightness(3)}40%{opacity:1;filter:brightness(2.2)}100%{opacity:1;filter:none}}
 @keyframes unfold{0%{opacity:0;transform:scale(.12) rotate(-160deg)}25%{opacity:1}100%{opacity:1;transform:none}}
@@ -436,9 +436,15 @@ canvas.rain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:
    ===================================================================== */
 .hero--logo{cursor:crosshair}
 .hero--logo a,.hero--logo button{cursor:pointer}
-.sky-hint{position:absolute;left:var(--gutter);bottom:26px;margin:0;font-size:.78rem;letter-spacing:.06em;color:var(--muted);opacity:0;animation:fadeUp 1s var(--ease) 3.4s forwards;z-index:2;display:flex;align-items:center;gap:.6em}
-.sky-hint::before{content:"✦";color:var(--gold);animation:twinkle 2s ease-in-out infinite}
-.has-stars .sky-hint{opacity:0!important;transition:opacity .6s}
+/* how-to strip at the top of the hero */
+.sky-hint{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.7em;max-width:min(92vw,900px);margin:0 auto 14px;padding:.55em 1.2em;border:1px solid rgba(232,185,98,.45);border-radius:999px;background:rgba(6,10,28,.72);font-size:.86rem;line-height:1.45;letter-spacing:.03em;color:#e9ecf8;box-shadow:0 0 24px rgba(232,185,98,.18);opacity:0;animation:fadeUp .9s var(--ease) .5s forwards,hintGlow 3s ease-in-out 1.6s 3;transition:opacity .6s}
+.sky-hint::before{content:"✦";flex:none;color:var(--gold);animation:twinkle 2s ease-in-out infinite}
+.sky-hint i{font-style:normal;color:var(--gold);margin:0 .15em}
+.sky-hint .hint-touch{display:none}
+@media (hover:none){.sky-hint .hint-fine{display:none}.sky-hint .hint-touch{display:inline}}
+@media (max-width:700px){.sky-hint{font-size:.76rem;padding:.5em 1em;margin-bottom:8px}}
+@keyframes hintGlow{50%{box-shadow:0 0 34px rgba(232,185,98,.45);border-color:rgba(232,185,98,.85)}}
+.has-stars .sky-hint{opacity:.6!important}
 .love-note{position:absolute;left:50%;top:44%;margin:0;z-index:3;pointer-events:none;font-family:var(--font-display);font-weight:600;font-size:clamp(1.6rem,4vw,3.2rem);white-space:nowrap;background:linear-gradient(90deg,#ffd1d8,#ff3348,#f0c06a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,51,72,.7));opacity:0;transform:translate(-50%,-50%) scale(.6)}
 .love-note.show{animation:love 2.8s var(--ease) forwards}
 @keyframes love{0%{opacity:0;transform:translate(-50%,-50%) scale(.6);letter-spacing:.4em}25%{opacity:1;transform:translate(-50%,-50%) scale(1);letter-spacing:.02em}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1.04)}}
@@ -454,8 +460,7 @@ canvas.rain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:
 .borealis i:nth-child(3){left:50%;animation-duration:15s;animation-delay:-9s}
 .borealis i:nth-child(4){left:74%;width:26%;animation-duration:19s;animation-delay:-3s;background:linear-gradient(180deg,transparent,rgba(92,200,255,.4) 50%,rgba(124,108,255,.3) 80%,transparent)}
 @keyframes curtain{0%{transform:skewX(-18deg) scaleY(.8) translateX(-4%);opacity:.45}50%{transform:skewX(12deg) scaleY(1.05) translateX(3%);opacity:1}100%{transform:skewX(-6deg) scaleY(.9) translateX(6%);opacity:.6}}
-@media (hover:none){.sky-hint{display:none}}
-@media (prefers-reduced-motion:reduce){.stardust,.sky-hint{display:none}.borealis i{animation:none}}
+@media (prefers-reduced-motion:reduce){.sky-hint{opacity:1;animation:none}.stardust{display:none}.borealis i{animation:none}}
 
 
 /* =====================================================================
@@ -515,6 +520,12 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .lg-l--dippers{opacity:0;transform:scale(.12) rotate(-160deg);animation:unfold 1.4s cubic-bezier(.16,1,.3,1) 1.5s forwards;will-change:transform,opacity}
 @keyframes unfold{0%{opacity:0;transform:scale(.12) rotate(-160deg)}25%{opacity:1}100%{opacity:1;transform:none}}
 .lg-spinner{position:absolute;inset:0;animation:ccw 240s linear 4.6s infinite;will-change:transform}
+/* faster turn on top while hovered or after a tap; pausing keeps the angle, so it never jumps */
+.lg-boost{position:absolute;inset:0;animation:ccw 5s linear infinite paused}
+.hero-logo{cursor:pointer}
+@media (hover:hover){.hero-logo:hover .lg-boost{animation-play-state:running}}
+.hero-logo.is-boost .lg-boost{animation-play-state:running}
+.hero--logo{touch-action:manipulation}
 .lg-l--flare{top:50%;bottom:auto;height:14px;margin-top:-7px;background:radial-gradient(ellipse 12% 30% at 50% 50%,#fff,transparent),linear-gradient(90deg,transparent,rgba(191,232,255,.9) 50%,transparent) center/100% 2px no-repeat,linear-gradient(90deg,transparent,rgba(191,232,255,.22) 50%,transparent);opacity:0;transform:scaleX(0);animation:flare 1.1s cubic-bezier(.16,1,.3,1) 4.3s forwards,flareP 6s ease-in-out 5.5s infinite;will-change:transform,opacity}
 @keyframes flare{0%{opacity:0;transform:scaleX(0)}35%{opacity:1}100%{opacity:1;transform:scaleX(1)}}
 @keyframes flareP{0%,100%{opacity:1}50%{opacity:.55}}

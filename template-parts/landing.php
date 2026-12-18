@@ -17,12 +17,16 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 	<canvas class="rain" data-rain aria-hidden="true"></canvas>
 
 	<div class="wrap hero-inner">
+		<p class="sky-hint" aria-hidden="true">
+			<span class="hint-fine"><?php esc_html_e( 'Click the sky to place a star', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Double-click for a heart', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Hover the logo to spin it', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Move the mouse to look around', 'astravita' ); ?></span>
+			<span class="hint-touch"><?php esc_html_e( 'Tap the sky for a star', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Double-tap for a heart', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Tap the logo to spin it', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Tilt your phone', 'astravita' ); ?></span>
+		</p>
 		<div class="hero-logo" data-parallax aria-hidden="true">
 			<?php // Stacked layers: the browser can turn and scale each one without repainting the others. ?>
 			<div class="lg-l lg-l--halo"></div>
 			<div class="lg-l lg-l--rays"><?php echo astravita_svg( 'mark-rays' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
 			<div class="lg-l lg-l--inf"><?php echo astravita_svg( 'mark-inf' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
-			<div class="lg-l lg-l--dippers"><div class="lg-spinner"><?php echo astravita_svg( 'mark-dippers' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div></div>
+			<div class="lg-l lg-l--dippers"><div class="lg-spinner"><div class="lg-boost"><?php echo astravita_svg( 'mark-dippers' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div></div></div>
 			<div class="lg-l lg-l--star"><?php echo astravita_svg( 'mark-star' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
 			<div class="lg-l lg-l--flare"></div>
 		</div>
@@ -47,7 +51,6 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 			</p>
 		<?php endif; ?>
 	</div>
-	<p class="sky-hint" aria-hidden="true"><?php esc_html_e( 'Click the sky to place your star · double-click for love', 'astravita' ); ?></p>
 	<p class="love-note" aria-hidden="true"><?php esc_html_e( 'Love starts between stars', 'astravita' ); ?></p>
 	<a class="scroll-cue" href="#about" aria-label="<?php esc_attr_e( 'Scroll down', 'astravita' ); ?>"></a>
 </section>

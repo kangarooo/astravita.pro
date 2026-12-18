@@ -85,13 +85,14 @@
 		interactive() {
 			const host = this.c.parentElement;
 			const pos = e => { const r = this.c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-			const skip = e => e.target.closest('a,button,input,textarea,select,label,.hero-title,.hero-sub,.hero-tagline');
+			const skip = e => e.target.closest('a,button,input,textarea,select,label,.hero-title,.hero-sub,.hero-tagline,.hero-logo,.sky-hint');
 			let clickTimer = null;
 			host.addEventListener('click', e => {
 				if (skip(e)) return;
+				if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; heart(e); return; }   // second click/tap = heart
 				const [x, y] = pos(e);
-				clearTimeout(clickTimer);
 				clickTimer = setTimeout(() => {   // wait: a double click makes a heart instead
+					clickTimer = null;
 					this.mine.push({ x, y, t0: performance.now() });
 					if (this.mine.length > 24) this.mine.shift();
 					this.bursts.push({ x, y, t0: performance.now(), col: '240,192,106' });
@@ -99,9 +100,7 @@
 					if (!this.running) this.draw(performance.now());
 				}, 230);
 			});
-			host.addEventListener('dblclick', e => {
-				if (skip(e)) return;
-				clearTimeout(clickTimer);
+			const heart = e => {
 				const [x, y] = pos(e);
 				const k = Math.min(this.w, this.h) / 120;
 				const pts = [];
@@ -116,7 +115,7 @@
 				host.classList.add('has-stars');
 				const note = host.querySelector('.love-note');
 				if (note) { note.classList.remove('show'); void note.offsetWidth; note.classList.add('show'); }
-			});
+			};
 		}
 		resize() {
 			const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -516,6 +515,18 @@
 	/* ---------- Hero: pause logo motion off screen ---------- */
 	const heroL = $('.hero--logo');
 	if (heroL) new IntersectionObserver(([en]) => heroL.classList.toggle('is-off', !en.isIntersecting)).observe(heroL);
+
+	/* ---------- Main logo: a tap spins it fast for a moment ---------- */
+	const bigLogo = $('.hero-logo');
+	if (bigLogo && !reduce) {
+		let boostT = 0;
+		bigLogo.addEventListener('click', () => {
+			if (finePointer) return;                 // mouse: hover does it
+			bigLogo.classList.add('is-boost');
+			clearTimeout(boostT);
+			boostT = setTimeout(() => bigLogo.classList.remove('is-boost'), 2500);
+		});
+	}
 
 	/* ---------- Hero depth: layers follow the mouse, or the phone's tilt ---------- */
 	// Sets --mx / --my (-1..1) on the hero; CSS moves each layer by a different amount.
