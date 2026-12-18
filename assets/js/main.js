@@ -494,8 +494,10 @@
 			if (t - last < 50) return; last = t;
 			// only the two side strips are drawn (the centre stays clean), faded toward the middle
 			const side = w * 0.27;
-			ctx.globalAlpha = 1;
-			ctx.fillStyle = 'rgba(6,9,21,.16)'; ctx.fillRect(0, 0, side, h); ctx.fillRect(w - side, 0, side, h);
+			// fade old letters to transparent (not to a dark colour, which would tint the background)
+			ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
+			ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fillRect(0, 0, side, h); ctx.fillRect(w - side, 0, side, h);
+			ctx.globalCompositeOperation = 'source-over';
 			ctx.font = `${fs}px ui-monospace, monospace`;
 			cols.forEach((col, i) => {
 				const x = i * fs * 1.6;

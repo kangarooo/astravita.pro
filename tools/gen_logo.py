@@ -55,7 +55,7 @@ def tube_d(pts, rim=None):
 
 
 # ---- Infinity: wide, flat lemniscate (as in the owner's design) -------------
-def lemniscate(a=590, ry=0.37, n=240):
+def lemniscate(a=582, ry=0.62, n=240):  # the earlier, rounder infinity
     pts = []
     for i in range(n + 1):
         t = 2 * math.pi * i / n
@@ -70,7 +70,7 @@ def pathd(pts, close=True):
 
 INF_PTS = lemniscate()
 INF = pathd(INF_PTS)                       # starts at the right end, traced in one stroke
-INF_OUT = pathd(lemniscate(618, 0.43))     # thin outer orbit line
+INF_OUT = pathd(lemniscate(606, 0.67))     # thin outer orbit line
 # small sparkles strewn along the loop
 _dust = [INF_PTS[i] for i in (14, 33, 52, 71, 98, 134, 153, 172, 191, 218)]
 DUST = ''.join(f'<circle cx="{f(x)}" cy="{f(y + (7 if i % 2 else -7))}" r="{2.6 if i % 3 else 3.6}"/>' for i, (x, y) in enumerate(_dust))
@@ -78,7 +78,7 @@ DUST = ''.join(f'<circle cx="{f(x)}" cy="{f(y + (7 if i % 2 else -7))}" r="{2.6 
 # ---- shared defs (no blur filters: they are slow to repaint) -----------------
 DEFS = '''<defs>
 <radialGradient id="avHalo"><stop offset="0" stop-color="#fff0e0" stop-opacity=".95"/><stop offset=".14" stop-color="#ff6a5a" stop-opacity=".55"/><stop offset=".4" stop-color="#5a8cff" stop-opacity=".12"/><stop offset="1" stop-color="#2a4cff" stop-opacity="0"/></radialGradient>
-<radialGradient id="avCore" r=".75"><stop offset="0" stop-color="#ff9a7c"/><stop offset=".55" stop-color="#f0434e"/><stop offset="1" stop-color="#b8182a"/></radialGradient>
+<linearGradient id="avCore" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2404f"/><stop offset=".55" stop-color="#d0202f"/><stop offset="1" stop-color="#9c0f1c"/></linearGradient>
 <linearGradient id="avRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d5c"/><stop offset="1" stop-color="#a5111f"/></linearGradient>
 <linearGradient id="avGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f3b84f"/><stop offset=".75" stop-color="#c8831f"/><stop offset="1" stop-color="#ffe29a"/></linearGradient>
 <radialGradient id="avStar"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#fff1c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
