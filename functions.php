@@ -9,22 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.10.3' );
+define( 'ASTRAVITA_VERSION', '1.10.4' );
 
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/signup.php';
-
-/**
- * Whether the AstraVita bar (AstraVita ID plugin) is the page top. Then the
- * theme does not print its own header, so every page has the same top.
- *
- * @return bool
- */
-function astravita_has_network_bar() {
-	return class_exists( 'AVID_Bar' ) && method_exists( 'AVID_Bar', 'active' ) && AVID_Bar::active();
-}
 
 /**
  * Theme supports, menus.
