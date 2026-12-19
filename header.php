@@ -20,14 +20,11 @@
 <?php if ( ! astravita_has_network_bar() && ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) ) : ?>
 <header class="site-header" id="top">
 	<div class="wrap header-inner">
-		<?php if ( has_custom_logo() ) : ?>
-			<div class="brand"><?php the_custom_logo(); ?></div>
-		<?php else : ?>
-			<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-				<?php astravita_mark(); ?>
-				<span class="brand-name"><?php bloginfo( 'name' ); ?><small>pro</small></span>
-			</a>
-		<?php endif; ?>
+		<?php // Always the theme's own animated logo (an uploaded Site Identity logo is not used). ?>
+		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+			<?php astravita_mark(); ?>
+			<span class="brand-name"><?php bloginfo( 'name' ); ?><small>pro</small></span>
+		</a>
 
 		<nav class="main-nav" id="main-nav" aria-label="<?php esc_attr_e( 'Primary', 'astravita' ); ?>">
 			<?php

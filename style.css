@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.10.2
+Version: 1.10.3
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -626,3 +626,7 @@ body.astravita-login{min-width:0;background:var(--ink)}
 .hero-signup #loginform{display:flex;flex-direction:column}
 .hero-signup #loginform .avid-smartid{order:-1;margin:0!important}
 .hero-signup #loginform .avid-smartid::after{content:"or with password";display:flex;align-items:center;gap:.8em;margin:.8em 0 -.2em;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8a93b8;background:linear-gradient(#0000 calc(50% - .5px),rgba(255,255,255,.15) 0 calc(50% + .5px),#0000 0);justify-content:center}
+
+/* Header and footer keep the theme fonts on Elementor pages too (Elementor's site kit sets its own) */
+.site-header,.site-footer{font-family:var(--font-body)}
+.site-footer .footer-grid h4{font-family:var(--font-display)}

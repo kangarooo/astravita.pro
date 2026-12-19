@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.10.2' );
+define( 'ASTRAVITA_VERSION', '1.10.3' );
 
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';
@@ -141,6 +141,21 @@ function astravita_body_class( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'astravita_body_class' );
+
+/**
+ * On the designed pages (landing, signup) drop Elementor's site-kit class, so
+ * the kit's global fonts and heading sizes do not override the theme design.
+ *
+ * @param array $classes Classes.
+ * @return array
+ */
+function astravita_drop_elementor_kit( $classes ) {
+	if ( in_array( 'av-home', $classes, true ) ) {
+		$classes = array_values( preg_grep( '/^elementor-kit-\d+$/', $classes, PREG_GREP_INVERT ) );
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'astravita_drop_elementor_kit', 99 );
 
 /**
  * Front page mode: landing | guests | page.
