@@ -36,7 +36,7 @@ $astravita_signup   = isset( $args['signup'] ) ? $args['signup'] : '';
 		</div>
 		<?php if ( $astravita_signup ) : ?>
 			<div class="hero-signup" id="signup">
-				<h2 class="hero-signup-title"><?php echo esc_html( isset( $args['title'] ) ? $args['title'] : astravita_signup_title() ); ?></h2>
+				<h2 class="hero-signup-title"><?php echo esc_html( astravita_signup_title() ); ?></h2>
 				<?php echo $astravita_signup; // phpcs:ignore WordPress.Security.EscapeOutput -- core signup form markup. ?>
 			</div>
 		</div>

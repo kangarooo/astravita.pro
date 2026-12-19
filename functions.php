@@ -15,7 +15,6 @@ require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/signup.php';
-require get_template_directory() . '/inc/login.php';
 
 /**
  * Whether the AstraVita bar (AstraVita ID plugin) is the page top. Then the
