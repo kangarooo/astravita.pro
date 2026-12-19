@@ -18,13 +18,13 @@ require get_template_directory() . '/inc/signup.php';
 require get_template_directory() . '/inc/login.php';
 
 /**
- * Whether the AstraVita bar (AstraVita ID plugin) is the page top. Then the
+ * Whether the AstraVita bar (AstraVita Theme plugin) is the page top. Then the
  * theme does not print its own header, so every page has the same top.
  *
  * @return bool
  */
 function astravita_has_network_bar() {
-	return class_exists( 'AVID_Bar' ) && method_exists( 'AVID_Bar', 'active' ) && AVID_Bar::active();
+	return class_exists( 'AVTP_Bar' ) && AVTP_Bar::active();
 }
 
 /**
