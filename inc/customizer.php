@@ -19,6 +19,7 @@ function astravita_defaults() {
 		'astravita_front_mode'      => '',
 		'astravita_member_page'     => 0,
 		'astravita_member_redirect' => false,
+		'astravita_front_login'     => true,
 		'astravita_hero_kicker'   => __( 'Open ecosystem · Love starts between stars', 'astravita' ),
 		'astravita_hero_title'    => 'ASTRA VITA',
 		'astravita_hero_tagline'  => __( 'One ecosystem for a better life.', 'astravita' ),
@@ -117,6 +118,23 @@ function astravita_customize( $wp_customize ) {
 			'label'           => __( 'Send logged-in users to the member page address', 'astravita' ),
 			'description'     => __( 'Turn on for BuddyPress or BuddyBoss pages. Off: the member page is shown at the site address.', 'astravita' ),
 			'active_callback' => fn( $control ) => 'guests' === $control->manager->get_setting( 'astravita_front_mode' )->value(),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'astravita_front_login',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+		)
+	);
+	$wp_customize->add_control(
+		'astravita_front_login',
+		array(
+			'section'     => 'astravita',
+			'type'        => 'checkbox',
+			'label'       => __( 'Login card on the front page', 'astravita' ),
+			'description' => __( 'Logged-out visitors see the login card next to the logo, with every login option of the AstraVita ID plugin. It sends them to wp-login.php, which looks the same.', 'astravita' ),
 		)
 	);
 

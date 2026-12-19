@@ -128,3 +128,92 @@ function astravita_login_body_class( $classes ) {
 	return $classes;
 }
 add_filter( 'login_body_class', 'astravita_login_body_class' );
+
+/* ------------------------------------------------------------ front page */
+
+/**
+ * Whether the front page shows the login card (logged-out visitors, landing
+ * view, switched on in the Customizer).
+ *
+ * @return bool
+ */
+function astravita_front_login_on() {
+	return is_front_page() && ! is_user_logged_in() && astravita_opt( 'astravita_front_login' )
+		&& 'landing' === astravita_front_view();
+}
+
+/**
+ * The login box for the front page. Same markup as wp-login.php's #login box
+ * and it fires the same login_form action, so the AstraVita ID plugin (or any
+ * other login plugin) adds its options here exactly as on wp-login.php.
+ * The form posts to wp-login.php; errors and next steps show there.
+ *
+ * @return string
+ */
+function astravita_front_login_box() {
+	$redirect = home_url( '/' );
+	ob_start();
+	?>
+	<div id="login">
+		<form name="loginform" id="loginform" action="<?php echo esc_url( wp_login_url() ); ?>" method="post">
+			<p>
+				<label for="user_login"><?php esc_html_e( 'Username or Email Address', 'astravita' ); ?></label>
+				<input type="text" name="log" id="user_login" class="input" value="" size="20" autocapitalize="off" autocomplete="username" required>
+			</p>
+			<div class="user-pass-wrap">
+				<label for="user_pass"><?php esc_html_e( 'Password', 'astravita' ); ?></label>
+				<div class="wp-pwd">
+					<input type="password" name="pwd" id="user_pass" class="input password-input" value="" size="20" autocomplete="current-password" spellcheck="false" required>
+				</div>
+			</div>
+			<?php do_action( 'login_form' ); // Login plugins add their options here, as on wp-login.php. ?>
+			<p class="forgetmenot"><input name="rememberme" type="checkbox" id="rememberme" value="forever"> <label for="rememberme"><?php esc_html_e( 'Remember Me', 'astravita' ); ?></label></p>
+			<p class="submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="<?php esc_attr_e( 'Log In', 'astravita' ); ?>">
+				<input type="hidden" name="redirect_to" value="<?php echo esc_url( $redirect ); ?>">
+			</p>
+		</form>
+		<p id="nav">
+			<?php
+			$astravita_register = wp_register( '', '', false );
+			if ( $astravita_register ) {
+				echo $astravita_register . ' | '; // phpcs:ignore WordPress.Security.EscapeOutput -- core link markup.
+			}
+			?>
+			<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php esc_html_e( 'Lost your password?', 'astravita' ); ?></a>
+		</p>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * Front page with the login card: the login plugin's own login-page styles
+ * (button layout, hiding the password form when it is switched off), and a
+ * short page-cache time, because the plugin's Smart-ID and social links carry
+ * WordPress security codes that are only valid for 12 to 24 hours.
+ */
+function astravita_front_login_head() {
+	if ( ! astravita_front_login_on() ) {
+		return;
+	}
+	if ( is_callable( array( 'AVID_Auth_Flow', 'login_style' ) ) ) {
+		AVID_Auth_Flow::login_style();
+	}
+	if ( is_callable( array( 'AVID_Method_Guard', 'hide_password_form' ) ) ) {
+		AVID_Method_Guard::hide_password_form();
+	}
+}
+add_action( 'wp_head', 'astravita_front_login_head', 20 );
+
+/**
+ * Keep cached copies of the front page with the login card for an hour at most.
+ */
+function astravita_front_login_cache() {
+	if ( ! astravita_front_login_on() ) {
+		return;
+	}
+	do_action( 'litespeed_control_set_ttl', 3600 ); // LiteSpeed Cache (Hostinger).
+	header( 'Cache-Control: public, max-age=0, s-maxage=3600' );
+}
+add_action( 'template_redirect', 'astravita_front_login_cache' );

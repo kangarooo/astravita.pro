@@ -24,5 +24,17 @@ if ( 'page' === $astravita_view ) {
 }
 
 get_header();
-get_template_part( 'template-parts/landing' );
+if ( astravita_front_login_on() ) {
+	// Logged-out visitors: the login card next to the logo, as on wp-login.php.
+	get_template_part(
+		'template-parts/landing',
+		null,
+		array(
+			'signup' => astravita_front_login_box(),
+			'title'  => __( 'Log in to Astra Vita', 'astravita' ),
+		)
+	);
+} else {
+	get_template_part( 'template-parts/landing' );
+}
 get_footer();
