@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.9.0
+Version: 1.9.1
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -560,7 +560,7 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 /* Signup (wp-signup.php / wp-activate.php): the form in a card to the right of the logo */
 .hero-top{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,64px);width:100%}
 .hero--signup .hero-logo{--lw:min(620px,52vw,60vh);margin:0;flex:none}
-.hero-signup{position:relative;z-index:3;flex:0 1 420px;text-align:left;cursor:auto;padding:28px 30px 24px;border:1px solid rgba(232,185,98,.4);border-radius:22px;background:rgba(6,10,28,.78);box-shadow:0 0 40px rgba(108,200,255,.12),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;animation:fadeUp 1s var(--ease) .5s forwards}
+.hero-signup{position:relative;z-index:3;flex:0 1 420px;text-align:left;cursor:auto;padding:28px 30px 24px;border:1px solid rgba(232,185,98,.4);border-radius:22px;background:rgba(6,10,28,.93);box-shadow:0 0 40px rgba(108,200,255,.12),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;animation:fadeUp 1s var(--ease) .5s forwards}
 .hero-signup-title{font:400 1.05rem "Michroma",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8b962;margin:0 0 .9em}
 .hero-signup #signup-content,.hero-signup .mu_register{width:auto;margin:0;padding:0;font-size:.95rem;color:#e9ecf8}
 .hero-signup h2:not(.hero-signup-title),.hero-signup h3{font-size:1.1rem;margin:.2em 0 .6em;color:#fff}
@@ -577,3 +577,17 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .hero-signup .prefix_address,.hero-signup .suffix_address{color:#b9c2e8}
 .hero-signup input[type=radio],.hero-signup input[type=checkbox]{accent-color:#e8b962}
 @media (max-width:960px){.hero-top{flex-direction:column;gap:8px}.hero--signup .hero-logo{--lw:min(560px,92vw,52vh)}.hero-signup{flex:none;width:min(100%,460px)}}
+/* Signup: compact so the whole form fits on one screen */
+.hero--signup{padding-top:76px}
+.hero--signup .sky-hint{margin-bottom:8px}
+.hero--signup .hero-logo{--lw:min(440px,36vw,50vh)}
+.hero-signup{padding:20px 24px 18px}
+.hero-signup-title{margin-bottom:.5em}
+.hero-signup h2:not(.hero-signup-title),.hero-signup h3{font-size:1rem;margin:0 0 .3em}
+.hero-signup label{margin:.6em 0 .25em}
+.hero-signup input[type=text],.hero-signup input[type=email],.hero-signup input[type=password],.hero-signup select{padding:.55em .8em}
+.hero-signup p,.hero-signup fieldset{margin:.3em 0;font-size:.78rem;line-height:1.4}
+.hero-signup .submit{margin-top:.8em}
+.hero-signup input[type=submit]{padding:.75em 1.2em}
+@media (max-width:960px){.hero--signup .hero-logo{--lw:min(300px,58vw,28vh)}.hero--signup .hero-top{gap:0}}
+@media (max-width:700px){.hero--signup{padding-top:68px}.hero--signup .sky-hint{display:none}.hero--signup .hero-logo{--lw:min(240px,56vw,24vh)}.hero-signup{padding:16px 18px 14px}}
