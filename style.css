@@ -577,14 +577,3 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .hero-signup .prefix_address,.hero-signup .suffix_address{color:#b9c2e8}
 .hero-signup input[type=radio],.hero-signup input[type=checkbox]{accent-color:#e8b962}
 @media (max-width:960px){.hero-top{flex-direction:column;gap:8px}.hero--signup .hero-logo{--lw:min(560px,92vw,52vh)}.hero-signup{flex:none;width:min(100%,460px)}}
-/* Signup 1.9.2: compact card that fits the half of the screen next to the logo (logo size unchanged) */
-.hero-signup{padding:18px 24px 16px;max-height:calc(100svh - 150px);overflow:auto;scrollbar-width:thin}
-.hero-signup-title{font-size:.95rem;margin:0 0 .35em}
-.hero-signup h2:not(.hero-signup-title),.hero-signup h3{font-size:.9rem;margin:0 0 .2em;color:#cfd6f2;font-weight:500}
-.hero-signup label{margin:.65em 0 .25em;font-size:.72rem}
-.hero-signup input[type=text],.hero-signup input[type=email],.hero-signup input[type=password],.hero-signup select{padding:.5em .8em;font-size:.95rem;line-height:1.3;margin:0}
-.hero-signup p,.hero-signup fieldset{margin:.25em 0;font-size:.72rem;line-height:1.35}
-.hero-signup label:has(input[type=checkbox]){display:flex;align-items:center;gap:.5em;margin-top:.8em;font-size:.75rem;color:#e9ecf8}
-.hero-signup .submit{margin:.7em 0 0}
-.hero-signup input[type=submit]{padding:.7em 1.2em;font-size:.85rem}
-@media (max-width:960px){.hero-signup{max-height:none;overflow:visible}}
