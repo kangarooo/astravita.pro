@@ -36,5 +36,13 @@ function astravita_signup_styles() {
 	remove_action( 'wp_head', 'wpmu_signup_stylesheet' );
 	remove_action( 'wp_head', 'wpmu_activate_stylesheet' );
 }
-add_action( 'before_signup_header', 'astravita_signup_styles' );
-add_action( 'activate_header', 'astravita_signup_styles' );
+// Core adds its stylesheet after before_signup_header, so remove it when wp_head starts.
+add_action(
+	'wp_head',
+	function () {
+		if ( astravita_is_signup() ) {
+			astravita_signup_styles();
+		}
+	},
+	0
+);
