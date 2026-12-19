@@ -4,8 +4,9 @@
  * the logo on one half of the screen, the login card on the other.
  *
  * wp-login.php prints its own page. The theme buffers everything between the
- * login_header and login_footer actions (the #login box with the form, the
- * Smart-ID button and the links) and prints it in the landing's card.
+ * login_header and login_footer actions (the #login box with the form, every
+ * login option the AstraVita ID plugin adds, and the links) and prints it,
+ * unchanged, in the landing's card. The theme only styles it.
  *
  * @package astravita
  */
@@ -13,37 +14,48 @@
 /**
  * Whether this wp-login.php screen gets the landing layout.
  *
+ * Every screen that wp-login.php (or a plugin, such as AstraVita ID's
+ * "Email login link") prints with login_header() gets it. Only the small
+ * re-login pop-up inside the admin stays plain.
+ *
  * @return bool
  */
 function astravita_is_login() {
 	global $pagenow;
-	if ( 'wp-login.php' !== $pagenow || isset( $_REQUEST['interim-login'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-		return false;
-	}
-	$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification
-	return in_array( $action, array( 'login', 'lostpassword', 'retrievepassword', 'rp', 'resetpass', 'register', 'checkemail' ), true );
+	return 'wp-login.php' === $pagenow && ! isset( $_REQUEST['interim-login'] ); // phpcs:ignore WordPress.Security.NonceVerification
 }
 
 /**
- * Card title for the current login screen.
+ * Remember the title the screen passed to login_header(), for the card.
+ *
+ * @param string $login_title Full document title.
+ * @param string $title       The screen's own title.
+ * @return string
+ */
+function astravita_login_remember_title( $login_title, $title = '' ) {
+	$GLOBALS['astravita_login_screen_title'] = $title;
+	return $login_title;
+}
+add_filter( 'login_title', 'astravita_login_remember_title', 10, 2 );
+
+/**
+ * Card title for the current login screen: the screen's own title, with
+ * friendlier words for the core log-in and register screens.
  *
  * @return string
  */
 function astravita_login_title() {
 	$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification
-	switch ( $action ) {
-		case 'lostpassword':
-		case 'retrievepassword':
-		case 'checkemail':
-			return __( 'Reset password', 'astravita' );
-		case 'rp':
-		case 'resetpass':
-			return __( 'New password', 'astravita' );
-		case 'register':
-			return __( 'Join Astra Vita', 'astravita' );
-		default:
-			return __( 'Log in to Astra Vita', 'astravita' );
+	if ( 'login' === $action ) {
+		return __( 'Log in to Astra Vita', 'astravita' );
 	}
+	if ( 'register' === $action ) {
+		return __( 'Join Astra Vita', 'astravita' );
+	}
+	if ( ! empty( $GLOBALS['astravita_login_screen_title'] ) ) {
+		return $GLOBALS['astravita_login_screen_title'];
+	}
+	return __( 'Astra Vita', 'astravita' );
 }
 
 /**
