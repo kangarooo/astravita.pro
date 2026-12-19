@@ -87,7 +87,6 @@ function astravita_login_landing() {
 		return;
 	}
 	$astravita_box = ob_get_clean();
-	get_template_part( 'template-parts/site-top' );
 	echo '<main id="main" class="site-main">';
 	get_template_part(
 		'template-parts/landing',
@@ -98,7 +97,6 @@ function astravita_login_landing() {
 		)
 	);
 	echo '</main>';
-	get_template_part( 'template-parts/site-bottom' );
 }
 add_action( 'login_footer', 'astravita_login_landing', 0 );
 
@@ -111,7 +109,6 @@ add_action( 'login_footer', 'astravita_login_landing', 0 );
 function astravita_login_body_class( $classes ) {
 	if ( astravita_is_login() ) {
 		$classes[] = 'astravita-login';
-		$classes[] = 'av-home';
 	}
 	return $classes;
 }
