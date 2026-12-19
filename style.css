@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.9.2
+Version: 1.10.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -588,3 +588,41 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .hero-signup .submit{margin:.7em 0 0}
 .hero-signup input[type=submit]{padding:.7em 1.2em;font-size:.85rem}
 @media (max-width:960px){.hero-signup{max-height:none;overflow:visible}}
+/* Signup: "Gimme a site!" / "Just a username" as two buttons */
+.hero-signup .signup-options legend{padding:0;margin:.8em 0 .35em;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#b9c2e8}
+.hero-signup .wp-signup-radio-buttons{display:flex;gap:8px;margin:0}
+.hero-signup .wp-signup-radio-button{flex:1;position:relative}
+.hero-signup .wp-signup-radio-button input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.hero-signup .wp-signup-radio-button label{display:flex;align-items:center;justify-content:center;margin:0;height:100%;padding:.6em .5em;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.04);font-size:.72rem;text-align:center;color:#cfd6f2;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.hero-signup .wp-signup-radio-button input:checked+label{border-color:#e8b962;background:rgba(232,185,98,.14);color:#fff1c2}
+.hero-signup .wp-signup-radio-button input:focus-visible+label{box-shadow:0 0 0 3px rgba(232,185,98,.3)}
+
+/* Login (wp-login.php): same landing, login card next to the logo */
+body.astravita-login{min-width:0;background:var(--ink)}
+.hero-signup #login{width:auto;padding:0;margin:0}
+.hero-signup .wp-login-logo,.hero-signup .language-switcher,.hero-signup .privacy-policy-page-link{display:none}
+.hero-signup #loginform,.hero-signup #lostpasswordform,.hero-signup #resetpassform,.hero-signup #registerform{margin:0;padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+.hero-signup #login label{text-transform:uppercase}
+.hero-signup #login .input{width:100%;box-sizing:border-box;padding:.5em .8em;margin:0;font:inherit;font-size:.95rem;line-height:1.3;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:12px;outline:none;box-shadow:none;min-height:0}
+.hero-signup #login .input:focus{border-color:#e8b962;box-shadow:0 0 0 3px rgba(232,185,98,.2)}
+.hero-signup .wp-pwd{position:relative}
+.hero-signup .wp-pwd .input{padding-right:2.8em}
+.hero-signup .wp-hide-pw{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:2.4em;height:2.4em;padding:0;border:0;background:none;color:#b9c2e8;cursor:pointer}
+.hero-signup .wp-hide-pw .dashicons{width:20px;height:20px;font-size:20px}
+.hero-signup #login .forgetmenot{display:flex;align-items:center;gap:.5em;margin:.8em 0 0}
+.hero-signup #login .forgetmenot label{display:inline;margin:0;text-transform:none;letter-spacing:0;font-size:.8rem;color:#cfd6f2}
+.hero-signup #login p.submit{margin:.7em 0 0;padding:0}
+.hero-signup #login .button-primary,.hero-signup #login input[type=submit]{width:100%;height:auto;min-height:0;padding:.7em 1.2em;font:600 .85rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:#120a02;background:linear-gradient(135deg,#fff1c2,#f3b84f 55%,#c8831f);border:0;border-radius:999px;text-shadow:none;box-shadow:none;cursor:pointer;float:none}
+.hero-signup #login .avid-smartid{margin:0 0 .9em!important}
+.hero-signup #login .avid-smartid .button{display:block;width:100%;padding:.75em 1.2em;font:600 .85rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#3fa9ff,#1f5fd1);border:0;border-radius:999px;box-shadow:0 0 18px rgba(63,169,255,.35)}
+.hero-signup #login .avid-smartid+*{position:relative}
+.hero-signup #login .message,.hero-signup #login .notice,.hero-signup #login_error{margin:0 0 .8em;padding:.6em .8em;border:0;border-left:3px solid #e8b962;border-radius:8px;background:rgba(255,255,255,.06);box-shadow:none;color:#e9ecf8;font-size:.8rem}
+.hero-signup #login_error{border-left-color:#ff8a8a}
+.hero-signup #nav,.hero-signup #backtoblog{margin:.8em 0 0;padding:0;font-size:.78rem;text-align:center}
+.hero-signup #backtoblog{display:none}
+.hero-signup #nav a{color:#7fd4ff;text-decoration:none}
+.hero-signup .clear{clear:both}
+.hero-signup .caps-warning,.hero-signup .forgetmenot button,.hero-signup .forgetmenot .dashicons-editor-help{display:none!important}
+.hero-signup #loginform{display:flex;flex-direction:column}
+.hero-signup #loginform .avid-smartid{order:-1;margin:0!important}
+.hero-signup #loginform .avid-smartid::after{content:"or with password";display:flex;align-items:center;gap:.8em;margin:.8em 0 -.2em;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8a93b8;background:linear-gradient(#0000 calc(50% - .5px),rgba(255,255,255,.15) 0 calc(50% + .5px),#0000 0);justify-content:center}
