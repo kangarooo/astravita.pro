@@ -17,7 +17,7 @@
 <div class="progress" aria-hidden="true"></div>
 <div class="cursor-glow" aria-hidden="true"></div>
 
-<?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) : ?>
+<?php if ( ! astravita_has_network_bar() && ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) ) : ?>
 <header class="site-header" id="top">
 	<div class="wrap header-inner">
 		<?php if ( has_custom_logo() ) : ?>
