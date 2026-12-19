@@ -54,3 +54,8 @@
 <?php endif; ?>
 
 <main id="main" class="site-main">
+<?php
+if ( astravita_is_signup() ) {
+	ob_start(); // The signup form; footer.php places it in the landing.
+}
+?>

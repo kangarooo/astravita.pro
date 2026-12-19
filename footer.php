@@ -14,6 +14,10 @@ $astravita_socials = array_filter(
 		'TikTok'    => astravita_opt( 'astravita_tiktok' ),
 	)
 );
+if ( astravita_is_signup() ) {
+	$astravita_form = ob_get_clean();
+	get_template_part( 'template-parts/landing', null, array( 'signup' => $astravita_form ) );
+}
 ?>
 </main>
 

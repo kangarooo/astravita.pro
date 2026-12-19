@@ -85,7 +85,7 @@
 		interactive() {
 			const host = this.c.parentElement;
 			const pos = e => { const r = this.c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-			const skip = e => e.target.closest('a,button,input,textarea,select,label,.hero-title,.hero-sub,.hero-tagline,.hero-logo,.sky-hint');
+			const skip = e => e.target.closest('a,button,input,textarea,select,label,.hero-title,.hero-sub,.hero-tagline,.hero-logo,.sky-hint,.hero-signup');
 			let clickTimer = null;
 			host.addEventListener('click', e => {
 				if (skip(e)) return;

@@ -10,9 +10,10 @@ $astravita_projects = astravita_projects();
 $astravita_live     = count( array_filter( $astravita_projects, fn( $p ) => 'live' === $p['status'] ) );
 $astravita_triad    = array_values( array_filter( array_map( 'trim', explode( ',', astravita_opt( 'astravita_triad' ) ) ) ) );
 $astravita_title    = astravita_opt( 'astravita_hero_title' );
+$astravita_signup   = isset( $args['signup'] ) ? $args['signup'] : '';
 ?>
 
-<section class="hero hero--logo" aria-labelledby="hero-title">
+<section class="hero hero--logo<?php echo $astravita_signup ? ' hero--signup' : ''; ?>" aria-labelledby="hero-title">
 	<canvas class="sky" data-constellation data-interactive aria-hidden="true"></canvas>
 	<canvas class="rain" data-rain aria-hidden="true"></canvas>
 
@@ -21,6 +22,9 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 			<span class="hint-fine"><?php esc_html_e( 'Click the sky to place a star', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Double-click for a heart', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Hover the logo to spin it', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Move the mouse to look around', 'astravita' ); ?></span>
 			<span class="hint-touch"><?php esc_html_e( 'Tap the sky for a star', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Double-tap for a heart', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Tap the logo to spin it', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Tilt your phone', 'astravita' ); ?></span>
 		</p>
+		<?php if ( $astravita_signup ) : ?>
+		<div class="hero-top">
+		<?php endif; ?>
 		<div class="hero-logo" data-parallax aria-hidden="true">
 			<?php // Stacked layers: the browser can turn and scale each one without repainting the others. ?>
 			<div class="lg-l lg-l--halo"></div>
@@ -30,6 +34,13 @@ $astravita_title    = astravita_opt( 'astravita_hero_title' );
 			<div class="lg-l lg-l--star"><?php echo astravita_svg( 'mark-star' ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme file. ?></div>
 			<div class="lg-l lg-l--flare"></div>
 		</div>
+		<?php if ( $astravita_signup ) : ?>
+			<div class="hero-signup" id="signup">
+				<h2 class="hero-signup-title"><?php echo esc_html( astravita_signup_title() ); ?></h2>
+				<?php echo $astravita_signup; // phpcs:ignore WordPress.Security.EscapeOutput -- core signup form markup. ?>
+			</div>
+		</div>
+		<?php endif; ?>
 		<span class="kicker hero-kicker"><?php echo esc_html( astravita_opt( 'astravita_hero_kicker' ) ); ?></span>
 		<div class="hero-anchor" aria-hidden="true"><div class="hero-space"></div><div class="hero-beam"></div></div>
 		<h1 class="hero-title" id="hero-title">

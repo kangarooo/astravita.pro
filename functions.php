@@ -9,11 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.8.1' );
+define( 'ASTRAVITA_VERSION', '1.9.0' );
 
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/inc/signup.php';
 
 /**
  * Theme supports, menus.
@@ -120,8 +121,11 @@ add_action( 'elementor/theme/register_locations', 'astravita_elementor_locations
  * @return array
  */
 function astravita_body_class( $classes ) {
-	if ( astravita_use_designed_home() ) {
+	if ( astravita_use_designed_home() || astravita_is_signup() ) {
 		$classes[] = 'av-home';
+	}
+	if ( astravita_is_signup() ) {
+		$classes[] = 'av-signup';
 	}
 	return $classes;
 }
