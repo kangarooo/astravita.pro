@@ -1,0 +1,137 @@
+/*
+ * Astra Vita – BuddyPress (Nouveau) in the theme's night-sky look.
+ * Loaded after BuddyPress's own styles, only on BuddyPress pages.
+ * Only colours, borders, shapes and type change: layout and behaviour stay BuddyPress's own.
+ */
+
+/* ---------- Base ---------- */
+body.buddypress #buddypress{color:var(--text);font-family:var(--font-body)}
+body.buddypress #buddypress a{color:var(--text);text-decoration:none}
+body.buddypress #buddypress a:hover,body.buddypress #buddypress a:focus{color:var(--gold)}
+body.buddypress #buddypress .item-body a:not(.button):not([class*="bp-"]):hover{text-decoration:underline}
+body.buddypress #buddypress :is(p,li,dd,dt,td,th,label,span,small,time,.description,.activity-header,.item-meta,.user-nicename,.activity){color:inherit}
+body.buddypress #buddypress :is(.item-meta,.activity-header .time-since,.activity-time-since,.timestamp,.last-activity,.bp-feedback p,.description,.field-visibility-settings-notoggle,.user-nicename,.member-meta){color:var(--muted)}
+body.buddypress #buddypress :is(h1,h2,h3,h4,.screen-heading,.bp-screen-title,.item-title){font-family:var(--font-display);color:#fff;letter-spacing:.01em}
+body.buddypress #buddypress :is(div,ul,ol,li,nav,table,tr,td,th,form,fieldset,section,header,hr,dl){border-color:var(--line-2)}
+
+/* ---------- Tabs: directory, profile and sub navigation ---------- */
+body.buddypress #buddypress .bp-navs{background:transparent;border:0;box-shadow:none}
+body.buddypress #buddypress .bp-navs ul{display:flex;flex-wrap:wrap;gap:6px;border:0;background:transparent;box-shadow:none}
+body.buddypress #buddypress .bp-navs ul li{float:none;border:0;background:transparent;margin:0}
+body.buddypress #buddypress .bp-navs ul li a{display:inline-flex;align-items:center;gap:.5em;padding:.6em 1.15em;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);color:var(--muted);font-weight:600;font-size:.9rem;transition:border-color .25s,color .25s,background .25s}
+body.buddypress #buddypress .bp-navs ul li a:hover,body.buddypress #buddypress .bp-navs ul li a:focus{border-color:rgba(240,192,106,.6);color:#fff;background:rgba(240,192,106,.06)}
+body.buddypress #buddypress .bp-navs ul li:is(.selected,.current) a{border-color:var(--gold);color:#fff;background:linear-gradient(135deg,rgba(240,192,106,.18),rgba(255,51,72,.12))}
+body.buddypress #buddypress .bp-navs ul li .count,body.buddypress #buddypress .bp-navs ul li span.count{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:0 .45em;border:0;border-radius:999px;background:rgba(240,192,106,.18);color:var(--gold);font-size:.75rem;font-weight:700}
+body.buddypress #buddypress .bp-navs ul li:is(.selected,.current) a .count{background:var(--gold);color:var(--ink)}
+body.buddypress #buddypress .bp-subnavs,body.buddypress #buddypress #subnav{margin:18px 0}
+body.buddypress #buddypress .bp-subnavs ul li a{padding:.45em .95em;font-size:.84rem}
+body.buddypress #buddypress .main-navs.dir-navs,body.buddypress #buddypress .users-nav{margin-bottom:22px}
+body.buddypress #buddypress .bp-priority-nav-more-toggle,body.buddypress #buddypress .priority-nav-dropdown{background:var(--ink-2);border:1px solid var(--line-2);border-radius:16px;color:var(--text)}
+
+/* ---------- Search and filters ---------- */
+body.buddypress #buddypress .subnav-filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px;padding:0;border:0}
+body.buddypress #buddypress .subnav-filters>*{float:none;margin:0}
+body.buddypress #buddypress :is(.dir-search,.subnav-search,.bp-search) form{display:flex;align-items:center;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04);overflow:hidden;box-shadow:none;padding:0}
+body.buddypress #buddypress :is(.dir-search,.subnav-search,.bp-search) form:focus-within{border-color:var(--gold)}
+body.buddypress #buddypress :is(.dir-search,.subnav-search,.bp-search) input[type=search]{flex:1;min-width:200px;height:44px;padding:0 1.1em;border:0;background:transparent;color:var(--text);box-shadow:none}
+body.buddypress #buddypress :is(.dir-search,.subnav-search,.bp-search) button{height:44px;width:48px;border:0;border-radius:0;background:transparent;color:var(--gold)}
+body.buddypress #buddypress .select-wrap{position:relative;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04);overflow:hidden}
+body.buddypress #buddypress .select-wrap select{height:44px;padding:0 2.6em 0 1.1em;border:0;background:transparent;color:var(--text);font:600 .9rem var(--font-body);appearance:none;-webkit-appearance:none}
+body.buddypress #buddypress .select-wrap select option{background:var(--ink-2);color:var(--text)}
+body.buddypress #buddypress .select-wrap .select-arrow{right:14px;border:0}
+body.buddypress #buddypress .select-wrap .select-arrow::before{color:var(--gold)}
+body.buddypress #buddypress .component-filters label,body.buddypress #buddypress .filter label{color:var(--muted)}
+
+/* ---------- Form fields ---------- */
+body.buddypress #buddypress :is(input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],input[type=tel],input[type=date],input[type=search]:not(.dir-search input),textarea,select:not(.select-wrap select)){width:100%;max-width:100%;padding:.75em 1em;border:1px solid var(--line-2);border-radius:14px;background:rgba(255,255,255,.04);color:var(--text);font:inherit;box-shadow:none;transition:border-color .2s,background .2s}
+body.buddypress #buddypress :is(input,textarea,select):focus{border-color:var(--gold);outline:none;background:rgba(255,255,255,.06)}
+body.buddypress #buddypress ::placeholder{color:#6f789c}
+body.buddypress #buddypress fieldset{border:1px solid var(--line-2);border-radius:18px;padding:1em 1.2em}
+body.buddypress #buddypress legend,body.buddypress #buddypress label{color:var(--text);font-weight:600}
+body.buddypress #buddypress input[type=checkbox],body.buddypress #buddypress input[type=radio]{accent-color:var(--gold)}
+
+/* ---------- Buttons ---------- */
+body.buddypress #buddypress :is(button,input[type=submit],input[type=button],input[type=reset],a.button,.button,.generic-button a,a.bp-title-button,.create-button a):not(.bp-priority-nav-more-toggle):not(.nouveau-search-submit):not(.text-button){display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:40px;padding:.5em 1.25em;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.05);color:var(--text);font:600 .88rem var(--font-body);line-height:1.2;text-decoration:none;box-shadow:none;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+body.buddypress #buddypress :is(button,input[type=submit],input[type=button],a.button,.button,.generic-button a,.create-button a):not(.bp-priority-nav-more-toggle):not(.nouveau-search-submit):not(.text-button):is(:hover,:focus){border-color:var(--gold);background:rgba(240,192,106,.12);color:#fff}
+body.buddypress #buddypress :is(input[type=submit],#aw-whats-new-submit,.button.primary,button[type=submit]):not(.nouveau-search-submit){border:0;background:linear-gradient(135deg,var(--gold),#e39b4a);color:var(--ink)}
+body.buddypress #buddypress :is(input[type=submit],#aw-whats-new-submit,button[type=submit]):not(.nouveau-search-submit):is(:hover,:focus){background:linear-gradient(135deg,#ffd58a,var(--gold));color:var(--ink)}
+body.buddypress #buddypress .text-button{background:none;border:0;color:var(--muted)}
+body.buddypress #buddypress :is(.disabled,.pending,:disabled){opacity:.5;cursor:default}
+
+/* ---------- Lists: members, groups, notifications ---------- */
+body.buddypress #buddypress .bp-list{border:0;margin:0;padding:0;background:transparent}
+body.buddypress #buddypress .bp-list>li{position:relative;margin:0 0 14px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(18,26,56,.75),rgba(8,12,30,.75));box-shadow:0 10px 30px rgba(0,0,0,.25);transition:border-color .3s,transform .3s var(--ease)}
+body.buddypress #buddypress .bp-list>li:hover{border-color:rgba(240,192,106,.35)}
+body.buddypress #buddypress .bp-list>li .item-avatar img,body.buddypress #buddypress img.avatar{border-radius:50%;box-shadow:0 0 0 2px rgba(240,192,106,.55),0 0 24px rgba(92,200,255,.18)}
+body.buddypress #buddypress .bp-list>li .list-title,body.buddypress #buddypress .bp-list>li .item-title{font-size:1.05rem}
+body.buddypress #buddypress .bp-list>li .list-title a,body.buddypress #buddypress .bp-list>li .item-title a{color:#fff}
+body.buddypress #buddypress .bp-list.grid>li .list-wrap{background:transparent;border:0}
+body.buddypress #buddypress .bp-pagination,body.buddypress #buddypress .pag-count{color:var(--muted);border:0}
+body.buddypress #buddypress .bp-pagination-links :is(a,span){display:inline-grid;place-items:center;min-width:36px;height:36px;margin:0 2px;border:1px solid var(--line-2);border-radius:50%;color:var(--text)}
+body.buddypress #buddypress .bp-pagination-links .current{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- Activity ---------- */
+body.buddypress #buddypress .activity-list.bp-list{background:transparent;border:0;padding:0}
+body.buddypress #buddypress .activity-list .activity-item{padding:22px}
+body.buddypress #buddypress .activity-list .activity-item .activity-header{font-size:.92rem;color:var(--muted)}
+body.buddypress #buddypress .activity-list .activity-item .activity-header a{color:#fff;font-weight:700}
+body.buddypress #buddypress .activity-list .activity-item .activity-content .activity-inner,body.buddypress #buddypress .activity-list .activity-item .activity-content blockquote{margin:12px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--text)}
+body.buddypress #buddypress .activity-list .activity-item .activity-meta.action{border:0;background:transparent;padding:0;margin-top:12px}
+body.buddypress #buddypress .activity-list .activity-item .activity-meta.action .button{min-height:32px;padding:.3em .9em;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--muted);font-size:.8rem}
+body.buddypress #buddypress .activity-list .activity-item .activity-meta.action .button:is(:hover,:focus){border-color:var(--gold);color:var(--gold);background:rgba(240,192,106,.08)}
+body.buddypress #buddypress .activity-list .activity-item .activity-meta.action .button span{color:inherit;background:transparent}
+body.buddypress #buddypress .activity-comments{margin-left:0;border-left:2px solid rgba(240,192,106,.35);padding-left:14px}
+body.buddypress #buddypress .activity-comments li{border-color:var(--line)}
+body.buddypress #buddypress .activity-read-more a{border-radius:999px}
+body.buddypress #buddypress .load-more a,body.buddypress #buddypress .load-newest a{display:block;padding:.8em;border:1px dashed var(--line-2);border-radius:999px;background:transparent;color:var(--gold);text-align:center}
+
+/* What's new (post an update) */
+body.buddypress #buddypress .activity-update-form{margin:0 0 26px;padding:20px;border:1px solid rgba(240,192,106,.3);border-radius:var(--radius);background:linear-gradient(160deg,rgba(18,26,56,.8),rgba(8,12,30,.8));box-shadow:0 0 40px rgba(124,108,255,.08)}
+body.buddypress #buddypress .activity-update-form #whats-new-textarea textarea{min-height:90px;border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.04);color:var(--text)}
+body.buddypress #buddypress .activity-update-form #whats-new-post-in-box,body.buddypress #buddypress .activity-update-form #whats-new-options{background:transparent;border:0}
+body.buddypress #buddypress .activity-update-form #whats-new-post-in-box-items .bp-activity-object{background:var(--ink-2);border-color:var(--line-2);color:var(--text)}
+body.buddypress #buddypress .activity-update-form #whats-new-post-in-box-items .bp-activity-object:is(.selected,:hover,:focus){background:rgba(240,192,106,.12)}
+
+/* ---------- Single member / group header ---------- */
+body.buddypress #buddypress #item-header{position:relative;margin:0 0 26px;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(120% 140% at 0 0,rgba(124,108,255,.18),transparent 60%),linear-gradient(160deg,rgba(18,26,56,.85),rgba(8,12,30,.85))}
+body.buddypress #buddypress #item-header :is(.user-nicename,.item-meta){color:var(--muted)}
+body.buddypress #buddypress #item-header #item-header-avatar img{border-radius:50%;box-shadow:0 0 0 3px var(--gold),0 0 40px rgba(240,192,106,.25)}
+body.buddypress #buddypress #header-cover-image{border-radius:var(--radius) var(--radius) 0 0;background-color:var(--ink-3)}
+body.buddypress #buddypress #item-body{background:transparent;border:0}
+body.buddypress #buddypress .bp-member-preview-cover,body.buddypress #buddypress .bp-group-preview-cover{background:var(--ink-3)}
+
+/* ---------- Profile fields, settings and notification tables ---------- */
+body.buddypress #buddypress table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.02)}
+body.buddypress #buddypress table :is(th,td){padding:.85em 1em;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left}
+body.buddypress #buddypress table tr:last-child :is(th,td){border-bottom:0}
+body.buddypress #buddypress table thead th,body.buddypress #buddypress table td.label{color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.04em}
+body.buddypress #buddypress table tr.alt td,body.buddypress #buddypress table tbody tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+body.buddypress #buddypress .profile .bp-widget h3,body.buddypress #buddypress .screen-heading{margin:0 0 14px;font-size:1.1rem}
+body.buddypress #buddypress .profile .bp-widget{margin-bottom:24px}
+body.buddypress #buddypress .standard-form,body.buddypress #buddypress .bp-wrap .standard-form{background:transparent}
+body.buddypress #buddypress .editfield{padding:16px 0;border-bottom:1px solid var(--line);background:transparent}
+
+/* ---------- Messages and notices ---------- */
+body.buddypress #buddypress .bp-feedback{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.04);box-shadow:none;color:var(--text)}
+body.buddypress #buddypress .bp-feedback .bp-icon{border-radius:50%;background-color:rgba(92,200,255,.25)}
+body.buddypress #buddypress .bp-feedback.error .bp-icon,body.buddypress #buddypress .bp-feedback.warning .bp-icon{background-color:rgba(255,51,72,.3)}
+body.buddypress #buddypress .bp-feedback.success .bp-icon,body.buddypress #buddypress .bp-feedback.updated .bp-icon{background-color:rgba(65,217,154,.3)}
+body.buddypress #buddypress .bp-feedback p{margin:0;color:var(--text)}
+body.buddypress #buddypress #message-threads,body.buddypress #buddypress #message-threads li,body.buddypress #buddypress .bp-messages-content :is(#thread-preview,.preview-pane-header,.single-message-thread-header,#bp-message-thread-list){background:transparent;border-color:var(--line)}
+body.buddypress #buddypress #message-threads li.selected,body.buddypress #buddypress .bp-messages-content #bp-message-thread-list li:nth-child(2n) .message-content{background:rgba(240,192,106,.07)}
+
+/* ---------- Tooltips ---------- */
+[data-bp-tooltip]::after{background:var(--ink-2)!important;border:1px solid var(--line-2)!important;color:var(--text)!important;border-radius:10px!important}
+
+/* ---------- Phones ---------- */
+@media (max-width:700px){
+	body.buddypress #buddypress .subnav-filters{flex-direction:column;align-items:stretch}
+	body.buddypress #buddypress :is(.dir-search,.subnav-search,.bp-search) input[type=search]{min-width:0}
+	body.buddypress #buddypress .bp-list>li,body.buddypress #buddypress #item-header,body.buddypress #buddypress .activity-update-form{padding:16px}
+	body.buddypress #buddypress .bp-navs ul{gap:4px}
+	body.buddypress #buddypress .bp-navs ul li a{padding:.5em .9em;font-size:.84rem}
+}
+
+/* Long names (e-mail style user names) never run off the screen */
+body.buddypress .page-hero h1{overflow-wrap:anywhere}
+body.buddypress #buddypress #item-header :is(h2,.user-nicename,.item-title){overflow-wrap:anywhere;font-size:clamp(1.1rem,4.5vw,2rem)}
