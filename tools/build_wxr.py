@@ -298,7 +298,28 @@ def build():
 '''
 
 
+def build_json():
+    """Starter pages for the theme (inc/starter-pages.json): created on activation when missing."""
+    import json
+    by_id = {pg[0]: pg for pg in PAGES}
+    out = []
+    for pid, slug, title, content, parent, order, template in PAGES:
+        out.append({
+            'slug': slug,
+            'parent': by_id[parent][1] if parent else '',
+            'title': title.replace('&amp;', '&'),
+            'content': content,
+            'menu_order': order,
+        })
+    return json.dumps(out, ensure_ascii=False, indent=1)
+
+
 if __name__ == '__main__':
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, '..', 'inc', 'starter-pages.json'), 'w', encoding='utf-8') as f:
+        f.write(build_json())
+
     out = sys.argv[1] if len(sys.argv) > 1 else 'astravita-pages.xml'
     with open(out, 'w', encoding='utf-8') as f:
         f.write(build())

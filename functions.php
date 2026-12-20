@@ -9,8 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.12.0' );
+define( 'ASTRAVITA_VERSION', '1.13.0' );
 
+require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -249,10 +250,10 @@ add_action( 'wp_head', 'astravita_head_meta', 2 );
  */
 function astravita_fallback_menu() {
 	$items = array(
-		home_url( '/' )          => __( 'Home', 'astravita' ),
-		home_url( '/projects/' ) => __( 'Projects', 'astravita' ),
-		home_url( '/about/' )    => __( 'About', 'astravita' ),
-		home_url( '/contact/' )  => __( 'Contact', 'astravita' ),
+		home_url( '/' )                                                        => __( 'Home', 'astravita' ),
+		astravita_page_link( 'projects', home_url( '/#projects' ) )           => __( 'Projects', 'astravita' ),
+		astravita_page_link( 'about', home_url( '/#about' ) )                 => __( 'About', 'astravita' ),
+		astravita_page_link( 'contact', home_url( '/#get-involved' ) )        => __( 'Contact', 'astravita' ),
 	);
 	echo '<ul>';
 	foreach ( $items as $url => $label ) {

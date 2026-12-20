@@ -20,21 +20,21 @@ function astravita_projects() {
 			'title'  => __( 'Life Game & ProjectSphere', 'astravita' ),
 			'text'   => __( 'Turn ideas into goals, projects and teams.', 'astravita' ),
 			'status' => 'live',
-			'url'    => home_url( '/projects/' ),
+			'url'    => astravita_page_link( 'projects/life-game-projectsphere', home_url( '/#projects' ) ),
 			'icon'   => 'target',
 		),
 		array(
 			'title'  => __( 'Smart Food', 'astravita' ),
 			'text'   => __( 'Meal planning, nutrition and local food.', 'astravita' ),
 			'status' => 'prototype',
-			'url'    => home_url( '/projects/' ),
+			'url'    => astravita_page_link( 'projects/smart-food', home_url( '/#projects' ) ),
 			'icon'   => 'leaf',
 		),
 		array(
 			'title'  => __( 'Astra Vita Linux', 'astravita' ),
 			'text'   => __( 'An easy, repairable Linux desktop.', 'astravita' ),
 			'status' => 'prototype',
-			'url'    => home_url( '/projects/' ),
+			'url'    => astravita_page_link( 'projects/astra-vita-linux', home_url( '/#projects' ) ),
 			'icon'   => 'terminal',
 		),
 		array(
@@ -55,7 +55,7 @@ function astravita_projects() {
 			'title'  => __( 'News & Media', 'astravita' ),
 			'text'   => __( 'Live reporting, fact-checking and events.', 'astravita' ),
 			'status' => 'planned',
-			'url'    => home_url( '/projects/' ),
+			'url'    => astravita_page_link( 'projects/news-media', home_url( '/#projects' ) ),
 			'icon'   => 'signal',
 		),
 	);

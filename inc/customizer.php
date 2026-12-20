@@ -31,8 +31,8 @@ function astravita_defaults() {
 		'astravita_facebook'      => '',
 		'astravita_instagram'     => '',
 		'astravita_tiktok'        => '',
-		'astravita_cta_volunteer' => home_url( '/contact/' ),
-		'astravita_cta_partner'   => home_url( '/contact/' ),
+		'astravita_cta_volunteer' => astravita_page_link( 'contact', home_url( '/#get-involved' ) ),
+		'astravita_cta_partner'   => astravita_page_link( 'contact', home_url( '/#get-involved' ) ),
 	);
 }
 
