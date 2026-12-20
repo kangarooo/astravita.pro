@@ -66,7 +66,7 @@ PROJECTS = [
     ('astra-vita-linux', 'Astra Vita Linux', 'Prototype',
      'An easy, repairable Linux desktop.', None),
     ('civic-ngos', 'Civic &amp; NGOs', 'Live',
-     'From problems to projects to results.', 'https://latvijai.lv'),
+     'From problems to projects to results.', None),
     ('anti-scam', 'Anti-Scam', 'Live',
      'Scam reports and education.', 'https://virusstop.org'),
     ('news-media', 'News &amp; Media', 'Planned',

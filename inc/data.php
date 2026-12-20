@@ -39,9 +39,9 @@ function astravita_projects() {
 		),
 		array(
 			'title'  => __( 'Civic & NGOs', 'astravita' ),
-			'text'   => __( 'From problems to projects to results. Visit latvijai.lv.', 'astravita' ),
+			'text'   => __( 'From problems to projects to results.', 'astravita' ),
 			'status' => 'live',
-			'url'    => 'https://latvijai.lv',
+			'url'    => astravita_page_link( 'projects/civic-ngos', home_url( '/#projects' ) ),
 			'icon'   => 'people',
 		),
 		array(

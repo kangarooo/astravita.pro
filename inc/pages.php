@@ -206,3 +206,77 @@ function astravita_pages_notice() {
 	}
 }
 add_action( 'admin_notices', 'astravita_pages_notice' );
+
+/**
+ * Is this the Projects page?
+ *
+ * @return bool
+ */
+function astravita_is_projects_page() {
+	return is_page() && 'projects' === get_post_field( 'post_name', get_queried_object_id() ) && 0 === (int) wp_get_post_parent_id( get_queried_object_id() );
+}
+
+/**
+ * Projects page always lists every project from the theme.
+ *
+ * An Elementor page with its own list (the section with id "full-project-matrix", as the
+ * Hostinger AI page has) gets the theme grid in that place, and its old list is hidden.
+ * Other content gets the grid at the end, unless it already names every project.
+ *
+ * @param string $content Page content.
+ * @return string
+ */
+function astravita_projects_page_grid( $content ) {
+	static $done = false;
+	if ( $done || ! astravita_is_projects_page() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	ob_start();
+	get_template_part( 'template-parts/projects-grid', null, array( 'id' => 'all-projects' ) );
+	$grid = ob_get_clean();
+
+	$marker = strpos( $content, 'id="full-project-matrix"' );
+	if ( false !== $marker ) {
+		$start = strrpos( substr( $content, 0, $marker ), '<div' );
+		if ( false !== $start ) {
+			$done = true;
+			return substr( $content, 0, $start ) . $grid . substr( $content, $start );
+		}
+	}
+	foreach ( astravita_projects() as $project ) {
+		if ( false === strpos( wp_strip_all_tags( $content ), $project['title'] ) ) {
+			$done = true;
+			return $content . $grid;
+		}
+	}
+	return $content;
+}
+add_filter( 'the_content', 'astravita_projects_page_grid', 20 );
+
+/**
+ * Old project addresses from the Hostinger AI pages go to the theme's project pages.
+ */
+function astravita_old_project_redirects() {
+	if ( ! is_404() ) {
+		return;
+	}
+	$old  = array(
+		'projects/life-game' => 'projects/life-game-projectsphere',
+		'projects/linux'     => 'projects/astra-vita-linux',
+		'projects/civic'     => 'projects/civic-ngos',
+		'projects/news'      => 'projects/news-media',
+	);
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$home = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( $home && 0 === strpos( $path, $home . '/' ) ) {
+		$path = substr( $path, strlen( $home ) + 1 );
+	}
+	if ( isset( $old[ $path ] ) ) {
+		$url = astravita_page_link( $old[ $path ], '' );
+		if ( $url && home_url( '/' ) !== $url ) {
+			wp_safe_redirect( $url, 301 );
+			exit;
+		}
+	}
+}
+add_action( 'template_redirect', 'astravita_old_project_redirects' );
