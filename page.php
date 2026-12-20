@@ -9,6 +9,13 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
+
+	// BuddyPress screens: compact social layout, no big page title.
+	if ( function_exists( 'is_buddypress' ) && is_buddypress() ) {
+		get_template_part( 'template-parts/buddypress-page' );
+		continue;
+	}
+
 	$astravita_elementor = class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->documents->get( get_the_ID() ) && \Elementor\Plugin::$instance->documents->get( get_the_ID() )->is_built_with_elementor();
 
 	if ( ! $astravita_elementor ) {
