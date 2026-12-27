@@ -57,6 +57,28 @@
 
 	/* ---------- Constellation starfield ---------- */
 	const skies = [];
+	const rnd = (a, b) => a + Math.random() * (b - a);
+
+	// Soft glow with a four-point lens flare, drawn once per colour and then stamped (cheap every frame)
+	const flares = {};
+	const flare = col => {
+		if (flares[col]) return flares[col];
+		const S = 96, m = S / 2, c = document.createElement('canvas'), g = c.getContext('2d');
+		c.width = c.height = S;
+		const glow = g.createRadialGradient(m, m, 0, m, m, m * 0.5);
+		glow.addColorStop(0, `rgba(${col},.55)`); glow.addColorStop(0.35, `rgba(${col},.14)`); glow.addColorStop(1, `rgba(${col},0)`);
+		g.fillStyle = glow; g.fillRect(0, 0, S, S);
+		for (const [dx, dy] of [[m, 0], [0, m]]) {
+			const l = g.createLinearGradient(m - dx, m - dy, m + dx, m + dy);
+			l.addColorStop(0, `rgba(${col},0)`); l.addColorStop(0.5, 'rgba(255,255,255,1)'); l.addColorStop(1, `rgba(${col},0)`);
+			g.fillStyle = l;
+			g.beginPath();   // thin diamond: wide in the middle, sharp at the tips
+			g.moveTo(m - dx, m - dy); g.lineTo(m + (dy ? 1.6 : 0), m + (dx ? 1.6 : 0)); g.lineTo(m + dx, m + dy); g.lineTo(m - (dy ? 1.6 : 0), m - (dx ? 1.6 : 0));
+			g.fill();
+		}
+		return (flares[col] = c);
+	};
+
 	class Sky {
 		constructor(canvas) {
 			this.c = canvas;
@@ -65,6 +87,10 @@
 			this.running = false;
 			this.mouse = { x: -9999, y: -9999 };
 			this.shooting = null;
+			this.extra = [];     // added layer: fine star dust and bright flare stars
+			this.comets = [];
+			this.nextComet = performance.now() + rnd(1500, 3500);
+			this.nextGreat = performance.now() + rnd(9000, 16000);
 			this.mine = [];      // stars the visitor places
 			this.bursts = [];    // expanding rings
 			this.hearts = [];    // heart constellations
@@ -120,6 +146,7 @@
 		resize() {
 			const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 			const r = this.c.getBoundingClientRect();
+			const ow = this.w, oh = this.h;
 			this.w = r.width; this.h = r.height;
 			this.c.width = r.width * dpr; this.c.height = r.height * dpr;
 			this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -135,7 +162,39 @@
 				vy: (Math.random() - 0.5) * 0.06,
 				col: colors[Math.floor(Math.random() * colors.length)]
 			}));
+			// added layer: keep its stars on resize, only spread them over the new size
+			const m = Math.round(Math.min(260, (this.w * this.h) / 4600) * this.density);
+			if (ow && oh) for (const e of this.extra) { e.x *= this.w / ow; e.y *= this.h / oh; }
+			while (this.extra.length < m) this.extra.push(this.star(this.extra.length % 13 === 12));
+			this.extra.length = m;
 			if (reduce) this.draw(0);
+		}
+		// Added stars: mostly tiny dim dust; one in thirteen is bright, with a flare
+		star(bright) {
+			const tint = Math.random();
+			const col = bright
+				? (tint < 0.55 ? '255,255,255' : tint < 0.78 ? '240,192,106' : tint < 0.94 ? '140,205,255' : '255,110,120')
+				: (tint < 0.8 ? '210,225,255' : tint < 0.92 ? '255,226,176' : '150,215,255');
+			const s = {
+				x: Math.random() * this.w, y: Math.random() * this.h,
+				z: bright ? rnd(0.6, 1) : rnd(0.1, 0.9),   // depth for parallax
+				r: bright ? rnd(1.2, 1.9) : rnd(0.3, 1.15),
+				a: bright ? rnd(0.5, 0.75) : rnd(0.12, 0.42),   // resting brightness
+				ta: rnd(0.1, 0.3),                              // how much it twinkles
+				sp: bright ? rnd(0.0007, 0.0018) : rnd(0.0004, 0.0013),
+				tw: Math.random() * Math.PI * 2,
+				vx: rnd(-0.03, 0.03), vy: rnd(-0.03, 0.03),
+				fl: bright ? rnd(9, 20) : 0,                    // flare length
+				bright, col
+			};
+			this.plan(s, performance.now() - rnd(0, 5000));
+			return s;
+		}
+		// Next moment this star flashes
+		plan(s, t) {
+			s.s0 = t + (s.bright ? rnd(500, 4500) : rnd(900, 8000));
+			s.s1 = s.s0 + (s.bright ? rnd(400, 1200) : rnd(200, 800));
+			s.sa = s.bright ? rnd(0.4, 0.75) : rnd(0.15, 0.4);
 		}
 		start() { if (!this.running) { this.running = true; this.loop(performance.now()); } }
 		stop() { this.running = false; }
@@ -147,6 +206,7 @@
 		draw(t) {
 			const { ctx, w, h, stars, mouse } = this;
 			ctx.clearRect(0, 0, w, h);
+			this.drawExtra(t);
 			const px = mouse.x > -999 ? (mouse.x / w - 0.5) : 0;
 			const py = mouse.y > -999 ? (mouse.y / h - 0.5) : 0;
 			const pts = [];
@@ -277,6 +337,101 @@
 					ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - 110, s.y - 50); ctx.stroke();
 					if (s.l > 60 || s.x > w) this.shooting = null;
 				}
+			}
+			if (!reduce) this.drawComets(t);
+		}
+
+		/* Added stars: two-speed twinkle, random flashes, lens flares on the bright ones */
+		drawExtra(t) {
+			const { ctx, w, h, mouse } = this;
+			const px = mouse.x > -999 ? (mouse.x / w - 0.5) : 0, py = mouse.y > -999 ? (mouse.y / h - 0.5) : 0;
+			for (const s of this.extra) {
+				s.x = (s.x + s.vx + w) % w; s.y = (s.y + s.vy + h) % h;
+				const x = s.x - px * 30 * s.z, y = s.y - py * 30 * s.z;
+				// two waves of different speed, so the twinkle never looks regular
+				const w1 = (Math.sin(t * s.sp + s.tw) + 1) / 2, w2 = (Math.sin(t * s.sp * 2.7 + s.tw * 1.9) + 1) / 2;
+				let flash = 0;
+				if (!reduce) {
+					if (t > s.s1) this.plan(s, t);
+					else if (t > s.s0) flash = Math.sin((t - s.s0) / (s.s1 - s.s0) * Math.PI);
+				}
+				const a = Math.min(0.97, s.a + s.ta * w1 * (0.55 + w2 * 0.45) + flash * s.sa);
+				if (s.bright) {
+					const L = s.fl * (0.7 + w1 * 0.2 + flash * 0.8);
+					ctx.globalAlpha = Math.min(1, 0.3 + w1 * 0.25 + flash * 0.6);
+					ctx.drawImage(flare(s.col), x - L, y - L, L * 2, L * 2);
+				}
+				ctx.globalAlpha = a;
+				ctx.fillStyle = `rgb(${s.bright ? '255,255,255' : s.col})`;
+				ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
+				ctx.globalAlpha = 1;
+			}
+		}
+
+		/* Comets: quick shooting stars from any edge, now and then a slow great comet with a wide tail */
+		addComet(t, great) {
+			const { w, h } = this, side = Math.floor(Math.random() * (great ? 2 : 4)), k = Math.random();
+			let x, y, tx, ty;
+			if (great) {   // crosses the upper sky from one side to the other
+				x = side ? w * 1.08 : -w * 0.08; y = h * rnd(0.04, 0.3);
+				tx = side ? -w * 0.3 : w * 1.3; ty = y + h * rnd(0.12, 0.35);
+			} else {
+				[x, y] = [[w * k, -h * 0.08], [w * 1.08, h * k * 0.8], [w * k, h * 1.08], [-w * 0.08, h * k * 0.8]][side];
+				const ang = Math.atan2(h * rnd(0.2, 0.7) - y, w * rnd(0.2, 0.8) - x), d = Math.max(w, h) * rnd(0.35, 0.65);
+				tx = x + Math.cos(ang) * d; ty = y + Math.sin(ang) * d;
+			}
+			const small = w < 700 ? 0.65 : 1;
+			this.comets.push({
+				x, y, tx, ty, great, t0: t, ang: Math.atan2(ty - y, tx - x),
+				dur: great ? rnd(6500, 9000) : rnd(1000, 2000),
+				len: (great ? rnd(260, 380) : rnd(90, 230)) * small,
+				wd: great ? rnd(2.4, 3.2) : rnd(1, 2.2),
+				a: great ? 0.9 : rnd(0.5, 0.95),
+				col: great ? '140,205,255' : ['196,224,255', '150,225,255', '240,192,106'][Math.floor(Math.random() * 3)],
+				dust: great ? Array.from({ length: 26 }, () => [Math.random(), rnd(-1, 1), rnd(0.4, 1.3), Math.random() * 6.28]) : null
+			});
+		}
+		drawComets(t) {
+			const { ctx, w } = this, phone = w < 700;
+			if (t > this.nextComet) {
+				if (this.comets.length < (phone ? 2 : 3)) this.addComet(t, false);
+				if (!phone && Math.random() < 0.2) this.addComet(t + rnd(80, 260), false);   // sometimes a pair
+				this.nextComet = t + (phone ? rnd(2800, 6500) : rnd(1500, 4500));
+			}
+			if (t > this.nextGreat) { this.addComet(t, true); this.nextGreat = t + rnd(22000, 38000); }
+			this.comets = this.comets.filter(c => t - c.t0 < c.dur);
+			for (const c of this.comets) {
+				const k = (t - c.t0) / c.dur;
+				if (k < 0) continue;
+				const f = c.a * (c.great ? Math.min(1, k * 6, (1 - k) * 4) : Math.sin(k * Math.PI));
+				ctx.save();
+				ctx.translate(c.x + (c.tx - c.x) * k, c.y + (c.ty - c.y) * k);
+				ctx.rotate(c.ang);   // the comet flies to the right, its tail lies along -x
+				if (c.great) {
+					// wide warm dust tail behind the narrow blue one
+					const wide = ctx.createLinearGradient(0, 0, -c.len, 0);
+					wide.addColorStop(0, `rgba(255,226,176,${f * 0.12})`); wide.addColorStop(0.4, `rgba(240,192,106,${f * 0.045})`); wide.addColorStop(0.9, 'rgba(240,192,106,0)');
+					ctx.fillStyle = wide;
+					for (const q of [1, 0.8, 0.6, 0.42, 0.26]) {   // stacked, so the edges fade out softly
+						ctx.beginPath(); ctx.moveTo(3, 0);
+						ctx.quadraticCurveTo(-c.len * 0.4, -6 * q, -c.len, -c.len * (0.04 + 0.08 * q));
+						ctx.lineTo(-c.len, c.len * (0.08 * q - 0.04));
+						ctx.quadraticCurveTo(-c.len * 0.4, 5 * q, 3, 0); ctx.fill();
+					}
+					for (const [d, o, r, ph] of c.dust) {   // glittering dust left behind
+						const q = (d + k * 1.6) % 1;
+						ctx.fillStyle = `rgba(255,236,200,${f * (1 - q) * (0.45 + 0.45 * Math.sin(t * 0.008 + ph))})`;
+						ctx.beginPath(); ctx.arc(-q * c.len, o * (2 + q * c.len * 0.07) - q * c.len * 0.04, r, 0, Math.PI * 2); ctx.fill();
+					}
+				}
+				const g = ctx.createLinearGradient(0, 0, -c.len, 0);
+				g.addColorStop(0, `rgba(255,255,255,${f})`); g.addColorStop(0.3, `rgba(${c.col},${f * 0.65})`); g.addColorStop(1, `rgba(${c.col},0)`);
+				ctx.fillStyle = g;
+				ctx.beginPath(); ctx.arc(0, 0, c.wd / 2, -Math.PI / 2, Math.PI / 2); ctx.lineTo(-c.len, 0); ctx.closePath(); ctx.fill();   // tapers to a point
+				const R = c.great ? 30 : 8 + c.len * 0.07;
+				ctx.globalAlpha = f;
+				ctx.drawImage(flare(c.col), -R, -R, R * 2, R * 2);
+				ctx.restore();
 			}
 		}
 	}
