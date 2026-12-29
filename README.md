@@ -48,6 +48,7 @@ Zip the folder (or use the release zip) → WordPress → Appearance → Themes 
 
 ## Settings
 Appearance → Customize → **Astra Vita**:
+- **Look**: Space or Paper sketch for new visitors, and whether visitors get the switch button (`inc/looks.php`, `assets/css/paper.css`, `assets/js/looks.js`; `?look=paper` in the address also switches). Handwriting font: Patrick Hand, SIL Open Font License.
 - **Front page shows**:
   - *Astra Vita landing, for everyone* (default, the MVP);
   - *Landing for logged-out visitors, member page for logged-in users*: pick the **Member page** (e.g. the social network). It is shown at the site address; tick *Send logged-in users to the member page address* for BuddyPress/BuddyBoss pages, which need their own URL;

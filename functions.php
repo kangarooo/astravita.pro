@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.18.2' );
+define( 'ASTRAVITA_VERSION', '1.19.0' );
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/data.php';
@@ -17,6 +17,7 @@ require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/signup.php';
 require get_template_directory() . '/inc/login.php';
+require get_template_directory() . '/inc/looks.php';
 
 /**
  * Whether the AstraVita bar plugin draws the page top. Then the theme leaves out
