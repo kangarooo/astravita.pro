@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.18.0
+Version: 1.18.1
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -664,3 +664,16 @@ body.astravita-login{min-width:0;background:var(--ink)}
 	.main-nav a{padding:.6em .7em;font-size:.86rem}
 	.header-cta .btn{padding-left:1em;padding-right:1em;font-size:.86rem}
 }
+
+/* AstraVita bar plugin on: it pushes the page down 64px itself, so the room for the theme's own header goes. */
+html:has(.has-network-bar){scroll-padding-top:80px}
+.has-network-bar .progress{top:64px}
+.has-network-bar.admin-bar .progress{top:96px}
+.has-network-bar .hero{min-height:calc(100svh - 64px);padding-top:56px}
+.has-network-bar .page-hero{padding-top:clamp(86px,14vw,166px)}
+@media (max-width:782px){.has-network-bar.admin-bar .progress{top:110px}}
+
+/* Caps Lock warning on the login page: WordPress's own login styles are not loaded, so it was always shown, at full size. */
+.wp-pwd .caps-warning{display:none;align-items:center;gap:8px;margin-top:8px;color:var(--gold);font-size:.85rem;line-height:1.3}
+.wp-pwd .caps-warning .caps-icon{display:inline-flex;flex:none;width:18px;height:18px}
+.wp-pwd .caps-warning svg{width:18px;height:18px;fill:currentColor}

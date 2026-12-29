@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.18.0' );
+define( 'ASTRAVITA_VERSION', '1.18.1' );
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/data.php';
@@ -17,6 +17,31 @@ require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/signup.php';
 require get_template_directory() . '/inc/login.php';
+
+/**
+ * Whether the AstraVita bar plugin draws the page top. Then the theme leaves out
+ * its own header; with the plugin off, the header is back.
+ *
+ * @return bool
+ */
+function astravita_has_network_bar() {
+	return class_exists( 'AVTP_Bar' ) && is_callable( array( 'AVTP_Bar', 'active' ) ) && AVTP_Bar::active();
+}
+
+/**
+ * Body class for the spacing under the bar.
+ *
+ * @param array $classes Body classes.
+ * @return array
+ */
+function astravita_network_bar_class( $classes ) {
+	if ( astravita_has_network_bar() ) {
+		$classes[] = 'has-network-bar';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'astravita_network_bar_class' );
+add_filter( 'login_body_class', 'astravita_network_bar_class' );
 
 /**
  * Theme supports, menus.
