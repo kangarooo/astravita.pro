@@ -10,12 +10,14 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$astravita_cats = get_the_category_list( ', ' );
+	// Only blog posts are news. Votes and other content types show their own name, e.g. "Votes".
+	$astravita_kind = 'post' === get_post_type() ? __( 'News', 'astravita' ) : get_post_type_object( get_post_type() )->labels->name;
 	get_template_part(
 		'template-parts/page-hero',
 		null,
 		array(
 			'title'  => get_the_title(),
-			'kicker' => $astravita_cats ? wp_strip_all_tags( $astravita_cats ) : __( 'News', 'astravita' ),
+			'kicker' => $astravita_cats ? wp_strip_all_tags( $astravita_cats ) : $astravita_kind,
 			'meta'   => esc_html( get_the_date() ) . ' · ' . esc_html( get_the_author() ),
 		)
 	);
