@@ -79,6 +79,22 @@
 		return (flares[col] = c);
 	};
 
+	// Paper look: a folded five-point paper star, drawn once per colour and then stamped
+	const folded = {};
+	const PAPERS = { gold: ['#ffe27a', '#f5b52e', '#8a5a00'], red: ['#f7a3a8', '#e0606a', '#8e1a25'], blue: ['#b9dcf7', '#7db6e4', '#1f4f86'] };
+	const foldedStar = key => {
+		if (folded[key]) return folded[key];
+		const S = 96, m = S / 2, c = document.createElement('canvas'), g = c.getContext('2d'), [light, dark, pen] = PAPERS[key];
+		c.width = c.height = S;
+		g.strokeStyle = pen; g.lineWidth = 1.6; g.lineJoin = 'round';
+		const pt = i => { const a = i * Math.PI / 5, r = (i % 2 ? 0.47 : 1) * (m - 3); return [m + Math.sin(a) * r, m - Math.cos(a) * r]; };
+		for (let i = 0; i < 10; i++) {
+			g.fillStyle = i % 2 ? dark : light;
+			g.beginPath(); g.moveTo(m, m); g.lineTo(...pt(i)); g.lineTo(...pt(i + 1)); g.closePath(); g.fill(); g.stroke();
+		}
+		return (folded[key] = c);
+	};
+
 	class Sky {
 		constructor(canvas) {
 			this.c = canvas;
@@ -206,6 +222,7 @@
 		draw(t) {
 			const { ctx, w, h, stars, mouse } = this;
 			ctx.clearRect(0, 0, w, h);
+			if (document.documentElement.dataset.look === 'paper') { this.drawPaper(t); return; }
 			this.drawExtra(t);
 			const px = mouse.x > -999 ? (mouse.x / w - 0.5) : 0;
 			const py = mouse.y > -999 ? (mouse.y / h - 0.5) : 0;
@@ -341,6 +358,96 @@
 			if (!reduce) this.drawComets(t);
 		}
 
+		/* Paper look: the same sky (stars, clicks, hearts, comets) with pen and folded paper */
+		drawPaper(t) {
+			const { ctx, w, h, mouse, mine } = this, now = performance.now(), TAU = Math.PI * 2;
+			const px = mouse.x > -999 ? (mouse.x / w - 0.5) : 0, py = mouse.y > -999 ? (mouse.y / h - 0.5) : 0;
+			const step = Math.floor(t / 260);   // things turn in small jerks, like stop motion
+			const stamp = (key, x, y, r, turn) => { ctx.save(); ctx.translate(x, y); ctx.rotate(turn); ctx.drawImage(foldedStar(key), -r, -r, r * 2, r * 2); ctx.restore(); };
+			const pen = (col, wd, dash) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.setLineDash(dash || []); };
+			ctx.lineCap = ctx.lineJoin = 'round';
+			const near = [];
+			// pen stars: small crosses and asterisks that twinkle
+			this.stars.forEach((s, i) => {
+				s.x = (s.x + s.vx + w) % w; s.y = (s.y + s.vy + h) % h;
+				if (this.warp > 0.01) {
+					const dx = s.x - w / 2, dy = s.y - h * 0.42;
+					s.x += dx * this.warp * 0.05; s.y += dy * this.warp * 0.05;
+				}
+				if (i % 2) return;
+				const x = s.x - px * 30 * s.z, y = s.y - py * 30 * s.z, tw = Math.abs(Math.sin(t * 0.0012 * s.z + s.tw));
+				const r = (2 + s.r * 2.6) * (0.65 + tw * 0.5), arms = i % 4 ? 2 : 3;
+				pen(`rgba(${s.col === '255,51,72' ? '201,48,60' : s.col === '240,192,106' ? '176,112,10' : '43,58,120'},${0.3 + tw * 0.5})`, 1.2);
+				ctx.beginPath();
+				for (let k = 0; k < arms; k++) { const a = s.tw + k * Math.PI / arms; ctx.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r); ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+				ctx.stroke();
+				if (Math.hypot(x - mouse.x, y - mouse.y) < 150) near.push([x, y]);
+			});
+			this.warp = this.warp > 0.01 ? this.warp * 0.965 : 0;
+			// folded paper stars, rocking a little
+			for (const s of this.extra) {
+				if (!s.bright) continue;
+				s.x = (s.x + s.vx + w) % w; s.y = (s.y + s.vy + h) % h;
+				const tw = (Math.sin(t * s.sp + s.tw) + 1) / 2, x = s.x - px * 30 * s.z, y = s.y - py * 30 * s.z;
+				stamp(s.col === '255,110,120' ? 'red' : s.col === '140,205,255' ? 'blue' : 'gold', x, y, (5 + s.fl * 0.5) * (0.85 + tw * 0.3), s.tw + Math.sin(step * 0.6 + s.tw) * 0.16);
+				if (Math.hypot(x - mouse.x, y - mouse.y) < 150) near.push([x, y]);
+			}
+			// dashed pencil lines to the stars near the pointer
+			pen('rgba(43,58,120,.45)', 1, [5, 5]);
+			ctx.beginPath(); for (const [x, y] of near) { ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(x, y); } ctx.stroke();
+			// the visitor's own constellation
+			pen('#2b3a78', 2);
+			for (let i = 1; i < mine.length; i++) {
+				const a = mine[i - 1], b = mine[i], k = reduce ? 1 : Math.min(1, (now - b.t0) / 600);
+				ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke();
+			}
+			mine.forEach((m, i) => {
+				const k = reduce ? 1 : Math.min(1, (now - m.t0) / 350);
+				stamp('gold', m.x, m.y, 17 * k * (1.5 - 0.5 * k), i + (1 - k) * 3 + Math.sin(step * 0.7 + i) * 0.12);
+			});
+			// hearts: red pen, a paper star on every second point
+			for (const hz of this.hearts) {
+				const n = hz.pts.length, upto = (reduce ? 1 : Math.min(1, (now - hz.t0) / 1400)) * n;
+				pen('#c9303c', 2.4);
+				ctx.beginPath();
+				for (let i = 0; i <= upto; i++) { const [x, y] = hz.pts[i % n]; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+				ctx.stroke();
+				hz.pts.forEach(([x, y], i) => { if (i <= upto && i % 2 === 0) stamp('red', x, y, 9, i + Math.sin(step * 0.7 + i) * 0.15); });
+			}
+			// short pen strokes flying out where a star lands
+			this.bursts = this.bursts.filter(b => now - b.t0 < 600);
+			for (const b of this.bursts) {
+				const k = (now - b.t0) / 600;
+				pen(`rgba(201,48,60,${1 - k})`, 2);
+				ctx.beginPath();
+				for (let i = 0; i < 9; i++) { const a = i * TAU / 9; ctx.moveTo(b.x + Math.cos(a) * (18 + k * 26), b.y + Math.sin(a) * (18 + k * 26)); ctx.lineTo(b.x + Math.cos(a) * (26 + k * 34), b.y + Math.sin(a) * (26 + k * 34)); }
+				ctx.stroke();
+			}
+			// comets: a paper star pulling pen-drawn tails
+			if (reduce) return;
+			this.comingComets(t);
+			for (const c of this.comets) {
+				const k = (t - c.t0) / c.dur;
+				if (k < 0) continue;
+				const f = Math.min(1, k * 6, (1 - k) * 4), R = c.great ? 24 : 11;
+				ctx.save();
+				ctx.globalAlpha = f;
+				ctx.translate(c.x + (c.tx - c.x) * k, c.y + (c.ty - c.y) * k);
+				ctx.rotate(c.ang);
+				for (let i = -2; i <= 2; i++) {
+					const L = c.len * (1 - Math.abs(i) * 0.2), o = i * R * 0.42;
+					pen(i % 2 ? '#c9303c' : '#2b3a78', c.great ? 2 : 1.4, i % 2 ? [9, 7] : []);
+					ctx.beginPath(); ctx.moveTo(-R * 0.7, o);
+					ctx.bezierCurveTo(-L * 0.35, o * 1.3 + Math.sin(step + i) * 3, -L * 0.7, o * 1.5 - Math.sin(step + i) * 3, -L, o * 1.9); ctx.stroke();
+				}
+				ctx.restore();
+				ctx.globalAlpha = f;
+				stamp(c.great ? 'gold' : c.col === '240,192,106' ? 'gold' : 'blue', c.x + (c.tx - c.x) * k, c.y + (c.ty - c.y) * k, R, step * 0.5);
+				ctx.globalAlpha = 1;
+			}
+			ctx.setLineDash([]);
+		}
+
 		/* Added stars: two-speed twinkle, random flashes, lens flares on the bright ones */
 		drawExtra(t) {
 			const { ctx, w, h, mouse } = this;
@@ -391,8 +498,8 @@
 				dust: great ? Array.from({ length: 26 }, () => [Math.random(), rnd(-1, 1), rnd(0.4, 1.3), Math.random() * 6.28]) : null
 			});
 		}
-		drawComets(t) {
-			const { ctx, w } = this, phone = w < 700;
+		comingComets(t) {
+			const phone = this.w < 700;
 			if (t > this.nextComet) {
 				if (this.comets.length < (phone ? 2 : 3)) this.addComet(t, false);
 				if (!phone && Math.random() < 0.2) this.addComet(t + rnd(80, 260), false);   // sometimes a pair
@@ -400,6 +507,10 @@
 			}
 			if (t > this.nextGreat) { this.addComet(t, true); this.nextGreat = t + rnd(22000, 38000); }
 			this.comets = this.comets.filter(c => t - c.t0 < c.dur);
+		}
+		drawComets(t) {
+			const { ctx } = this;
+			this.comingComets(t);
 			for (const c of this.comets) {
 				const k = (t - c.t0) / c.dur;
 				if (k < 0) continue;

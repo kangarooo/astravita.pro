@@ -6,11 +6,13 @@
 	const isPaper = () => root.dataset.look === 'paper';
 
 	/* ---------- Paper look: a drawn, skewed box around every element ---------- */
-	const AREAS = ['.site-main', '.site-header', '.site-footer'];
+	const AREAS = ['main', '.site-main', '.site-header', '.site-footer'];
 	// boxes with paper inside / boxes around plain text
-	const FILLED = '.btn,.card,.stat,.cta,.newsletter,.season-step,.principle,.badge,.hero-signup,.icon-orb,.bp-panel,.bp-shortcut,.bp-list>li,.activity-update-form,#item-header,.bp-feedback,.page-numbers,.comment-body,.dial,.avid-btn,.elementor-button,.button,button,textarea,select,input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])';
-	const TEXT = 'h1,h2,h3,h4,h5,p,blockquote,figure,table,.kicker,.brand,.main-nav a,.hero-logo,.go,.footer-grid>div,.footer-bottom,.elementor-widget-image,.bp-navs a';
-	const SKIP = '.screen-reader-text,.screen-reader-text *,.love-note,.sky-hint,.wp-hide-pw,.look-switch,[aria-hidden=true] p';
+	const FILLED = '.btn,.card,.sky-hint,.stat,.cta,.newsletter,.season-step,.principle,.badge,.hero-signup,.bp-panel,.bp-shortcut,.bp-list>li,.activity-update-form,#item-header,.bp-feedback,.page-numbers,.comment-body,.avid-btn,.elementor-button,.button,button,textarea,select,input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])';
+	const TEXT = 'h1,h2,h3,h4,h5,p,blockquote,figure,table,.kicker,.brand,.main-nav a,.hero-logo,.footer-grid>div,.elementor-widget-image,.bp-navs a';
+	// a box that already holds these: text inside gets no second box
+	const HOLDERS = '.card,.stat,.cta,.newsletter,.season-step,.principle,.hero-signup,.bp-panel,.bp-shortcut,.bp-list>li,.activity-update-form,#item-header,.bp-feedback,.comment-body,.footer-grid>div,blockquote,figure,table';
+	const SKIP = '.screen-reader-text,.screen-reader-text *,.love-note,.wp-hide-pw,.look-switch,[aria-hidden=true] p';
 	const HOT = '.btn:not(.btn--ghost),.elementor-button,.avid-primary,[type=submit],.button-primary';
 
 	const marked = new Set();
@@ -19,6 +21,7 @@
 	function mark(el) {
 		if (marked.has(el) || el.matches(SKIP)) return;
 		if (el.tagName === 'P' && el.querySelector('input,button,select,textarea,.btn,.button,.avid-btn')) return;   // the field has its own box
+		if (!el.matches(FILLED) && el.parentElement.closest(HOLDERS)) return;
 		const cs = getComputedStyle(el);
 		if (cs.display === 'inline') return;                                             // cannot be skewed
 		if (/absolute|fixed/.test(cs.position) && cs.transform !== 'none') return;       // centred by its own transform
@@ -54,8 +57,30 @@
 			const e = pass ? 1.3 : 0, [x1, y1] = q[i], [x2, y2] = q[(i + 1) % 4];
 			d += line(x1 + rnd(-e, e), y1 + rnd(-e, e), x2 + rnd(-e, e), y2 + rnd(-e, e));
 		}
-		const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><path d="M${q.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z" fill="${fill}"/><path d="${d}" fill="none" stroke="${pen}" stroke-width="1.3" stroke-linecap="round" opacity=".85"/></svg>`;
-		el.style.setProperty('--sk-bg', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+		const svg = (fill, pen, thick) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><path d="M${q.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z" fill="${fill}"/><path d="${d}" fill="none" stroke="${pen}" stroke-width="${thick}" stroke-linecap="round" opacity=".85"/></svg>`)}")`;
+		el.style.setProperty('--sk-bg', svg(fill, pen, 1.3));
+		// the season you are in: highlighter and a thick red pen
+		if (el.matches('.season-step')) el.style.setProperty('--sk-on', svg('#ffe978', '#c9303c', 2.6));
+	}
+
+	/* ---------- Folded paper stars on the dippers ---------- */
+	const NS = 'http://www.w3.org/2000/svg';
+	function paperStar(host, x, y, r) {
+		const g = document.createElementNS(NS, 'g'), turn = rnd(0, 72);
+		const pt = i => { const a = (turn + i * 36) * Math.PI / 180, q = i % 2 ? r * 0.47 : r; return `${(x + Math.sin(a) * q).toFixed(1)} ${(y - Math.cos(a) * q).toFixed(1)}`; };
+		g.setAttribute('class', 'paper-star');
+		for (let i = 0; i < 10; i++) {   // ten folds, light and shade by turns
+			const f = document.createElementNS(NS, 'path');
+			f.setAttribute('d', `M${x} ${y}L${pt(i)}L${pt(i + 1)}Z`);
+			f.setAttribute('class', i % 2 ? 'fold-b' : 'fold-a');
+			g.appendChild(f);
+		}
+		host.appendChild(g);
+	}
+	function stars(on) {
+		if (!on) { document.querySelectorAll('.paper-star').forEach(s => s.remove()); return; }
+		document.querySelectorAll('.dial-dipper circle').forEach(c => paperStar(c.parentNode, +c.getAttribute('cx'), +c.getAttribute('cy'), 12 + c.getAttribute('r') * 1.7));
+		document.querySelectorAll('.hero-logo .ds').forEach(d => paperStar(d, 0, 0, 40));
 	}
 
 	const scan = () => AREAS.forEach(a => document.querySelectorAll(a).forEach(area =>
@@ -69,6 +94,7 @@
 	});
 
 	function paper(on) {
+		stars(on);
 		if (on) {
 			scan();
 			news.observe(document.body, { childList: true, subtree: true });

@@ -32,15 +32,15 @@ html[data-look=paper] body{
 html[data-look=paper] body::before{display:none}
 
 /* everything becomes pen on paper */
-html[data-look=paper] :is(.site-main,.site-header,.site-footer) :where(*),
-html[data-look=paper] :is(.site-main,.site-header,.site-footer) :where(*)::before,
-html[data-look=paper] :is(.site-main,.site-header,.site-footer) :where(*)::after{
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*),
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*)::before,
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*)::after{
 	color:var(--text)!important;background-color:transparent!important;background-image:none!important;
 	box-shadow:none!important;text-shadow:none!important;border-color:transparent!important;
 	backdrop-filter:none!important;-webkit-text-stroke:0!important;
 }
-html[data-look=paper] :is(.site-main,.site-header,.site-footer) :where(*:not(.dashicons,[class*=eicon],[class*=fa-])){font-family:var(--font-body)!important}
-html[data-look=paper] :is(.site-main,.site-header,.site-footer,.hero,.page-hero){background:none!important}
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*:not(.dashicons,[class*=eicon],[class*=fa-])){font-family:var(--font-body)!important}
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer,.hero,.page-hero){background:none!important}
 html[data-look=paper] :is(h1,h2,h3,h4,h5){font-weight:400;letter-spacing:0;line-height:1.15}
 
 /* ---------- The drawn boxes ---------- */
@@ -50,13 +50,15 @@ html[data-look=paper] body [data-sk][data-sk]{
 }
 html[data-look=paper] body [data-sk=text][data-sk]{padding:.4em .7em!important}
 html[data-look=paper] body [data-sk]:is(a,button,.card,[type=submit]):hover{transform:rotate(0) skew(0)!important;transition:transform .25s}
-html[data-look=paper] :focus-visible{outline:2px dashed var(--red)!important}
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :focus-visible{outline:2px dashed var(--red)!important}
 
 /* ---------- Leave out the space scenery ---------- */
-html[data-look=paper] :is(canvas.sky,canvas.rain,.stardust,.cursor-glow,.hero-anchor,.borealis,.aurora,.sky-hint,.scroll-cue,.lg-l--halo,.lg-l--rays,.lg-l--flare,.dial-trail,.star-node,.cta .orbits,.josta::after,.season-bar,.steps-line){display:none!important}
+html[data-look=paper] :is(canvas.rain,.stardust,.cursor-glow,.hero-anchor,.borealis,.aurora,.scroll-cue,.lg-l--halo,.lg-l--rays,.lg-l--flare,.star-node,.cta .orbits,.josta::after,.steps-line){display:none!important}
 html[data-look=paper] :is(.card,.btn,.kicker,.hero,.badge)::before,
 html[data-look=paper] :is(.card,.hero)::after{display:none!important}
-html[data-look=paper] .hero--logo{cursor:auto}
+html[data-look=paper] canvas.sky{opacity:1!important}
+html[data-look=paper] .sky-hint{animation:none;opacity:1;padding:.8em 1.6em}
+html[data-look=paper] :is(.sky-hint i,.sky-hint::before,.love-note){color:var(--red)!important}
 
 /* ---------- Details ---------- */
 html[data-look=paper] .site-header.is-scrolled{background:rgba(251,250,243,.94)!important;border-bottom:1.5px solid var(--line-2)}
@@ -76,8 +78,15 @@ html[data-look=paper] .scrub .w{opacity:.35}
 html[data-look=paper] .scrub .w.on{opacity:1}
 html[data-look=paper] .scrub .w.hl.on{color:var(--red)!important}
 html[data-look=paper] .principle{padding:24px 26px;margin-bottom:18px}
-html[data-look=paper] .season-step{padding:16px 24px;opacity:.55}
-html[data-look=paper] .season-step.on{opacity:1}
+/* seasons: every step readable, the current one marked with a highlighter */
+html[data-look=paper] .season-step{padding:16px 24px;opacity:1}
+html[data-look=paper] body .season-step[data-sk][data-sk].on{background-image:var(--sk-on)!important;translate:14px 0;scale:1.03}
+html[data-look=paper] .season-step:not(.on) :is(h3,p){color:var(--muted)!important}
+html[data-look=paper] .season-step h3{font-size:1.5rem}
+html[data-look=paper] .season-step p{font-size:1.1rem}
+html[data-look=paper] .ss-num{font-size:.95rem;letter-spacing:.05em}
+html[data-look=paper] .season-bar{height:6px;background:rgba(43,58,120,.15)!important}
+html[data-look=paper] .season-bar i{background:var(--red)!important}
 html[data-look=paper] .marquee{border-color:var(--line-2)!important}
 html[data-look=paper] .constellation svg.links line{stroke:rgba(43,58,120,.4)}
 html[data-look=paper] .dial .dial-dipper,html[data-look=paper] .dial>svg>path{filter:none}
@@ -100,7 +109,6 @@ html[data-look=paper] #buddypress :is(.select-wrap,.dir-search form,.subnav-sear
 /* the logo, drawn with a pen */
 html[data-look=paper] .hero-logo .dipper>path{display:none}
 html[data-look=paper] .hero-logo .dipper>path:nth-of-type(4){display:inline;stroke:#2b3a78;stroke-width:5}
-html[data-look=paper] .hero-logo .ds *{fill:#fff1a8;stroke:#2b3a78;stroke-width:2.5}
 html[data-look=paper] .hero-logo :is(.inf-glow,.inf-dust,.inf-run,.sl-s,.sl-h){display:none}
 html[data-look=paper] .hero-logo :is(.inf-a,.inf-o,.inf-b){stroke:#1f66a8;stroke-width:3.5;opacity:.8}
 html[data-look=paper] .hero-logo :is(.sf,.sc){fill:rgba(201,48,60,.22)}
@@ -115,10 +123,24 @@ html[data-look=paper] #avtp-bar :is(.avtp-brand,h2,h3){color:#22305f}
 }
 html[data-look=paper] #avtp-bar :is(a,button,b,strong):not(.avtp-btn--gold,.avtp-btn--gold *,.avtp-badge){color:#22305f}
 html[data-look=paper] #avtp-bar .avtp-nav a.is-active{color:#c9303c}
-html[data-look=paper] .hero-logo .ds>circle:first-child{display:none}
-html[data-look=paper] .season-name{background:#fbfaf3!important;padding:0 .5em;font-size:1rem;letter-spacing:.08em}
-html[data-look=paper] .dial .dial-dipper path{stroke:#2b3a78;stroke-width:3}
-html[data-look=paper] .dial .dial-dipper circle{fill:#fff1a8;stroke:#2b3a78;stroke-width:2;filter:none!important}
+html[data-look=paper] .season-name{background:#fbfaf3!important;padding:.15em .6em;font-size:1.15rem;letter-spacing:.06em}
+html[data-look=paper] .season-name.on{background:#ffe978!important;border:2px solid var(--red)!important;border-radius:55% 45% 60% 40%/50% 60% 40% 50%;transform:scale(1.25) rotate(-4deg)}
+/* the way the dipper has turned so far, in yellow marker */
+html[data-look=paper] .dial-trail{background:conic-gradient(from -10deg,#ffe978 0deg,#ffd23e var(--deg,0deg),transparent var(--deg,0deg))!important}
+html[data-look=paper] .dial-ring{border:2px dashed rgba(43,58,120,.6)!important}
+html[data-look=paper] .dial-ring::before{display:none}
+html[data-look=paper] .dial .dial-dipper>path{stroke:#2b3a78;stroke-width:6}
+html[data-look=paper] .dial .dial-dipper circle,html[data-look=paper] .hero-logo .ds>:not(.paper-star){display:none}
+.paper-star path{stroke:#8a5a00;stroke-width:1.4;stroke-linejoin:round}
+.paper-star .fold-a{fill:#ffe27a}
+.paper-star .fold-b{fill:#f5b52e}
 html[data-look=paper] .dial-medal>circle,html[data-look=paper] .dial :is(.sl-s,.sl-h){display:none}
 html[data-look=paper] .dial :is(.sf,.sc){fill:rgba(201,48,60,.22)}
 html[data-look=paper] .dial .sl{stroke:#c9303c;stroke-width:3.5}
+html[data-look=paper] .sky-hint{opacity:1!important}
+html[data-look=paper] .love-note{filter:none}
+html[data-look=paper][data-look] body main :is(code,kbd){color:var(--red)!important;border-bottom:2px solid rgba(201,48,60,.35)!important;padding:0 .2em}
+html[data-look=paper][data-look] body main :is(hr,th,td,dt,dd,.avse-go li){border-color:var(--line)!important}
+@media (max-width:900px){html[data-look=paper] body .season-step[data-sk][data-sk].on{translate:none;scale:1}}
+html[data-look=paper] #avtp-bar .avtp-tip{background:#22305f;color:#fff}
+html[data-look=paper] #avtp-bar .avs-hint{color:#22305f}
