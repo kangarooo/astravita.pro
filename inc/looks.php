@@ -1,6 +1,6 @@
 <?php
 /**
- * Looks: the visitor can switch between the space look and the paper sketch look.
+ * Looks: the visitor can switch between the space, paper sketch and flowers looks.
  *
  * The look is an attribute on <html> (data-look), set by a tiny script in the
  * head before anything is painted. The choice is kept in the visitor's browser,
@@ -18,8 +18,9 @@
  */
 function astravita_looks() {
 	return array(
-		'space' => __( 'Space', 'astravita' ),
-		'paper' => __( 'Paper sketch', 'astravita' ),
+		'space'   => __( 'Space', 'astravita' ),
+		'paper'   => __( 'Paper sketch', 'astravita' ),
+		'flowers' => __( 'Flowers', 'astravita' ),
 	);
 }
 
@@ -43,6 +44,17 @@ function astravita_look_switch_on() {
 }
 
 /**
+ * Whether a first visit starts with a short demo of all looks.
+ * Not on the login and sign-up pages: people are there to fill in a form.
+ *
+ * @return bool
+ */
+function astravita_look_demo_on() {
+	return get_theme_mod( 'astravita_look_demo', true ) && 'wp_head' === current_action()
+		&& ! in_array( $GLOBALS['pagenow'] ?? '', array( 'wp-signup.php', 'wp-activate.php', 'wp-login.php' ), true );
+}
+
+/**
  * Set the look before the page paints. ?look=paper in the address also works.
  */
 function astravita_look_head() {
@@ -54,6 +66,12 @@ function astravita_look_head() {
 		wp_json_encode( array_keys( astravita_looks() ) ),
 		$choice ? 'true' : 'false'
 	);
+	if ( $choice && astravita_look_demo_on() ) {
+		// First visit: assets/js/looks.js shows all looks. The search menu of the AstraVita bar also
+		// presents itself on a first visit, so its start is held until the demo calls astravitaLooksDone().
+		// ?look-demo in the address plays the demo again.
+		$js .= '(function(d){try{if(localStorage.getItem("astravita-look-demo")&&!/[?&]look-demo\b/.test(location.search))return}catch(e){return}d.dataset.lookDemo="1";var add=window.addEventListener,held=[],hold=function(t,f,o){var s=document.currentScript;if(t==="load"&&s&&s.id==="avtp-search-js"){held.push(f);return}return add.call(this||window,t,f,o)};window.addEventListener=hold;window.astravitaLooksDone=function(){if(window.addEventListener===hold)window.addEventListener=add;held.splice(0).forEach(function(f){f.call(window)})};add.call(window,"load",function(){setTimeout(window.astravitaLooksDone,60000)})})(document.documentElement);';
+	}
 	// Page optimisers must not delay this one, or the wrong look flashes first.
 	wp_print_inline_script_tag(
 		$js,
@@ -72,6 +90,8 @@ add_action( 'login_head', 'astravita_look_head', 0 );
  */
 function astravita_look_assets() {
 	$uri = get_template_directory_uri();
+	wp_enqueue_style( 'astravita-looks', $uri . '/assets/css/looks.css', array( 'astravita' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-flowers', $uri . '/assets/css/flowers.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-paper', $uri . '/assets/css/paper.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_script( 'astravita-looks', $uri . '/assets/js/looks.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
@@ -79,17 +99,26 @@ add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
 add_action( 'login_enqueue_scripts', 'astravita_look_assets', 30 );
 
 /**
- * The switch button, in the bottom corner of every page.
+ * The switch, in the bottom corner of every page: one button for each look.
  */
 function astravita_look_switch() {
 	if ( ! astravita_look_switch_on() || ( 'login_footer' === current_action() && ! astravita_is_login() ) ) {
 		return;
 	}
+	$astravita_icons = array(
+		'space'   => '✦',
+		'paper'   => '✎',
+		'flowers' => '✿',
+	);
 	?>
-<button class="look-switch" type="button" data-look-switch>
-	<span class="ls-paper"><i aria-hidden="true">✎</i> <?php esc_html_e( 'Paper look', 'astravita' ); ?></span>
-	<span class="ls-space"><i aria-hidden="true">✦</i> <?php esc_html_e( 'Space look', 'astravita' ); ?></span>
-</button>
+<div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Look of the site', 'astravita' ); ?>" data-look-switch
+	data-title="<?php esc_attr_e( 'Change the look here', 'astravita' ); ?>"
+	data-end="<?php esc_attr_e( 'Pick the one you like, any time.', 'astravita' ); ?>"
+	data-skip="<?php esc_attr_e( 'Skip', 'astravita' ); ?>">
+	<?php foreach ( astravita_looks() as $astravita_key => $astravita_name ) : ?>
+	<button type="button" data-look-to="<?php echo esc_attr( $astravita_key ); ?>" title="<?php echo esc_attr( $astravita_name ); ?>"><i aria-hidden="true"><?php echo esc_html( $astravita_icons[ $astravita_key ] ?? '●' ); ?></i><span><?php echo esc_html( $astravita_name ); ?></span></button>
+	<?php endforeach; ?>
+</div>
 	<?php
 }
 add_action( 'wp_footer', 'astravita_look_switch' );
@@ -132,7 +161,23 @@ function astravita_look_customize( $wp_customize ) {
 			'section'  => 'astravita',
 			'type'     => 'checkbox',
 			'priority' => 2,
-			'label'    => __( 'Visitors can switch the look (button in the corner)', 'astravita' ),
+			'label'    => __( 'Visitors can switch the look (buttons in the corner)', 'astravita' ),
+		)
+	);
+	$wp_customize->add_setting(
+		'astravita_look_demo',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+		)
+	);
+	$wp_customize->add_control(
+		'astravita_look_demo',
+		array(
+			'section'  => 'astravita',
+			'type'     => 'checkbox',
+			'priority' => 3,
+			'label'    => __( 'Show all looks once, on the first visit', 'astravita' ),
 		)
 	);
 }

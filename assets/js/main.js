@@ -95,6 +95,30 @@
 		return (folded[key] = c);
 	};
 
+	// Flowers look: blossoms and loose petals, drawn once and then stamped
+	const blooms = {};
+	const bloom = key => {
+		if (blooms[key]) return blooms[key];
+		const S = 128, c = document.createElement('canvas'), g = c.getContext('2d');
+		c.width = c.height = S;
+		g.translate(S / 2, S / 2);
+		const petals = (n, len, wd, col, turn) => {
+			g.fillStyle = col;
+			for (let i = 0; i < n; i++) {
+				g.save(); g.rotate((i + (turn || 0)) * Math.PI * 2 / n);
+				g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-wd, -len * 0.35, -wd, -len, 0, -len); g.bezierCurveTo(wd, -len, wd, -len * 0.35, 0, 0); g.fill();
+				g.restore();
+			}
+		};
+		const dot = (r, col) => { g.fillStyle = col; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill(); };
+		if (key === 'daisy') { petals(13, 60, 13, '#cfdbe4', 0.5); petals(13, 60, 12, '#ffffff'); dot(17, '#f0ae1c'); dot(10, '#f8cc4a'); }
+		else if (key === 'cornflower') { petals(9, 60, 22, '#2f4cb8'); petals(9, 42, 14, '#5b78e0', 0.5); dot(13, '#3a2a86'); }
+		else if (key === 'poppy') { petals(4, 62, 58, '#b81c26'); petals(4, 60, 44, '#e23a3c'); dot(15, '#33060f'); dot(6, '#f5c542'); }
+		else { g.translate(0, 34); petals(1, 72, 34, key === 'pink' ? '#f7a8bd' : '#e0474b'); }   // one loose petal
+		return (blooms[key] = c);
+	};
+	const KINDS = ['daisy', 'cornflower', 'poppy'];
+
 	class Sky {
 		constructor(canvas) {
 			this.c = canvas;
@@ -223,6 +247,7 @@
 			const { ctx, w, h, stars, mouse } = this;
 			ctx.clearRect(0, 0, w, h);
 			if (document.documentElement.dataset.look === 'paper') { this.drawPaper(t); return; }
+			if (document.documentElement.dataset.look === 'flowers') { this.drawFlowers(t); return; }
 			this.drawExtra(t);
 			const px = mouse.x > -999 ? (mouse.x / w - 0.5) : 0;
 			const py = mouse.y > -999 ? (mouse.y / h - 0.5) : 0;
@@ -446,6 +471,89 @@
 				ctx.globalAlpha = 1;
 			}
 			ctx.setLineDash([]);
+		}
+
+		/* Flowers look: a swaying meadow, falling petals; clicks plant flowers, comets are dandelion seeds */
+		drawFlowers(t) {
+			const { ctx, w, h, mouse, mine } = this, now = performance.now();
+			const stamp = (key, x, y, r, turn) => { ctx.save(); ctx.translate(x, y); ctx.rotate(turn); ctx.drawImage(bloom(key), -r, -r, r * 2, r * 2); ctx.restore(); };
+			const pen = (col, wd) => { ctx.strokeStyle = col; ctx.lineWidth = wd; };
+			ctx.lineCap = ctx.lineJoin = 'round';
+			// the meadow: tall at the sides, low in the middle where the text is
+			if (!this.meadow || this.meadowW !== w) {
+				this.meadowW = w;
+				const n = Math.round(Math.min(110, w / 11) * this.density);
+				this.meadow = Array.from({ length: n }, (_, i) => {
+					const x = (i + Math.random()) / n * w, side = Math.min(1, Math.abs(x / w - 0.5) * 2);
+					return { x, tall: (w < 700 ? 0.55 : 1) * (26 + side * side * 130) * rnd(0.55, 1.25), r: rnd(9, 19) * (w < 700 ? 0.75 : 1), key: i % 3 ? KINDS[Math.floor(Math.random() * 3)] : '', ph: Math.random() * 6.28, green: Math.random() < 0.5 ? '#3f8f55' : '#5fa862' };
+				});
+			}
+			for (const f of this.meadow) {
+				const push = Math.abs(mouse.x - f.x) < 90 && h - mouse.y < 260 ? (f.x - mouse.x) * 0.25 : 0;   // bends away from the pointer
+				const x = f.x + Math.sin(t * 0.0011 + f.ph) * f.tall * 0.07 + push, y = h - f.tall;
+				pen(f.green, f.key ? 2.2 : 3);
+				ctx.beginPath(); ctx.moveTo(f.x, h + 4); ctx.quadraticCurveTo(f.x, h - f.tall * 0.6, x, y); ctx.stroke();
+				if (f.key) stamp(f.key, x, y, f.r, Math.sin(t * 0.0011 + f.ph) * 0.2 + f.ph);
+			}
+			// petals on the wind
+			this.stars.forEach((s, i) => {
+				if (i % 5) return;
+				s.y += 0.18 + s.z * 0.45; s.x += Math.sin(t * 0.0008 + s.tw) * 0.35 + this.warp * 9;
+				if (s.y > h + 20) { s.y = -20; s.x = Math.random() * w; }
+				if (s.x > w + 20) s.x = -20;
+				ctx.globalAlpha = 0.45 + s.z * 0.5;
+				stamp(i % 3 ? 'pink' : 'red', s.x, s.y, 7 + s.z * 9, t * 0.0006 * (s.z + 0.3) + s.tw);
+			});
+			ctx.globalAlpha = 1;
+			this.warp = this.warp > 0.01 ? this.warp * 0.965 : 0;
+			// the visitor's own flowers, tied together by a green stem
+			pen('#3f8f55', 2.4);
+			for (let i = 1; i < mine.length; i++) {
+				const a = mine[i - 1], b = mine[i], k = reduce ? 1 : Math.min(1, (now - b.t0) / 600);
+				const cx = (a.x + b.x) / 2 + (b.y - a.y) * 0.16, cy = (a.y + b.y) / 2 - (b.x - a.x) * 0.16;
+				ctx.beginPath(); ctx.moveTo(a.x, a.y);
+				ctx.quadraticCurveTo(a.x + (cx - a.x) * k, a.y + (cy - a.y) * k, a.x * (1 - k) ** 2 + 2 * cx * k * (1 - k) + b.x * k * k, a.y * (1 - k) ** 2 + 2 * cy * k * (1 - k) + b.y * k * k); ctx.stroke();
+			}
+			mine.forEach((m, i) => {
+				const k = reduce ? 1 : Math.min(1, (now - m.t0) / 500);
+				stamp(KINDS[i % 3], m.x, m.y, 24 * k * (1.6 - 0.6 * k), i - (1 - k) * 2 + Math.sin(t * 0.001 + i) * 0.1);
+			});
+			// hearts made of flowers
+			for (const hz of this.hearts) {
+				const n = hz.pts.length, upto = (reduce ? 1 : Math.min(1, (now - hz.t0) / 1400)) * n;
+				pen('#3f8f55', 2.4);
+				ctx.beginPath();
+				for (let i = 0; i <= upto; i++) { const [x, y] = hz.pts[i % n]; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+				ctx.stroke();
+				hz.pts.forEach(([x, y], i) => { if (i <= upto) stamp(i % 2 ? 'daisy' : 'poppy', x, y, 13, i + Math.sin(t * 0.001 + i) * 0.12); });
+			}
+			// a few petals fly off where a flower lands
+			this.bursts = this.bursts.filter(b => now - b.t0 < 900);
+			for (const b of this.bursts) {
+				const k = (now - b.t0) / 900;
+				ctx.globalAlpha = 1 - k;
+				for (let i = 0; i < 7; i++) { const a = i * 0.9; stamp('pink', b.x + Math.cos(a) * (20 + k * 50), b.y + Math.sin(a) * (20 + k * 50) + k * k * 30, 8, a + k * 3); }
+			}
+			ctx.globalAlpha = 1;
+			// dandelion seeds in place of comets
+			if (reduce) return;
+			this.comingComets(t);
+			for (const c of this.comets) {
+				if (!c.slow) { c.slow = true; c.dur *= c.great ? 1.6 : 6; }   // seeds take their time
+				const k = (t - c.t0) / c.dur;
+				if (k < 0) continue;
+				const R = c.great ? 20 : 11;
+				ctx.save();
+				ctx.globalAlpha = Math.min(1, k * 6, (1 - k) * 4);
+				ctx.translate(c.x + (c.tx - c.x) * k, c.y + (c.ty - c.y) * k + Math.sin(t * 0.0016 + c.len) * 14);
+				ctx.rotate(Math.sin(t * 0.0013 + c.len) * 0.35);
+				pen('#4c6b5a', 1.1);
+				ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, R * 1.5);
+				for (let i = -4; i <= 4; i++) { ctx.moveTo(0, 0); ctx.lineTo(Math.sin(i * 0.32) * R, -Math.cos(i * 0.32) * R); }
+				ctx.stroke();
+				ctx.fillStyle = '#6b4a26'; ctx.beginPath(); ctx.ellipse(0, R * 1.7, 1.8, 4, 0, 0, Math.PI * 2); ctx.fill();
+				ctx.restore();
+			}
 		}
 
 		/* Added stars: two-speed twinkle, random flashes, lens flares on the bright ones */

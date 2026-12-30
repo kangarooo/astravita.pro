@@ -1,4 +1,5 @@
-/* Look switch, and the hand-drawn boxes of the paper look. No dependencies. */
+/* Look switch, the first-visit demo of all looks, the drawn boxes of the paper look
+   and the poppy of the flowers look. No dependencies. */
 (() => {
 	'use strict';
 	const root = document.documentElement;
@@ -108,16 +109,139 @@
 			});
 			marked.clear();
 		}
-		const tc = document.querySelector('meta[name=theme-color]');
-		if (tc) tc.content = on ? '#fbfaf3' : '#060915';
 	}
 
-	document.querySelectorAll('[data-look-switch]').forEach(b => b.addEventListener('click', () => {
-		root.dataset.look = isPaper() ? 'space' : 'paper';
-		try { localStorage.setItem('astravita-look', root.dataset.look); } catch (e) { /* private mode */ }
-		paper(isPaper());
-		window.dispatchEvent(new Event('resize'));   // the star canvases measure themselves again
-	}));
+	/* ---------- Flowers look: a poppy with four big petals behind the logo and the dial ---------- */
+	const PETAL = 'M0 0C-70 -110 -340 -170 -340 -345C-340 -440 -262 -500 -186 -484C-146 -530 -58 -532 -14 -500C34 -534 112 -526 150 -486C240 -502 340 -440 340 -345C340 -170 70 -110 0 0Z';
+	const VEINS = 'M-22 -90C-70 -190 -190 -260 -230 -380M-12 -100C-40 -230 -100 -330 -112 -440M0 -100V-450M12 -100C40 -230 104 -330 118 -436M22 -90C70 -190 190 -260 232 -376';
+	function poppy(kind) {
+		const tips = Array.from({ length: 44 }, (_, i) => {
+			const a = i * Math.PI / 22, r = 196 + (i * 37 % 46), x = Math.sin(a) * r, y = -Math.cos(a) * r;
+			return `<path d="M0 0L${x.toFixed(1)} ${y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`;
+		}).join('');
+		const t = document.createElement('template');
+		// two petals lie under the other two, as on a real poppy
+		t.innerHTML = `<svg class="poppy poppy--${kind}" viewBox="-640 -520 1280 1040" aria-hidden="true">${[[0, 0], [2, 180], [1, 270], [3, 90]].map(([n, deg]) =>
+			`<g transform="rotate(${deg})"><g class="petal petal-${n}"><path class="p-shade" d="${PETAL}"/><path class="p-body" d="${PETAL}"/><path class="p-veins" d="${VEINS}"/><path class="p-spot" d="M0 0C-40 -60 -150 -110 -130 -210C-80 -270 -40 -210 0 -262C40 -210 80 -270 130 -210C150 -110 40 -60 0 0Z"/></g></g>`).join('')}<g class="stamens">${tips}</g></svg>`;
+		return t.content.firstChild;
+	}
+	function daisy(host, x, y, r) {   // a star of the dipper, as a small daisy
+		const g = document.createElementNS(NS, 'g');
+		g.setAttribute('class', 'daisy');
+		g.setAttribute('transform', `translate(${x} ${y}) scale(${r / 34})`);
+		g.innerHTML = Array.from({ length: 9 }, (_, i) => `<path transform="rotate(${i * 40})" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/>`).join('') + '<circle r="10"/>';
+		host.appendChild(g);
+	}
+	function flowers(on) {
+		document.querySelectorAll('.poppy,.daisy').forEach(p => p.remove());
+		if (!on) return;
+		document.querySelectorAll('.hero-logo .lg-boost').forEach(h => h.prepend(poppy('logo')));
+		document.querySelectorAll('.dial').forEach(h => h.prepend(poppy('dial')));
+		document.querySelectorAll('.hero-logo .ds').forEach(d => daisy(d, 0, 0, 34));
+		document.querySelectorAll('.dial-dipper circle').forEach(c => daisy(c.parentNode, +c.getAttribute('cx'), +c.getAttribute('cy'), 24));
+	}
 
-	if (isPaper()) paper(true);
+	/* ---------- Changing the look ---------- */
+	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8' };   // browser bar on phones
+	const box = document.querySelector('[data-look-switch]');
+	const picks = box ? [...box.querySelectorAll('[data-look-to]')] : [];
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function dress() {   // what the current look adds to the page
+		const look = root.dataset.look;
+		if (marked.size || look === 'paper') paper(look === 'paper');
+		flowers(look === 'flowers');
+		const tc = document.querySelector('meta[name=theme-color]');
+		if (tc) tc.content = BAR[look] || BAR.space;
+		picks.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lookTo === look)));
+	}
+	function wear(look, keep) {
+		if (keep) try { localStorage.setItem('astravita-look', look); } catch (e) { /* private mode */ }
+		if (look === root.dataset.look) return;
+		const change = () => {
+			root.dataset.look = look;
+			dress();
+			window.dispatchEvent(new Event('resize'));   // the star canvases measure themselves again
+		};
+		if (still || !document.startViewTransition || document.hidden) { change(); return; }
+		// the new look opens like a circle from its button
+		const from = picks.find(b => b.dataset.lookTo === look).getBoundingClientRect();
+		root.style.setProperty('--look-x', from.left + from.width / 2 + 'px');
+		root.style.setProperty('--look-y', from.top + from.height / 2 + 'px');
+		root.classList.add('look-turn');
+		const turn = document.startViewTransition(change);
+		turn.ready.catch(() => {});   // skipped by a quicker one: the look has changed all the same
+		turn.finished.finally(() => { if (turning === turn) root.classList.remove('look-turn'); });
+		turning = turn;
+	}
+	let turning = null;
+
+	/* ---------- First visit: show where the look is changed, and every look ---------- */
+	let endDemo = null;
+	const done = () => { if (window.astravitaLooksDone) window.astravitaLooksDone(); };   // now the menu may present itself
+	function demo() {
+		try { localStorage.setItem('astravita-look-demo', '1'); } catch (e) { /* private mode */ }
+		const home = root.dataset.look, all = picks.map(b => b.dataset.lookTo);
+		const turnOf = all.slice(all.indexOf(home) + 1).concat(all.slice(0, all.indexOf(home)));
+		const card = document.createElement('div'), title = document.createElement('b'), text = document.createElement('span'), skip = document.createElement('button');
+		card.className = 'look-demo';
+		title.textContent = box.dataset.title;
+		skip.type = 'button'; skip.textContent = box.dataset.skip;
+		text.textContent = picks.map(b => b.title).join(', ');
+		card.append(title, text, skip);
+		box.append(card);
+		box.classList.add('is-demo');
+		let timer = 0;
+		const watch = e => {
+			if (e.type === 'keydown' ? e.key === 'Escape' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') : e.type === 'focusin' ? e.target.matches('input,textarea,select') : window.scrollY > innerHeight * 0.6) endDemo();
+		};
+		const events = ['keydown', 'focusin', 'scroll'];
+		endDemo = keep => {
+			endDemo = null;
+			clearTimeout(timer);
+			events.forEach(n => document.removeEventListener(n, watch, true));
+			card.remove();
+			box.classList.remove('is-demo');
+			if (!keep) wear(home);
+			done();
+		};
+		events.forEach(n => document.addEventListener(n, watch, true));
+		skip.addEventListener('click', e => { e.stopPropagation(); if (endDemo) endDemo(); });
+		const next = i => {
+			if (!endDemo) return;
+			if (document.hidden) { timer = setTimeout(next, 500, i); return; }
+			if (i < turnOf.length && !still) {   // with reduced motion the page does not change by itself
+				wear(turnOf[i]);
+				text.textContent = picks.find(b => b.dataset.lookTo === turnOf[i]).title;
+				timer = setTimeout(next, 3400, i + 1);
+			} else {
+				wear(home);
+				text.textContent = box.dataset.end;
+				timer = setTimeout(() => { if (endDemo) endDemo(); }, still ? 6000 : 2800);
+			}
+		};
+		timer = setTimeout(next, still ? 0 : 1700, 0);
+	}
+
+	picks.forEach(b => b.addEventListener('click', () => {
+		if (endDemo) endDemo(true);
+		wear(b.dataset.lookTo, true);
+	}));
+	dress();
+
+	if (root.dataset.lookDemo) {
+		if (!picks.length) done();
+		else {
+			// everything is loaded, and on the main page the logo has finished drawing itself
+			const go = () => {
+				const wait = document.querySelector('.hero-logo') && !still ? Math.max(900, 5400 - performance.now()) : 900;
+				setTimeout(function start() {
+					if (document.hidden) { document.addEventListener('visibilitychange', start, { once: true }); return; }
+					if (document.activeElement && document.activeElement.matches('input,textarea,select')) { done(); return; }   // busy with a form: next visit
+					demo();
+				}, wait);
+			};
+			if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+		}
+	}
 })();

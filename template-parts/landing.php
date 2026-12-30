@@ -19,8 +19,8 @@ $astravita_signup   = isset( $args['signup'] ) ? $args['signup'] : '';
 
 	<div class="wrap hero-inner">
 		<p class="sky-hint" aria-hidden="true">
-			<span class="hint-fine"><?php esc_html_e( 'Click the sky to place a star', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Double-click for a heart', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Hover the logo to spin it', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Move the mouse to look around', 'astravita' ); ?></span>
-			<span class="hint-touch"><?php esc_html_e( 'Tap the sky for a star', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Double-tap for a heart', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Tap the logo to spin it', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Tilt your phone', 'astravita' ); ?></span>
+			<span class="hint-fine"><span class="for-stars"><?php esc_html_e( 'Click the sky to place a star', 'astravita' ); ?></span><span class="for-flowers"><?php esc_html_e( 'Click to plant a flower', 'astravita' ); ?></span> <i>·</i> <?php esc_html_e( 'Double-click for a heart', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Hover the logo to spin it', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Move the mouse to look around', 'astravita' ); ?></span>
+			<span class="hint-touch"><span class="for-stars"><?php esc_html_e( 'Tap the sky for a star', 'astravita' ); ?></span><span class="for-flowers"><?php esc_html_e( 'Tap to plant a flower', 'astravita' ); ?></span> <i>·</i> <?php esc_html_e( 'Double-tap for a heart', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Tap the logo to spin it', 'astravita' ); ?> <i>·</i> <?php esc_html_e( 'Tilt your phone', 'astravita' ); ?></span>
 		</p>
 		<?php if ( $astravita_signup ) : ?>
 		<div class="hero-top">

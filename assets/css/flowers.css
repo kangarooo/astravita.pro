@@ -1,0 +1,135 @@
+/* "Flowers" look: a morning meadow. One poppy with four big petals carries the logo;
+   everything else is quiet, and cards and buttons are cut like a petal: two round corners, two small.
+   The poppy comes from assets/js/looks.js, the meadow from assets/js/main.js (drawFlowers). */
+
+html[data-look=flowers]{
+	--ink:#eaf5ea;--ink-2:#fff;--ink-3:#dcecd8;
+	--line:rgba(23,56,42,.16);--line-2:rgba(23,56,42,.32);
+	--text:#17382a;--muted:#42604f;
+	--red:#c8202b;--carmine:#c8202b;--gold:#a3271f;--green:#1a7040;--violet:#5746bd;--sky:#1f5fae;
+	--petal:34px 8px 34px 8px;
+	color-scheme:light;
+}
+html[data-look=flowers] body{color:var(--text)!important;background:linear-gradient(180deg,#d8edf8 0,#eaf5ea 100vh) no-repeat #eaf5ea!important}
+html[data-look=flowers] body::before{display:none}
+
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*),
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*)::before,
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*)::after{
+	color:var(--text)!important;background-color:transparent!important;background-image:none!important;
+	box-shadow:none!important;text-shadow:none!important;border-color:var(--line)!important;
+	backdrop-filter:none!important;-webkit-text-stroke:0!important;
+}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer,.hero,.page-hero){background:none!important}
+html[data-look=flowers] main :focus-visible{outline:3px solid var(--sky)!important}
+
+/* the space scenery stays in space */
+html[data-look=flowers] :is(canvas.rain,.stardust,.cursor-glow,.hero-anchor,.borealis,.aurora,.scroll-cue,.lg-l--halo,.lg-l--rays,.lg-l--flare,.star-node,.cta .orbits,.josta::after){display:none!important}
+html[data-look=flowers] :is(.card,.btn)::before,html[data-look=flowers] .card::after{display:none!important}
+html[data-look=flowers] canvas.sky{opacity:1!important}
+
+/* ---------- Petal-cut boxes ---------- */
+html[data-look=flowers] body :is(.card,.stat,.newsletter,.season-step,.hero-signup,.bp-panel,.bp-list>li,.activity-update-form,.bp-feedback,.comment-body,.sky-hint),
+html[data-look=flowers] body #item-header{background-color:#fff!important;border:1px solid var(--line)!important;border-radius:var(--petal)}
+html[data-look=flowers] body .hero-signup{box-shadow:0 24px 60px -24px rgba(23,56,42,.4)!important}
+html[data-look=flowers] .stat{padding:24px 26px}
+html[data-look=flowers] .sky-hint{border-radius:22px 6px 22px 6px;animation:none;opacity:1!important}
+html[data-look=flowers] .newsletter{padding:26px 24px!important}
+html[data-look=flowers] body .cta{background-color:#fff!important;border-radius:90px 14px 90px 14px;border-color:var(--line)!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn,.elementor-button,.avid-btn,.button,.wp-element-button,button[type=submit],input[type=submit]){background-color:#fff!important;border:1.5px solid var(--line-2)!important;border-radius:22px 6px 22px 6px;color:var(--text)!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit],.button-primary,.wp-element-button){background-color:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+html[data-look=flowers] body .avid-btn.avid-primary{background-color:var(--sky)!important;border-color:var(--sky)!important;color:#fff!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],.avid-primary) *{color:#fff!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit]):hover{background-color:#a01620!important}
+html[data-look=flowers] body :is(.btn--ghost,.avid-btn:not(.avid-primary)):hover{background-color:#dcecd8!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(input:not([type=submit],[type=button],[type=checkbox],[type=radio],[type=file]),textarea,select){background-color:#f6fbf5!important;border:1px solid rgba(23,56,42,.5)!important;border-radius:14px 4px 14px 4px;color:var(--text)!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) ::placeholder{color:#557061!important;opacity:1}
+html[data-look=flowers] :is(input[type=checkbox],input[type=radio]){accent-color:var(--red)}
+html[data-look=flowers] .badge{border-radius:12px 4px 12px 4px}
+html[data-look=flowers] body .badge::before{background-color:currentColor!important;color:inherit!important}
+html[data-look=flowers] body .badge--live{color:var(--green)!important;border-color:currentColor!important}
+html[data-look=flowers] body .badge--prototype{color:var(--gold)!important;border-color:currentColor!important}
+html[data-look=flowers] .icon-orb svg,html[data-look=flowers] .glyph svg{stroke:var(--red)}
+
+/* ---------- Text ---------- */
+html[data-look=flowers] body :is(.kicker,.footer-grid h4,.ss-num,.hint-fine i,.hint-touch i,.love-note){color:var(--red)!important}
+html[data-look=flowers] body .kicker::before{background-color:var(--red)!important;clip-path:none;border-radius:70% 0 70% 0}
+html[data-look=flowers] body :is(.lead,.hero-sub,.card p,.principle p){color:var(--muted)!important}
+html[data-look=flowers] body :is(.hero-tagline,.hero-pro){color:var(--red)!important}
+html[data-look=flowers] .scrub .w{opacity:.45}
+html[data-look=flowers] .scrub .w.on{opacity:1}
+html[data-look=flowers] body .scrub .w.hl.on{color:var(--red)!important}
+html[data-look=flowers] body :is(.entry-content,.bp-content,.hero-signup) a:not(.btn,.button,.avid-btn,.elementor-button,.wp-element-button){color:var(--sky)!important}
+html[data-look=flowers] body .footer-word{color:rgba(200,32,43,.85)!important}
+html[data-look=flowers] body main :is(code,kbd){color:var(--red)!important}
+html[data-look=flowers] .trail a{color:var(--sky)!important}
+html[data-look=flowers] .hero .love-note{filter:none;z-index:5;text-shadow:3px 0px 0 #fff,-3px 0px 0 #fff,0px 3px 0 #fff,0px -3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 0 22px #fff!important}
+html[data-look=flowers] .hero-inner>:is(.hero-tagline,.hero-sub,.triad){text-shadow:0 0 14px #e2f1f2,0 0 6px #e2f1f2!important}
+
+/* ---------- The poppy ---------- */
+.poppy{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.petal{transform-box:fill-box;transform-origin:50% 100%;animation:bloom 1.15s cubic-bezier(.2,1.25,.4,1) both}
+.petal-2{animation-delay:.1s}.petal-1{animation-delay:.22s}.petal-3{animation-delay:.32s}
+@keyframes bloom{from{transform:scale(.05) rotate(-55deg)}}
+.p-shade{fill:none;stroke:#6d0a14;stroke-width:12;opacity:.3}
+.p-body{fill:#dc2a31}
+.p-veins{fill:none;stroke:#a81520;stroke-width:5;stroke-linecap:round;opacity:.5}
+.p-spot{fill:#33060f}
+.petal-0 .p-body,.petal-2 .p-body{fill:#c71f29}
+.stamens path{stroke:#1d0308;stroke-width:4}
+.stamens circle{fill:#f5c542}
+/* on it: the infinity as a white thread, the dippers in white and pollen yellow, Auseklis in the heart */
+html[data-look=flowers] .hero-logo{margin-bottom:26px}
+html[data-look=flowers] .lg-boost>.av-l{position:relative}
+html[data-look=flowers] .lg-l--inf{z-index:1}
+html[data-look=flowers] .lg-l--inf svg{transform:scale(.85)}
+html[data-look=flowers] .lg-l--star{z-index:2}
+html[data-look=flowers] .hero-logo :is(.inf-glow,.inf-dust){display:none}
+html[data-look=flowers] .hero-logo :is(.inf-a,.inf-o,.inf-b){stroke:#ffe9e0;stroke-width:4;opacity:.85}
+html[data-look=flowers] .hero-logo .dipper>path{display:none}
+html[data-look=flowers] .hero-logo .dipper>path:nth-of-type(4){display:inline;stroke:#fff;stroke-width:9}
+html[data-look=flowers] .hero-logo .ds>:not(.daisy){display:none}
+.daisy path{fill:#fff}
+.daisy circle{fill:#f5b820}
+
+/* ---------- Seasons: one petal opens for each season ---------- */
+html[data-look=flowers] .dial svg.poppy{inset:3%;width:94%!important;height:94%!important}
+html[data-look=flowers] .poppy--dial .petal{animation:none;transform:scale(.62);transition:transform .8s cubic-bezier(.2,1.25,.4,1)}
+html[data-look=flowers] .poppy--dial :is(.p-spot,.p-shade){display:none}
+html[data-look=flowers] .poppy--dial .p-veins{stroke:#17382a;opacity:.16}
+html[data-look=flowers] .poppy--dial .petal-0 .p-body{fill:#f59ab5}
+html[data-look=flowers] .poppy--dial .petal-1 .p-body{fill:#e0383c}
+html[data-look=flowers] .poppy--dial .petal-2 .p-body{fill:#f0a92c}
+html[data-look=flowers] .poppy--dial .petal-3 .p-body{fill:#8fb6e8}
+html[data-look=flowers] .poppy--dial .stamens{display:none}
+html[data-look=flowers] .dial:has(.s-0.on) .petal-0,html[data-look=flowers] .dial:has(.s-1.on) .petal-1,
+html[data-look=flowers] .dial:has(.s-2.on) .petal-2,html[data-look=flowers] .dial:has(.s-3.on) .petal-3{transform:none}
+html[data-look=flowers] :is(.dial-trail,.dial-ring){display:none}
+html[data-look=flowers] .dial .dial-dipper,html[data-look=flowers] .dial>svg>path{filter:none}
+html[data-look=flowers] .dial .dial-dipper>path{stroke:#17382a;stroke-width:9}
+html[data-look=flowers] .dial .dial-dipper circle:not(.daisy *){display:none}
+html[data-look=flowers] body .season-name{z-index:2;padding:.3em .8em;border-radius:14px 4px 14px 4px;background-color:#fff!important;letter-spacing:.06em}
+html[data-look=flowers] body .season-name.on{background-color:var(--red)!important;color:#fff!important}
+html[data-look=flowers] body .season-step{padding:16px 24px;opacity:1}
+html[data-look=flowers] body .season-step.on{background-color:var(--red)!important;border-color:var(--red)!important}
+html[data-look=flowers] body .season-step.on :is(*){color:#fff!important}
+html[data-look=flowers] body .season-bar{background-color:var(--line)!important}
+html[data-look=flowers] body .season-bar i{background-color:var(--red)!important}
+@media (min-width:821px) and (max-height:980px){html[data-look=flowers] body .season-step{padding:14px 20px}}
+@media (min-width:821px) and (max-height:680px){html[data-look=flowers] body .season-step{padding:8px 18px}}
+
+/* ---------- Belt, header, footer, bar ---------- */
+html[data-look=flowers] .josta>i{background:url(../img/josta.svg) calc(var(--jx) * 1px) 0/auto 100% repeat-x!important}
+html[data-look=flowers] .cta .josta-v{background:url(../img/josta-v.svg) 0 calc(var(--jy,0) * 1px)/100% auto repeat-y!important}
+html[data-look=flowers] .site-header.is-scrolled{background:rgba(234,245,234,.95)!important;border-bottom:1px solid var(--line)}
+html[data-look=flowers] .menu-toggle span{background:var(--text)!important}
+@media (max-width:900px){html[data-look=flowers] .main-nav{background:var(--ink)!important}}
+html[data-look=flowers] .constellation svg.links line{stroke:rgba(26,112,64,.5)}
+html[data-look=flowers] #avtp-bar{--avtp-ink:#fff;--avtp-panel:#fff;--avtp-card:#f4faf3;--avtp-text:#17382a;--avtp-muted:#42604f;--avtp-gold:#a3271f;--avtp-red:#c8202b;--avtp-line:rgba(23,56,42,.2);--avtp-line-2:rgba(23,56,42,.4);--avtp-fill:rgba(23,56,42,.06);--avtp-fill-2:rgba(23,56,42,.13);background:#fff;border-bottom:1px solid rgba(23,56,42,.2);color-scheme:light}
+html[data-look=flowers] #avtp-bar :is(.avtp-brand,h2,h3),
+html[data-look=flowers] #avtp-bar :is(a,button,b,strong):not(.avtp-btn--gold,.avtp-btn--gold *,.avtp-badge),
+html[data-look=flowers] #avtp-bar .avs-hint{color:#17382a}
+html[data-look=flowers] #avtp-bar .avtp-nav a.is-active{color:#c8202b}
+html[data-look=flowers] #avtp-bar .avtp-tip{background:#17382a;color:#fff}
+
+@media (prefers-reduced-motion:reduce){.petal{animation:none}}
