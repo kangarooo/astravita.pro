@@ -1,0 +1,41 @@
+/* Quality levels, in every look: <html data-fx="full|light|still">.
+   Set in the head (inc/looks.php), lowered by assets/js/main.js when the device cannot keep up.
+   Any endless animation makes the browser redraw the screen on every frame, so the lighter
+   levels stop the endless ones; whatever answers the visitor keeps working. */
+
+/* all levels: what is off screen stands still */
+.is-away,.is-away *,.is-away *::before,.is-away *::after,.is-away::after{animation-play-state:paused!important}
+
+/* ---------- light ---------- */
+html:is([data-fx=light],[data-fx=still]) :is(.grad,.brand-mark .star,.aurora i,.constellation svg.links line,.cta .orbits *,.brand .m-dippers,.dial-ring,.sky-hint,.borealis i,.lg-l--star,.lg-spinner,.ornament){animation:none}
+html:is([data-fx=light],[data-fx=still]) :is(.kicker,.badge--live,.sky-hint)::before,
+html:is([data-fx=light],[data-fx=still]) :is(.scroll-cue,.hero-pro i)::after{animation:none}
+html:is([data-fx=light],[data-fx=still]) :is(canvas.rain,.stardust,.cursor-glow),
+html:is([data-fx=light],[data-fx=still]) .josta::after{display:none!important}
+html:is([data-fx=light],[data-fx=still]) body::before{display:none}
+html:is([data-fx=light],[data-fx=still]) :is(.site-header.is-scrolled,.btn--ghost,.main-nav,.main-nav .sub-menu){backdrop-filter:none}
+html[data-look=space]:is([data-fx=light],[data-fx=still]) .site-header.is-scrolled{background:rgba(6,9,21,.95)}
+html:is([data-fx=light],[data-fx=still]) .reveal-blur{filter:none}
+html:is([data-fx=light],[data-fx=still]) :is(.dial .dial-dipper,.dial>svg>path){filter:none}
+
+/* the logo draws itself in about two seconds instead of five */
+html[data-fx=light] .lg-l--halo{animation:haloIn .8s var(--ease) forwards}
+html[data-fx=light] .lg-l--rays{animation:fadeIn .6s ease 1.5s forwards}
+html[data-fx=light] .lg-l--flare{animation:flare .7s ease 1.6s forwards}
+html[data-fx=light] .lg-l--dippers{animation:unfold .8s cubic-bezier(.16,1,.3,1) .5s forwards}
+html[data-fx=light] .hero-logo .sl{animation:draw .7s ease forwards}
+html[data-fx=light] .hero-logo .sf{animation:starIn .6s var(--ease) .3s forwards}
+html[data-fx=light] .hero-logo :is(.sc,.sl-s,.sl-h){animation:fadeIn .4s ease .5s forwards}
+html[data-fx=light] .hero-logo :is(.inf-a,.inf-b,.inf-glow,.inf-o){animation:draw 1.2s ease .2s forwards}
+html[data-fx=light] .hero-logo .inf-dust{animation:fadeIn .4s ease 1.3s forwards}
+html:is([data-fx=light],[data-fx=still]) .hero-logo .inf-run{animation:none;opacity:0}
+html[data-fx=light] .hero-logo :is(.ds,.ds.tw){animation:pop .35s var(--ease) calc(1s + var(--j) * .08s) forwards}
+
+html[data-fx=still] .hero .love-note.show{animation-duration:2.6s!important}
+
+/* ---------- still: a finished picture, without waiting ---------- */
+html[data-fx=still] :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *,
+html[data-fx=still] :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *::before,
+html[data-fx=still] :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+html[data-fx=still] .marquee-track{animation:none!important}
+html[data-fx=still] :is(.reveal,.reveal-blur){opacity:1;translate:none;transition:none}

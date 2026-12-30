@@ -17,19 +17,24 @@
 	const HOT = '.btn:not(.btn--ghost),.elementor-button,.avid-primary,[type=submit],.button-primary';
 
 	const marked = new Set();
-	const sizes = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => draw(e.target))) : null;
+	const sizes = 'ResizeObserver' in window ? new ResizeObserver(es => drawAll(es.map(e => e.target))) : null;
 
-	function mark(el) {
+	// measuring and writing by turns would make the browser lay out the page again for every box
+	function drawAll(els) { els.map(el => [el, el.offsetWidth, el.offsetHeight]).forEach(a => draw(...a)); }
+
+	function wants(el) {
 		if (marked.has(el) || el.matches(SKIP)) return;
 		if (el.tagName === 'P' && el.querySelector('input,button,select,textarea,.btn,.button,.avid-btn')) return;   // the field has its own box
 		if (!el.matches(FILLED) && el.parentElement.closest(HOLDERS)) return;
 		const cs = getComputedStyle(el);
 		if (cs.display === 'inline') return;                                             // cannot be skewed
 		if (/absolute|fixed/.test(cs.position) && cs.transform !== 'none') return;       // centred by its own transform
-		el.dataset.sk = el.matches(FILLED) ? 'box' : 'text';
 		marked.add(el);
+		return true;
+	}
+	function mark(el) {
+		el.dataset.sk = el.matches(FILLED) ? 'box' : 'text';
 		el._sk = [rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)];   // new on every page load
-		if (sizes) sizes.observe(el); else draw(el);
 	}
 
 	// One wobbly pen line that overshoots its corners a little
@@ -40,8 +45,7 @@
 		return `M${(x1 - ux * rnd(0, o)).toFixed(1)} ${(y1 - uy * rnd(0, o)).toFixed(1)}C${p(0.3, rnd(-b, b))} ${p(0.7, rnd(-b, b))} ${(x2 + ux * rnd(0, o)).toFixed(1)} ${(y2 + uy * rnd(0, o)).toFixed(1)}`;
 	}
 
-	function draw(el) {
-		const w = el.offsetWidth, h = el.offsetHeight;
+	function draw(el, w, h) {
 		if (!w || !h || !el._sk) return;
 		// small boxes lean a lot, big ones a little, so neighbours never collide
 		const lim = (size, px) => Math.min(6, Math.atan(2 * px / size) * 57.3);
@@ -84,8 +88,12 @@
 		document.querySelectorAll('.hero-logo .ds').forEach(d => paperStar(d, 0, 0, 40));
 	}
 
-	const scan = () => AREAS.forEach(a => document.querySelectorAll(a).forEach(area =>
-		area.querySelectorAll(`${FILLED},${TEXT}`).forEach(mark)));
+	function scan() {
+		const list = AREAS.map(a => a.split(',').map(s => `${s} :is(${FILLED},${TEXT})`)).join(',');
+		const fresh = [...document.querySelectorAll(list)].filter(wants);
+		fresh.forEach(mark);
+		if (sizes) fresh.forEach(el => sizes.observe(el)); else drawAll(fresh);
+	}
 
 	// boxes for content that arrives later (BuddyPress feeds, load more)
 	let later = 0;
@@ -163,7 +171,7 @@
 			dress();
 			window.dispatchEvent(new Event('resize'));   // the star canvases measure themselves again
 		};
-		if (still || !document.startViewTransition || document.hidden) { change(); return; }
+		if (still || (root.dataset.fx || 'full') !== 'full' || !document.startViewTransition || document.hidden) { change(); return; }
 		// the new look opens like a circle from its button
 		const from = picks.find(b => b.dataset.lookTo === look).getBoundingClientRect();
 		root.style.setProperty('--look-x', from.left + from.width / 2 + 'px');
@@ -234,7 +242,7 @@
 		else {
 			// everything is loaded, and on the main page the logo has finished drawing itself
 			const go = () => {
-				const wait = document.querySelector('.hero-logo') && !still ? Math.max(900, 5400 - performance.now()) : 900;
+				const wait = document.querySelector('.hero-logo') && !still ? Math.max(900, ({ light: 2600, still: 900 }[root.dataset.fx] || 5400) - performance.now()) : 900;
 				setTimeout(function start() {
 					if (document.hidden) { document.addEventListener('visibilitychange', start, { once: true }); return; }
 					if (document.activeElement && document.activeElement.matches('input,textarea,select')) { done(); return; }   // busy with a form: next visit

@@ -8,6 +8,53 @@
 	const $ = (s, c = document) => c.querySelector(s);
 	const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
+	/* ---------- Quality: full, light or still (assets/css/fx.css) ---------- */
+	// The head script sets the first level. Here the real frame rate is watched, and when this device
+	// cannot show everything smoothly the site steps down one level and remembers it.
+	const LEVELS = ['full', 'light', 'still'];
+	const fx = () => doc.dataset.fx || 'full';
+	const calm = () => reduce || fx() === 'still';   // nothing moves by itself
+	const keepFx = l => { try { localStorage.setItem('astravita-fx', JSON.stringify({ l, t: Date.now() })); } catch (e) { /* private mode */ } };
+	const setFx = l => {
+		doc.dataset.fx = l;
+		keepFx(l);
+		window.dispatchEvent(new Event('astravita:fx'));
+	};
+	if (!reduce && !doc.dataset.fxFixed) {
+		const down = () => setFx(LEVELS[LEVELS.indexOf(fx()) + 1]);
+		let from = 0, frames = 0, slow = 0, until = performance.now() + 15000, before = 0, on = false;
+		const watch = t => {
+			if (document.hidden || fx() === 'still') { on = false; return; }
+			if (t - before > 2500) { from = t; frames = 0; slow = 0; }   // the tab was away
+			before = t;
+			frames++;
+			if (t - from >= 1000) {
+				const fps = (frames - 1) * 1000 / (t - from), light = fx() === 'light';
+				from = t; frames = 1;
+				slow = fps < (light ? 24 : 42) ? slow + (fps < (light ? 12 : 20) ? 2 : 1) : 0;   // two slow seconds in a row, or one very slow
+				if (slow > 1) { down(); slow = 0; until = t + 8000; }
+			}
+			if (t > until) { on = false; return; }
+			requestAnimationFrame(watch);
+		};
+		const look = ms => { until = performance.now() + ms; if (!on) { on = true; before = -1e4; requestAnimationFrame(watch); } };
+		look(15000);
+		setInterval(() => { if (!document.hidden && fx() !== 'still') look(3200); }, 20000);   // now and then, later too
+		// No graphics card in use: the processor would draw everything, so start lighter at once
+		let known = null;
+		try { known = localStorage.getItem('astravita-fx'); } catch (e) { /* private mode */ }
+		if (!known && fx() === 'full') {
+			const gl = strict => document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: strict });
+			const test = () => {
+				let good = gl(true), poor = good ? null : gl(false);
+				if (poor && fx() === 'full') down(); else if (good) keepFx(fx());
+				const ext = (good || poor) && (good || poor).getExtension('WEBGL_lose_context');
+				if (ext) ext.loseContext();
+			};
+			window.requestIdleCallback ? requestIdleCallback(test, { timeout: 1500 }) : setTimeout(test, 600);
+		}
+	}
+
 	/* ---------- Header: hide on scroll down, progress bar ---------- */
 	const header = $('.site-header');
 	const progress = $('.progress');
@@ -49,7 +96,7 @@
 	const pointer = { x: -9999, y: -9999 };
 	window.addEventListener('pointermove', e => {
 		pointer.x = e.clientX; pointer.y = e.clientY;
-		if (glow && finePointer && !reduce) {
+		if (glow && finePointer && !reduce && fx() === 'full') {
 			glow.style.setProperty('--cx', e.clientX + 'px');
 			glow.style.setProperty('--cy', e.clientY + 'px');
 		}
@@ -139,14 +186,15 @@
 			this.resize();
 			if (canvas.hasAttribute('data-interactive')) this.interactive();
 			window.addEventListener('resize', () => this.resize());
+			window.addEventListener('astravita:fx', () => { this.meadow = null; this.resize(); if (this.running) { this.stop(); this.start(); } });
 			canvas.parentElement.addEventListener('pointermove', e => {
 				const r = this.c.getBoundingClientRect();
 				this.mouse.x = e.clientX - r.left; this.mouse.y = e.clientY - r.top;
 			});
 			canvas.parentElement.addEventListener('pointerleave', () => { this.mouse.x = this.mouse.y = -9999; });
 			if (reduce) { this.draw(0); return; }
-			new IntersectionObserver(([en]) => en.isIntersecting ? this.start() : this.stop()).observe(canvas);
-			document.addEventListener('visibilitychange', () => document.hidden ? this.stop() : this.start());
+			new IntersectionObserver(([en]) => { this.seen = en.isIntersecting; this.seen ? this.start() : this.stop(); }).observe(canvas);
+			document.addEventListener('visibilitychange', () => document.hidden || !this.seen ? this.stop() : this.start());
 		}
 		interactive() {
 			const host = this.c.parentElement;
@@ -163,7 +211,7 @@
 					if (this.mine.length > 24) this.mine.shift();
 					this.bursts.push({ x, y, t0: performance.now(), col: '240,192,106' });
 					host.classList.add('has-stars');
-					if (!this.running) this.draw(performance.now());
+					this.wake();
 				}, 230);
 			});
 			const heart = e => {
@@ -179,18 +227,20 @@
 				if (this.hearts.length > 3) this.hearts.shift();
 				this.bursts.push({ x, y, t0: performance.now(), col: '255,51,72' });
 				host.classList.add('has-stars');
+				this.wake();
 				const note = host.querySelector('.love-note');
 				if (note) { note.classList.remove('show'); void note.offsetWidth; note.classList.add('show'); }
 			};
 		}
 		resize() {
-			const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+			const full = fx() === 'full', some = full ? 1 : 0.55;   // lighter levels: fewer stars, fewer pixels
+			const dpr = Math.min(window.devicePixelRatio || 1, full ? 1.5 : 1);
 			const r = this.c.getBoundingClientRect();
 			const ow = this.w, oh = this.h;
 			this.w = r.width; this.h = r.height;
 			this.c.width = r.width * dpr; this.c.height = r.height * dpr;
 			this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-			const n = Math.round(Math.min(220, (this.w * this.h) / 6500) * this.density);
+			const n = Math.round(Math.min(220, (this.w * this.h) / 6500) * this.density * some);
 			const colors = ['255,255,255', '255,255,255', '255,255,255', '240,192,106', '92,200,255', '255,51,72'];
 			this.stars = Array.from({ length: n }, () => ({
 				x: Math.random() * this.w,
@@ -203,11 +253,11 @@
 				col: colors[Math.floor(Math.random() * colors.length)]
 			}));
 			// added layer: keep its stars on resize, only spread them over the new size
-			const m = Math.round(Math.min(260, (this.w * this.h) / 4600) * this.density);
+			const m = Math.round(Math.min(260, (this.w * this.h) / 4600) * this.density * some);
 			if (ow && oh) for (const e of this.extra) { e.x *= this.w / ow; e.y *= this.h / oh; }
 			while (this.extra.length < m) this.extra.push(this.star(this.extra.length % 13 === 12));
 			this.extra.length = m;
-			if (reduce) this.draw(0);
+			if (reduce) this.draw(0); else if (calm() && this.seen) this.wake();
 		}
 		// Added stars: mostly tiny dim dust; one in thirteen is bright, with a flare
 		star(bright) {
@@ -236,12 +286,23 @@
 			s.s1 = s.s0 + (s.bright ? rnd(400, 1200) : rnd(200, 800));
 			s.sa = s.bright ? rnd(0.4, 0.75) : rnd(0.15, 0.4);
 		}
-		start() { if (!this.running) { this.running = true; this.loop(performance.now()); } }
-		stop() { this.running = false; }
+		start() {
+			if (this.running) return;
+			this.running = true; this.last = 0;
+			this.raf = requestAnimationFrame(t => this.loop(t));
+		}
+		stop() { this.running = false; cancelAnimationFrame(this.raf); }
+		// something happened: with a still sky, move long enough to show it
+		wake() { if (reduce) { this.draw(performance.now()); return; } this.until = performance.now() + 1800; this.start(); }
 		loop(t) {
 			if (!this.running) return;
+			if (calm() && t > (this.until || 0)) { this.draw(t); this.running = false; return; }   // one last picture
+			this.raf = requestAnimationFrame(tt => this.loop(tt));
+			const gap = t - this.last;
+			if (gap < (fx() === 'full' ? 12 : 30)) return;   // at most about 60 pictures a second, lighter: 30
+			this.step = Math.min(3, Math.max(1, Math.round(gap / 16.7)));   // so slower pictures do not mean slower flight
+			this.last = t;
 			this.draw(t);
-			requestAnimationFrame(tt => this.loop(tt));
 		}
 		draw(t) {
 			const { ctx, w, h, stars, mouse } = this;
@@ -289,7 +350,7 @@
 				}
 			}
 			// static faint constellation between neighbours (every frame, cheap: only first 60 stars)
-			const lim = Math.min(60, pts.length);
+			const lim = fx() === 'full' ? Math.min(60, pts.length) : 0;
 			for (let i = 0; i < lim; i++) {
 				for (let j = i + 1; j < lim; j++) {
 					const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
@@ -365,13 +426,13 @@
 				ctx.beginPath(); ctx.arc(b.x, b.y, 3 + k * 28, 0, Math.PI * 2); ctx.stroke();
 			}
 			// shooting star
-			if (!reduce) {
+			if (!calm()) {
 				if (!this.shooting && Math.random() < 0.004) {
 					this.shooting = { x: Math.random() * w * 0.7, y: Math.random() * h * 0.4, l: 0, v: 9 + Math.random() * 6 };
 				}
 				const s = this.shooting;
 				if (s) {
-					s.l += 1; s.x += s.v; s.y += s.v * 0.45;
+					const n = this.step || 1; s.l += n; s.x += s.v * n; s.y += s.v * 0.45 * n;
 					const g = ctx.createLinearGradient(s.x, s.y, s.x - 110, s.y - 50);
 					g.addColorStop(0, `rgba(255,255,255,${Math.max(0, 1 - s.l / 60)})`);
 					g.addColorStop(1, 'rgba(255,255,255,0)');
@@ -380,7 +441,7 @@
 					if (s.l > 60 || s.x > w) this.shooting = null;
 				}
 			}
-			if (!reduce) this.drawComets(t);
+			if (!calm()) this.drawComets(t);
 		}
 
 		/* Paper look: the same sky (stars, clicks, hearts, comets) with pen and folded paper */
@@ -449,7 +510,7 @@
 				ctx.stroke();
 			}
 			// comets: a paper star pulling pen-drawn tails
-			if (reduce) return;
+			if (calm()) return;
 			this.comingComets(t);
 			for (const c of this.comets) {
 				const k = (t - c.t0) / c.dur;
@@ -482,7 +543,7 @@
 			// the meadow: tall at the sides, low in the middle where the text is
 			if (!this.meadow || this.meadowW !== w) {
 				this.meadowW = w;
-				const n = Math.round(Math.min(110, w / 11) * this.density);
+				const n = Math.round(Math.min(110, w / 11) * this.density * (fx() === 'full' ? 1 : 0.65));
 				this.meadow = Array.from({ length: n }, (_, i) => {
 					const x = (i + Math.random()) / n * w, side = Math.min(1, Math.abs(x / w - 0.5) * 2);
 					return { x, tall: (w < 700 ? 0.55 : 1) * (26 + side * side * 130) * rnd(0.55, 1.25), r: rnd(9, 19) * (w < 700 ? 0.75 : 1), key: i % 3 ? KINDS[Math.floor(Math.random() * 3)] : '', ph: Math.random() * 6.28, green: Math.random() < 0.5 ? '#3f8f55' : '#5fa862' };
@@ -498,7 +559,7 @@
 			// petals on the wind
 			this.stars.forEach((s, i) => {
 				if (i % 5) return;
-				s.y += 0.18 + s.z * 0.45; s.x += Math.sin(t * 0.0008 + s.tw) * 0.35 + this.warp * 9;
+				const n = this.step || 1; s.y += (0.18 + s.z * 0.45) * n; s.x += (Math.sin(t * 0.0008 + s.tw) * 0.35 + this.warp * 9) * n;
 				if (s.y > h + 20) { s.y = -20; s.x = Math.random() * w; }
 				if (s.x > w + 20) s.x = -20;
 				ctx.globalAlpha = 0.45 + s.z * 0.5;
@@ -536,7 +597,7 @@
 			}
 			ctx.globalAlpha = 1;
 			// dandelion seeds in place of comets
-			if (reduce) return;
+			if (calm()) return;
 			this.comingComets(t);
 			for (const c of this.comets) {
 				if (!c.slow) { c.slow = true; c.dur *= c.great ? 1.6 : 6; }   // seeds take their time
@@ -676,13 +737,13 @@
 		document.body.appendChild(dust);
 		const dc = dust.getContext('2d');
 		let parts = [], active = false;
-		const fit = () => { const dpr = Math.min(devicePixelRatio || 1, 2); dust.width = innerWidth * dpr; dust.height = innerHeight * dpr; dc.setTransform(dpr, 0, 0, dpr, 0, 0); };
-		fit(); window.addEventListener('resize', fit);
+		const fit = () => { const dpr = Math.min(devicePixelRatio || 1, 1.5); dust.width = innerWidth * dpr; dust.height = innerHeight * dpr; dc.setTransform(dpr, 0, 0, dpr, 0, 0); };
 		const cols = ['255,244,214', '240,192,106', '255,51,72', '108,200,255'];
 		window.addEventListener('pointermove', e => {
+			if (fx() !== 'full' || (doc.dataset.look || 'space') !== 'space') return;
 			for (let i = 0; i < 2; i++) parts.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 1.2, vy: (Math.random() - .2) * 1.2, life: 1, r: Math.random() * 1.8 + .6, c: cols[(Math.random() * cols.length) | 0] });
 			if (parts.length > 160) parts = parts.slice(-160);
-			if (!active) { active = true; requestAnimationFrame(tick); }
+			if (!active) { active = true; fit(); dust.style.display = 'block'; requestAnimationFrame(tick); }   // a full-screen layer only while there is dust
 		}, { passive: true });
 		function tick() {
 			dc.clearRect(0, 0, innerWidth, innerHeight);
@@ -692,7 +753,7 @@
 				dc.fillStyle = `rgba(${p.c},${p.life})`;
 				dc.beginPath(); dc.arc(p.x, p.y, p.r * p.life + .2, 0, Math.PI * 2); dc.fill();
 			}
-			if (parts.length) requestAnimationFrame(tick); else active = false;
+			if (parts.length) requestAnimationFrame(tick); else { active = false; dust.style.display = ''; }
 		}
 	}
 
@@ -853,7 +914,7 @@
 		if (reduce) return;
 		const ctx = c.getContext('2d');
 		const chars = 'ĀČĒĢĪĶĻŅŠŪŽ01◇✦↑ΛΥЖ'.split('');
-		let cols = [], fs = 14, w = 0, h = 0, run = false, last = 0;
+		let cols = [], fs = 14, w = 0, h = 0, run = false, going = false, last = 0;
 		const size = () => {
 			const r = c.getBoundingClientRect(), dpr = 1;
 			w = r.width; h = r.height; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -862,7 +923,7 @@
 		};
 		size(); window.addEventListener('resize', size);
 		const frame = t => {
-			if (!run) return;
+			if (!run || fx() !== 'full') { going = false; return; }
 			requestAnimationFrame(frame);
 			if (t - last < 50) return; last = t;
 			// only the two side strips are drawn (the centre stays clean), faded toward the middle
@@ -883,12 +944,16 @@
 				if (col.y > h + 20) col.y = Math.random() * -200;
 			});
 		};
-		new IntersectionObserver(([en]) => { run = en.isIntersecting; if (run) requestAnimationFrame(frame); }).observe(c);
+		new IntersectionObserver(([en]) => { run = en.isIntersecting; if (run && !going) { going = true; requestAnimationFrame(frame); } }).observe(c);
 	});
 
 	/* ---------- Hero: pause logo motion off screen ---------- */
 	const heroL = $('.hero--logo');
 	if (heroL) new IntersectionObserver(([en]) => heroL.classList.toggle('is-off', !en.isIntersecting)).observe(heroL);
+
+	/* ---------- Everything else off screen stands still too ---------- */
+	const awayIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-away', !e.isIntersecting)), { rootMargin: '80px' });
+	$$('.marquee,.josta,main .section,.seasons,.cta,.site-footer').forEach(e => awayIO.observe(e));
 
 	/* ---------- Main logo: a tap spins it fast for a moment ---------- */
 	const bigLogo = $('.hero-logo');
@@ -914,6 +979,7 @@
 		};
 		const clamp = v => Math.max(-1, Math.min(1, v));
 		const aim = (a, b) => {
+			if (fx() === 'still' || Math.abs(clamp(a) - tx) + Math.abs(clamp(b) - ty) < 0.012) return;   // a phone in the hand always trembles a little
 			tx = clamp(a); ty = clamp(b);
 			if (!raf && !heroL.classList.contains('is-off')) raf = requestAnimationFrame(tick);
 		};

@@ -66,6 +66,9 @@ function astravita_look_head() {
 		wp_json_encode( array_keys( astravita_looks() ) ),
 		$choice ? 'true' : 'false'
 	);
+	// Quality level (assets/css/fx.css): what this device managed last time, or a careful start on a
+	// small one. After a week it gets another try one level up. ?fx=full|light|still|auto overrides.
+	$js .= '(function(d,n){var all=["full","light","still"],l="full";try{var q=(/[?&]fx=(\\w+)/.exec(location.search)||[])[1],s=JSON.parse(localStorage.getItem("astravita-fx")||"null");if(all.indexOf(q)>-1){l=q;d.dataset.fxFixed="1"}else if(s&&q!=="auto"&&all.indexOf(s.l)>-1){l=s.l;if(Date.now()-s.t>6048e5){l=all[Math.max(0,all.indexOf(l)-1)];localStorage.removeItem("astravita-fx")}}else if(n.hardwareConcurrency<3||n.deviceMemory<3||(n.connection&&n.connection.saveData))l="light"}catch(e){}d.dataset.fx=l})(document.documentElement,navigator);';
 	if ( $choice && astravita_look_demo_on() ) {
 		// First visit: assets/js/looks.js shows all looks. The search menu of the AstraVita bar also
 		// presents itself on a first visit, so its start is held until the demo calls astravitaLooksDone().
@@ -93,6 +96,7 @@ function astravita_look_assets() {
 	wp_enqueue_style( 'astravita-looks', $uri . '/assets/css/looks.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-flowers', $uri . '/assets/css/flowers.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-paper', $uri . '/assets/css/paper.css', array( 'astravita' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers' ), ASTRAVITA_VERSION );
 	wp_enqueue_script( 'astravita-looks', $uri . '/assets/js/looks.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
