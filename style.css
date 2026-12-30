@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.20.1
+Version: 1.20.2
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -63,6 +63,14 @@ p{margin:0 0 1.1em}
 .wrap{width:min(100% - var(--gutter)*2,var(--wrap));margin-inline:auto}
 .section{position:relative;padding:clamp(80px,12vw,160px) 0}
 .kicker{display:inline-flex;align-items:center;gap:.6em;font-family:var(--font-display);font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.trail ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 .55em;margin:0;padding:0;list-style:none;font-size:.95rem}
+.trail li{display:flex;align-items:center;gap:.55em;min-width:0;margin:0}
+.trail li+li::before{content:"›";opacity:.6}
+.trail a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.3em}
+.trail a:hover{text-decoration-color:currentColor}
+.trail-now span{overflow:hidden;max-width:38ch;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
+@media(max-width:640px){.trail-now{display:none!important}}
+html[data-look=paper] .trail a{color:var(--red)}
 .kicker::before{content:"";width:9px;height:9px;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .h-xl{font-size:clamp(2.2rem,5.4vw,4.6rem)}

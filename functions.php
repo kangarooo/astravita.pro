@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.20.1' );
+define( 'ASTRAVITA_VERSION', '1.20.2' );
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/data.php';
@@ -51,6 +51,7 @@ function astravita_setup() {
 	load_theme_textdomain( 'astravita', get_template_directory() . '/languages' );
 
 	add_theme_support( 'title-tag' );
+	add_theme_support( 'astravita-trail' ); // Shows the way back above the title of plugins' pages.
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
