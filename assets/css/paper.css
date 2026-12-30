@@ -144,3 +144,13 @@ html[data-look=paper][data-look] body main :is(hr,th,td,dt,dd,.avse-go li){borde
 @media (max-width:900px){html[data-look=paper] body .season-step[data-sk][data-sk].on{translate:none;scale:1}}
 html[data-look=paper] #avtp-bar .avtp-tip{background:#22305f;color:#fff}
 html[data-look=paper] #avtp-bar .avs-hint{color:#22305f}
+@media (min-width:821px) and (max-height:980px){
+	html[data-look=paper] .season-step{padding:14px 20px}
+	html[data-look=paper] body .season-step[data-sk][data-sk].on{translate:none}
+}
+@media (min-width:821px) and (max-height:680px){html[data-look=paper] .season-step{padding:8px 18px}html[data-look=paper] .season-step h3{font-size:1.25rem}}
+html[data-look=paper] .season-step:not(.on){opacity:1}
+@media (max-width:820px){
+	html[data-look=paper] .season-name{font-size:.9rem;letter-spacing:.02em;padding:.1em .45em}
+	html[data-look=paper] .season-name.on{transform:scale(1.1) rotate(-4deg)}
+}

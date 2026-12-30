@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.20.0
+Version: 1.20.1
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -677,3 +677,26 @@ html:has(.has-network-bar){scroll-padding-top:80px}
 .wp-pwd .caps-warning{display:none;align-items:center;gap:8px;margin-top:8px;color:var(--gold);font-size:.85rem;line-height:1.3}
 .wp-pwd .caps-warning .caps-icon{display:inline-flex;flex:none;width:18px;height:18px}
 .wp-pwd .caps-warning svg{width:18px;height:18px;fill:currentColor}
+
+/* Seasons: all four steps and the dial fit in the space below the bar, in every look */
+.seasons{--bar:78px}
+.has-network-bar .seasons{--bar:64px}
+.admin-bar .seasons{--bar:110px}
+.admin-bar.has-network-bar .seasons{--bar:96px}
+@media (max-width:782px){.admin-bar .seasons{--bar:124px}.admin-bar.has-network-bar .seasons{--bar:110px}}
+.seasons-sticky{box-sizing:border-box;padding-top:var(--bar)}
+.dial{width:min(600px,86vw,calc(100vh - var(--bar) - 48px));width:min(600px,86vw,calc(100svh - var(--bar) - 48px))}
+@media (max-width:820px){.dial{width:min(340px,86vw,calc((100vh - var(--bar)) * .46));width:min(340px,86vw,calc((100svh - var(--bar)) * .46))}}
+@media (min-width:821px) and (max-height:980px){
+	.season-steps{grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+	.seasons-text h2{font-size:clamp(1.5rem,5.2vh,3rem)}
+	.seasons-text .lead{font-size:clamp(.95rem,2.4vh,1.2rem);margin:0}
+}
+@media (min-width:821px) and (max-height:680px){
+	.season-steps{gap:8px 14px;margin-top:12px}
+	.season-step{padding-top:8px;padding-bottom:8px}
+	.season-bar{margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.seasons-sticky{padding:100px 0}}
+@media (min-width:821px) and (max-width:1300px){.dial{width:min(43vw,calc(100vh - var(--bar) - 48px));width:min(43vw,calc(100svh - var(--bar) - 48px))}}
+@media (prefers-reduced-motion:no-preference){.season-step:not(.on){opacity:.6}}
