@@ -132,6 +132,14 @@
 		if (!!was !== !!room) clear(); else if (room) live.forEach(s => s.card.style.setProperty('--w', room + 'px'));
 	};
 	const typing = () => { const a = document.activeElement; return !!a && a.matches('input,textarea,select') && !wall.contains(a); };
+	/** Something fixed already lies at the bottom, such as a poll or a cookie notice: then the one card waits. */
+	const covered = () => {
+		for (let e = document.elementFromPoint(innerWidth / 2, innerHeight - 40); e && e !== document.body; e = e.parentElement) {
+			if (wall.contains(e)) return false;
+			if (getComputedStyle(e).position === 'fixed') return true;
+		}
+		return false;
+	};
 	const held = c => c.matches(':hover') || c.contains(document.activeElement);
 	const leave = (spot, now) => { const s = live.get(spot); if (!s) return; live.delete(spot); s.card.classList.replace('is-in', 'is-out'); setTimeout(() => s.card.remove(), now || calm ? 0 : 950); };
 	const enter = spot => {
@@ -152,7 +160,8 @@
 	};
 	const spots = () => room ? Math.min(SPOTS.length, Math.max(1, Math.ceil(items.length * .7))) : 1;   // some always wait, so that the cards change
 	const tick = () => {
-		wall.classList.toggle('is-quiet', !room && typing());   // on a phone the keyboard needs the place
+		wall.classList.toggle('is-quiet', !room && (typing() || covered()));   // on a phone the keyboard needs the place
+		if (wall.classList.contains('is-quiet')) { live.forEach(s => { s.until += STEP; }); return; }
 		if (off || !seen || opened || document.hidden || document.querySelector('dialog[open]')) { live.forEach(s => { s.until += STEP; }); return; }
 		const old = [...live].filter(([, s]) => Date.now() > s.until && !held(s.card)).sort((a, b) => a[1].until - b[1].until)[0];
 		if (old && items.length > live.size) { leave(old[0]); setTimeout(() => { if (!live.has(old[0]) && old[0] < spots() && !off) enter(old[0]); }, calm ? 0 : 700); return; }
