@@ -230,3 +230,11 @@ body.buddypress .bp-content #buddypress #item-header #item-header-content{flex:1
 /* AstraVita bar plugin on: no theme header to make room for. */
 .has-network-bar .bp-shell,.has-network-bar.admin-bar .bp-shell{padding-top:32px}
 @media (max-width:820px){.has-network-bar .bp-shell,.has-network-bar.admin-bar .bp-shell{padding-top:16px}}
+
+/* The side menu of the AstraVita bar has the same shortcuts, so the page's own column goes */
+@media (min-width:1101px){
+	html[data-avtp-sides] .bp-shell{grid-template-columns:minmax(0,1fr) 260px}
+	html[data-avtp-sides] .bp-side--left{display:none}
+}
+/* Search beside the title only where there is room for it */
+@media (max-width:700px){body.buddypress .bp-content #buddypress :is(.dir-search,.subnav-search){position:static;margin:0 0 12px}}

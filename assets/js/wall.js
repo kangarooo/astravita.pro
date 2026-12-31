@@ -83,6 +83,16 @@
 			if (await send({ text, from: id || undefined }, async () => { await post(i.do.api, { lines: [text], from: id || undefined }); tell(t.next, t.list); })) input.value = '';
 			input.focus();
 		} }, input, el('button', { type: 'submit', className: 'wall-btn' }, t.add));
+		/** Ask a friend, write down what they say, show them the code: it waits for them, and you become friends. */
+		const friend = el('button', { type: 'button', className: 'wall-btn', onclick: async () => {
+			const text = input.value.trim();
+			if (!text) { input.placeholder = t.ask; input.setAttribute('aria-label', t.ask); say.textContent = t.askhelp; input.focus(); return; }
+			if (!W.nonce) { keep({ text, friend: true }); tell(t.guest, t.login); return; }
+			friend.disabled = true;
+			try { const got = await post(i.do.api + '/for-friend', { title: text }); input.value = ''; if (window.avspOpen) { close(); window.avspOpen({ title: got.title || text, link: got.link, page: got.page, mode: 'invite' }); } else tell(got.link, t.list); } catch (e) { say.textContent = e.message || t.error; }
+			friend.disabled = false;
+		} }, t.friend);
+		form.append(friend);
 		return [el('div', { className: 'wall-row' }, me, !i.example && share(i)), form, say, more];
 	};
 	const poll = i => el('button', { type: 'button', className: 'wall-btn wall-btn--main', onclick: async () => {
@@ -138,8 +148,9 @@
 	};
 	const typing = () => { const a = document.activeElement; return !!a && a.matches('input,textarea,select') && !wall.contains(a); };
 	/** Something fixed already lies at the bottom, such as a poll or a cookie notice: then the one card waits. */
+	const low = () => { const f = document.querySelector('.avtp-foot'); return f ? f.offsetHeight : 0; };   // the menu at the bottom of a phone
 	const covered = () => {
-		for (let e = document.elementFromPoint(innerWidth / 2, innerHeight - 40); e && e !== document.body; e = e.parentElement) {
+		for (let e = document.elementFromPoint(innerWidth / 2, innerHeight - 40 - low()); e && e !== document.body; e = e.parentElement) {
 			if (wall.contains(e)) return false;
 			if (getComputedStyle(e).position === 'fixed') return true;
 		}
