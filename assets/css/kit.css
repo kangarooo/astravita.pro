@@ -64,5 +64,15 @@ html[data-look=amber]{
 	--av-band:none;--av-band-room:0px
 }
 
+/* Frutiger Aero: a pane of glass. */
+html[data-look=aero]{
+	--av-accent:#a4e045;--av-on-accent:#10320a;--av-picked:#0a5796;
+	--av-ink:#0a2c45;--av-dim:#2b4d63;--av-line:#09528245;--av-edge:#09528299;--av-soft:#09528212;
+	--av-field:#fff;--av-ring:#1b4fd1;--av-corner:10px;
+	--av-sheet:linear-gradient(180deg,#fff,#dff4fd 46px,#f7fdff 47px);--av-sheet-corner:20px;--av-sheet-shadow:inset 0 0 0 1px #fff,0 24px 60px -30px #063c64;
+	--av-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%233f8f0c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 21l9 10L34 8'/%3E%3C/svg%3E");--av-mark-place:-7px -8px -6px -5px;--av-mark-ring:#0a2c45;
+	--av-band:none;--av-band-room:0px
+}
+
 /* Main button of the Projects plugin: the light looks clear plugin colours, this one keeps them */
-html:is([data-look=flowers],[data-look=woven],[data-look=amber]) body main .avpr .avpr-btn--main.avpr-btn--main{background-color:var(--av-accent)!important;border-color:var(--av-accent)!important;color:var(--av-on-accent)!important}
+html:is([data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero]) body main .avpr .avpr-btn--main.avpr-btn--main{background-color:var(--av-accent)!important;border-color:var(--av-accent)!important;color:var(--av-on-accent)!important}

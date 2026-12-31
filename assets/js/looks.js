@@ -1,5 +1,5 @@
 /* Look switch, the first-visit demo of all looks, the drawn boxes of the paper look
-   the poppy of the flowers look, the cross-stitch of the woven look and the piece of amber. No dependencies. */
+   the poppy of the flowers look, the cross-stitch of the woven look, the piece of amber and the glass orb. No dependencies. */
 (() => {
 	'use strict';
 	const root = document.documentElement;
@@ -229,8 +229,30 @@
 		document.querySelectorAll('.dial').forEach((h, i) => h.prepend(amberPiece('avAmberD' + i)));
 	}
 
+	/* ---------- Frutiger Aero look: the logo inside a glass orb ---------- */
+	// Two layers: the coloured glass behind the logo and the shine in front of it
+	function orb(id, front) {
+		const t = document.createElement('template');
+		t.innerHTML = `<svg class="aero-orb${front ? ' aero-shine' : ''}" viewBox="-640 -520 1280 1040" aria-hidden="true"><defs>` + (front
+			? `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>`
+				+ `<path d="M-520 -170C-470 -390 -250 -492 0 -492C250 -492 470 -390 520 -170C330 -262 170 -236 0 -206C-170 -176 -340 -110 -520 -170Z" fill="url(#${id})" opacity=".62"/>`
+				+ `<path d="M-330 402C-120 486 120 486 330 402C190 512 -190 512 -330 402Z" fill="#f4ffd0" opacity=".7"/></svg>`
+			: `<radialGradient id="${id}" cx=".5" cy=".98" r="1"><stop offset="0" stop-color="#c9ff6b"/><stop offset=".2" stop-color="#4fd3a0"/><stop offset=".45" stop-color="#1c9ede"/><stop offset=".8" stop-color="#0b5fae"/><stop offset="1" stop-color="#083f80"/></radialGradient></defs>`
+				+ `<ellipse cy="526" rx="450" ry="30" fill="#063c64" opacity=".28"/><ellipse rx="630" ry="508" fill="url(#${id})" stroke="#e9fbff" stroke-width="9"/><ellipse rx="617" ry="495" fill="none" stroke="#06407a" stroke-opacity=".5" stroke-width="5"/></svg>`);
+		return t.content.firstChild;
+	}
+	function aero(on) {
+		document.querySelectorAll('.aero-orb').forEach(x => x.remove());
+		if (!on) return;
+		document.querySelectorAll('.hero-logo,.dial').forEach((h, i) => {
+			const parts = [orb('avOrb' + i), orb('avShine' + i, true)];
+			if (h.matches('.dial')) parts.forEach(p => p.setAttribute('preserveAspectRatio', 'none'));   // round there
+			h.prepend(parts[0]); h.append(parts[1]);
+		});
+	}
+
 	/* ---------- Changing the look ---------- */
-	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8', woven: '#f5f2ea', amber: '#fff8e8' };   // browser bar on phones
+	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8', woven: '#f5f2ea', amber: '#fff8e8', aero: '#f7fdff' };   // browser bar on phones
 	const box = document.querySelector('[data-look-switch]');
 	const picks = box ? [...box.querySelectorAll('[data-look-to]')] : [];
 	const opener = box && box.querySelector('[data-look-open]');
@@ -242,6 +264,7 @@
 		flowers(look === 'flowers');
 		woven(look === 'woven');
 		amber(look === 'amber');
+		aero(look === 'aero');
 		const tc = document.querySelector('meta[name=theme-color]');
 		if (tc) tc.content = BAR[look] || BAR.space;
 		picks.forEach(b => {
@@ -309,7 +332,7 @@
 			if (i < turnOf.length && !still) {   // with reduced motion the page does not change by itself
 				wear(turnOf[i]);
 				text.textContent = picks.find(b => b.dataset.lookTo === turnOf[i]).title;
-				timer = setTimeout(next, 2700, i + 1);
+				timer = setTimeout(next, 2400, i + 1);
 			} else {
 				wear(home);
 				text.textContent = box.dataset.end;

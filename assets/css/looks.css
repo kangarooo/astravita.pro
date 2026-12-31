@@ -29,12 +29,14 @@
 /* no half-changed colours in the picture of the new look */
 .look-turn *,.look-turn *::before,.look-turn *::after{transition:none!important}
 
-.for-flowers,.for-woven,.for-amber,html:is([data-look=flowers],[data-look=woven],[data-look=amber]) .for-stars{display:none}
-html[data-look=flowers] .for-flowers,html[data-look=woven] .for-woven,html[data-look=amber] .for-amber{display:inline}
+.for-flowers,.for-woven,.for-amber,.for-aero,html:is([data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero]) .for-stars{display:none}
+html[data-look=flowers] .for-flowers,html[data-look=woven] .for-woven,html[data-look=amber] .for-amber,html[data-look=aero] .for-aero{display:inline}
 
 @media (max-width:700px){
 	.look-switch{left:8px;bottom:calc(8px + var(--avtp-bottom,0px))}
 	.look-switch button:is([data-look-to],[data-look-open]){min-width:44px;min-height:44px}
 	.look-switch button:not([aria-pressed=true]) span{display:none}
 }
+/* six buttons in one row: no room for a name */
+@media (max-width:480px){.look-switch [data-look-to] span{display:none!important}}
 @media (prefers-reduced-motion:reduce){.look-demo{animation:none}}

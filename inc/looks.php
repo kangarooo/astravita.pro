@@ -1,6 +1,6 @@
 <?php
 /**
- * Looks: the visitor can switch between the space, paper sketch, flowers, woven belt and amber sea looks.
+ * Looks: the visitor can switch between the space, paper sketch, flowers, woven belt, amber sea and Frutiger Aero looks.
  *
  * The look is an attribute on <html> (data-look), set by a tiny script in the
  * head before anything is painted. The choice is kept in the visitor's browser,
@@ -24,6 +24,7 @@ function astravita_looks() {
 		'flowers' => __( 'Flowers', 'astravita' ),
 		'woven'   => __( 'Woven belt', 'astravita' ),
 		'amber'   => __( 'Amber sea', 'astravita' ),
+		'aero'    => __( 'Frutiger Aero', 'astravita' ),
 	);
 }
 
@@ -105,7 +106,8 @@ function astravita_look_assets() {
 	wp_enqueue_style( 'astravita-skin', $uri . '/assets/css/skin.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-woven', $uri . '/assets/css/woven.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-amber', $uri . '/assets/css/amber.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
-	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers', 'astravita-woven', 'astravita-amber' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-aero', $uri . '/assets/css/aero.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers', 'astravita-woven', 'astravita-amber', 'astravita-aero' ), ASTRAVITA_VERSION );
 	wp_enqueue_script( 'astravita-looks', $uri . '/assets/js/looks.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
@@ -124,6 +126,7 @@ function astravita_look_switch() {
 		'flowers' => '✿',
 		'woven'   => '✚',
 		'amber'   => '≈',
+		'aero'    => '◉',
 	);
 	?>
 <div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Look of the site', 'astravita' ); ?>" data-look-switch

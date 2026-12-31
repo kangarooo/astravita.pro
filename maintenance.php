@@ -7,9 +7,9 @@
  * It runs before plugins, the theme and translations are loaded, so it needs no WordPress functions
  * and nothing else from the theme: the theme may be the very thing being updated.
  *
- * Opened directly in a browser it is a preview: ?look=space, paper, flowers, woven or amber.
+ * Opened directly in a browser it is a preview: ?look=space, paper, flowers, woven, amber or aero.
  *
- * Astra Vita maintenance drop-in, version 2
+ * Astra Vita maintenance drop-in, version 3
  */
 
 $av_live = defined( 'ABSPATH' );   // false: opened directly, as a preview
@@ -59,7 +59,7 @@ if ( $av_dir ) {
 <?php endif; ?>
 <script>
 // The look this visitor chose on the site
-(function(d){try{var l=(/[?&]look=(\w+)/.exec(location.search)||[])[1]||localStorage.getItem('astravita-look');if(['space','paper','flowers','woven','amber'].indexOf(l)>-1)d.dataset.look=l}catch(e){}})(document.documentElement);
+(function(d){try{var l=(/[?&]look=(\w+)/.exec(location.search)||[])[1]||localStorage.getItem('astravita-look');if(['space','paper','flowers','woven','amber','aero'].indexOf(l)>-1)d.dataset.look=l}catch(e){}})(document.documentElement);
 </script>
 <style>
 <?php echo $av_fonts; // phpcs:ignore -- built above from fixed names and an escaped path ?>
@@ -69,6 +69,7 @@ if ( $av_dir ) {
 [data-look=flowers]{--bg:#eaf5ea;--text:#17382a;--muted:#42604f;--accent:#c8202b;--on-accent:#fff;--line:rgba(23,56,42,.45);color-scheme:light}
 [data-look=woven]{--bg:#e4dfd3;--text:#2c211d;--muted:#5b4c44;--accent:#9c1427;--on-accent:#fff;--line:#9c1427;color-scheme:light}
 [data-look=amber]{--bg:#f7e6c4;--text:#3a1c08;--muted:#5c3718;--accent:#f2a127;--on-accent:#341703;--line:#b3650a;color-scheme:light}
+[data-look=aero]{--bg:#e2f6fd;--text:#0a2c45;--muted:#23465c;--accent:#a4e045;--on-accent:#10320a;--line:#0a5796;--display:"Frutiger","Segoe UI","Myriad Pro","Manrope",system-ui,sans-serif;--body:"Frutiger","Segoe UI","Myriad Pro","Manrope",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
 [data-look=space] body{background:radial-gradient(60rem 40rem at 12% 8%,rgba(92,60,190,.34),transparent 70%),radial-gradient(60rem 42rem at 92% 88%,rgba(20,96,190,.4),transparent 70%),var(--bg)}
@@ -76,6 +77,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center
 [data-look=flowers] body{background:linear-gradient(180deg,#d8edf8,#eaf5ea 70%,#cfe5c6)}
 [data-look=woven] body{background:repeating-linear-gradient(0deg,rgba(74,58,44,.1) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,transparent 1px 3px),var(--bg)}
 [data-look=amber] body{background:linear-gradient(180deg,#f5ac68,#fbc883 45%,#ffe9b6)}
+[data-look=aero] body{background:radial-gradient(90vw 34rem at 50% calc(100% + 26rem),#9fdc45 0 98%,rgba(255,255,255,.9) 98.500%,transparent 100%) no-repeat,radial-gradient(circle at 86% 10%,#fff 0 24px,rgba(255,255,255,.55) 70px,transparent 380px),linear-gradient(180deg,#7ccaf4,#d3f1fc 55%,#eefbff);background-attachment:fixed}
 .sky{position:fixed;inset:0;width:100%;height:100%;fill:#fff;z-index:-1}
 main{width:min(1080px,100%);padding:32px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .dial{width:100%;max-width:min(500px,calc(100vh - 64px));justify-self:center;display:block;overflow:visible}
@@ -96,7 +98,12 @@ main{width:min(1080px,100%);padding:32px 24px;display:grid;grid-template-columns
 .poppy{display:none}
 [data-look=flowers] .poppy{display:inline}
 html:not([data-look=space]) .sky{display:none}
-.amber{display:none}
+.amber,.aero{display:none}
+[data-look=aero] .aero{display:inline}
+[data-look=aero]{--rod:#fff;--rod-w:8}
+[data-look=aero] .ring{stroke:none}
+[data-look=aero] .rest{opacity:.34}
+[data-look=aero] button{background:linear-gradient(180deg,#e4fcae,#b9ec62 49%,#8fd52c 50%,#b4f04e);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #4f8a12}
 [data-look=amber] .amber{display:inline}
 [data-look=woven] .ring{stroke:rgba(156,20,39,.6);stroke-width:3;stroke-dasharray:12 9}
 [data-look=woven] .sun .edge{stroke:#5e0a16}
@@ -141,10 +148,12 @@ a:hover{color:var(--text)}
 			<g id="ds"><g fill="#fff" stroke="#b9c9b9" stroke-width="1"><path transform="rotate(0)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/><path transform="rotate(40)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/><path transform="rotate(80)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/><path transform="rotate(120)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/><path transform="rotate(160)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/><path transform="rotate(200)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/><path transform="rotate(240)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/><path transform="rotate(280)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/><path transform="rotate(320)" d="M0 0C-9 -12 -8 -34 0 -34C8 -34 9 -12 0 0Z"/></g><circle r="10" fill="#f2b632"/></g>
 			<g id="dipper"><path class="rod" d="M-202 -305L-180 -243M-180 -243L-202 -180M-202 -180L-208 -115M-208 -115L-172 5M-172 5L-240 5M-240 5L-260 -87M-260 -87L-208 -115"/><g class="dots"><circle cx="-240" cy="5" r="10.1"/><circle cx="-172" cy="5" r="12.8"/><circle cx="-260" cy="-87" r="10.1"/><circle cx="-208" cy="-115" r="6.8"/><circle cx="-202" cy="-180" r="12.8"/><circle cx="-180" cy="-243" r="11.5"/><circle cx="-202" cy="-305" r="12.4"/></g><g class="folded"><use href="#fs" transform="translate(-240 5) rotate(-5) scale(0.88)"/><use href="#fs" transform="translate(-172 5) rotate(21) scale(1.12)"/><use href="#fs" transform="translate(-260 -87) rotate(5) scale(0.88)"/><use href="#fs" transform="translate(-208 -115) rotate(19) scale(0.59)"/><use href="#fs" transform="translate(-202 -180) rotate(11) scale(1.12)"/><use href="#fs" transform="translate(-180 -243) rotate(15) scale(1.00)"/><use href="#fs" transform="translate(-202 -305) rotate(11) scale(1.08)"/></g><g class="daisies"><use href="#ds" transform="translate(-240 5) scale(0.58)"/><use href="#ds" transform="translate(-172 5) scale(0.73)"/><use href="#ds" transform="translate(-260 -87) scale(0.58)"/><use href="#ds" transform="translate(-208 -115) scale(0.38)"/><use href="#ds" transform="translate(-202 -180) scale(0.73)"/><use href="#ds" transform="translate(-180 -243) scale(0.65)"/><use href="#ds" transform="translate(-202 -305) scale(0.71)"/></g></g>
 			<radialGradient id="am" cx=".44" cy=".4" r=".68"><stop offset="0" stop-color="#f8b43a"/><stop offset=".42" stop-color="#dd8110"/><stop offset=".78" stop-color="#a94e05"/><stop offset=".94" stop-color="#c9690b"/><stop offset="1" stop-color="#ffc557"/></radialGradient>
+			<radialGradient id="orb" cx=".5" cy=".98" r="1"><stop offset="0" stop-color="#c9ff6b"/><stop offset=".2" stop-color="#4fd3a0"/><stop offset=".45" stop-color="#1c9ede"/><stop offset=".8" stop-color="#0b5fae"/><stop offset="1" stop-color="#083f80"/></radialGradient>
 			<path id="petal" d="M0 0C-70 -110 -340 -170 -340 -345C-340 -440 -262 -500 -186 -484C-146 -530 -58 -532 -14 -500C34 -534 112 -526 150 -486C240 -502 340 -440 340 -345C340 -170 70 -110 0 0Z"/>
 		</defs>
 		<g class="poppy" transform="scale(.7)" stroke="#8f1019" stroke-width="3"><use href="#petal" fill="#cf2029"/><use href="#petal" fill="#cf2029" transform="rotate(180)"/><use href="#petal" fill="#e0313a" transform="rotate(270)"/><use href="#petal" fill="#e0313a" transform="rotate(90)"/><circle r="170" fill="#2a0a12" stroke="none"/></g>
 		<g class="amber" transform="scale(.55 .66)"><path d="M-640 -30C-668 -262 -470 -452 -214 -498C40 -546 334 -512 508 -366C672 -230 700 6 612 214C520 430 268 520 10 516C-250 520 -474 474 -572 296C-620 210 -630 90 -640 -30Z" fill="url(#am)" stroke="#8c4004" stroke-width="5"/><path d="M-560 -120C-540 -300 -380 -424 -150 -452C-300 -380 -440 -290 -560 -120Z" fill="#fff3c4" opacity=".75"/></g>
+		<g class="aero" transform="scale(1.09)"><circle r="338" fill="url(#orb)" stroke="#fff" stroke-width="6"/><path d="M-270 -130C-240 -250 -120 -320 0 -320C120 -320 240 -250 270 -130C170 -176 80 -160 0 -142C-80 -124 -180 -90 -270 -130Z" fill="#fff" opacity=".42"/></g>
 		<circle class="ring" r="318"/>
 		<g class="dip rest"><use href="#dipper"/><use href="#dipper" transform="rotate(90)"/><use href="#dipper" transform="rotate(180)"/><use href="#dipper" transform="rotate(270)"/></g>
 		<g class="dip turn" id="turn"><use href="#dipper"/></g>
