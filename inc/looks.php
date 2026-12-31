@@ -1,6 +1,6 @@
 <?php
 /**
- * Looks: the visitor can switch between the space, paper sketch, flowers, woven belt, amber sea and Frutiger Aero looks.
+ * Looks: the visitor can switch between the space, paper sketch, flowers, woven belt, amber sea, Frutiger Aero, minimal and accessible looks.
  *
  * The look is an attribute on <html> (data-look), set by a tiny script in the
  * head before anything is painted. The choice is kept in the visitor's browser,
@@ -25,6 +25,8 @@ function astravita_looks() {
 		'woven'   => __( 'Woven belt', 'astravita' ),
 		'amber'   => __( 'Amber sea', 'astravita' ),
 		'aero'    => __( 'Frutiger Aero', 'astravita' ),
+		'minimal' => __( 'Minimal', 'astravita' ),
+		'access'  => __( 'Accessible', 'astravita' ),
 	);
 }
 
@@ -70,6 +72,8 @@ function astravita_look_head() {
 		wp_json_encode( array_keys( astravita_looks() ) ),
 		$choice ? 'true' : 'false'
 	);
+	// Choices of the accessible look (inc/access.php), before the page paints.
+	$js .= '(function(d){try{var a=JSON.parse(localStorage.getItem("astravita-access")||"{}");for(var k in a)if(/^[a-z]+$/.test(k)&&/^[a-z0-9]+$/.test(a[k]))d.setAttribute("data-a-"+k,a[k])}catch(e){}})(document.documentElement);';
 	// Quality level (assets/css/fx.css). The main page always opens with all effects and is measured only after
 	// its presentation (assets/js/main.js). Other pages start with what this device managed there, for a day.
 	// ?fx=full, light or still in the address is the visitor's own choice and is kept; ?fx=auto ends it.
@@ -107,7 +111,11 @@ function astravita_look_assets() {
 	wp_enqueue_style( 'astravita-woven', $uri . '/assets/css/woven.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-amber', $uri . '/assets/css/amber.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-aero', $uri . '/assets/css/aero.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
-	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers', 'astravita-woven', 'astravita-amber', 'astravita-aero' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-plain', $uri . '/assets/css/plain.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-minimal', $uri . '/assets/css/minimal.css', array( 'astravita-plain' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-access', $uri . '/assets/css/access.css', array( 'astravita-minimal' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers', 'astravita-woven', 'astravita-amber', 'astravita-aero', 'astravita-access' ), ASTRAVITA_VERSION );
+	wp_enqueue_script( 'astravita-access', $uri . '/assets/js/access.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	wp_enqueue_script( 'astravita-looks', $uri . '/assets/js/looks.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
@@ -127,6 +135,8 @@ function astravita_look_switch() {
 		'woven'   => '✚',
 		'amber'   => '≈',
 		'aero'    => '◉',
+		'minimal' => '○',
+		'access'  => 'Aa',
 	);
 	?>
 <div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Look of the site', 'astravita' ); ?>" data-look-switch
@@ -134,6 +144,11 @@ function astravita_look_switch() {
 	data-end="<?php esc_attr_e( 'Pick the one you like, any time.', 'astravita' ); ?>"
 	data-skip="<?php esc_attr_e( 'Skip', 'astravita' ); ?>">
 	<button type="button" data-look-open aria-expanded="false" aria-controls="look-list" aria-label="<?php esc_attr_e( 'Change the look', 'astravita' ); ?>" title="<?php esc_attr_e( 'Change the look', 'astravita' ); ?>"><i aria-hidden="true">✦</i></button>
+	<div class="look-step">
+		<button type="button" data-look-step="-1" aria-label="<?php esc_attr_e( 'Previous look', 'astravita' ); ?>">‹</button>
+		<b data-look-name aria-live="polite"></b>
+		<button type="button" data-look-step="1" aria-label="<?php esc_attr_e( 'Next look', 'astravita' ); ?>">›</button>
+	</div>
 	<div class="look-list" id="look-list">
 	<?php foreach ( astravita_looks() as $astravita_key => $astravita_name ) : ?>
 	<button type="button" data-look-to="<?php echo esc_attr( $astravita_key ); ?>" title="<?php echo esc_attr( $astravita_name ); ?>"><i aria-hidden="true"><?php echo esc_html( $astravita_icons[ $astravita_key ] ?? '●' ); ?></i><span><?php echo esc_html( $astravita_name ); ?></span></button>

@@ -1,0 +1,27 @@
+/* What the plain looks "Minimal" and "Accessible" share: nothing moves by itself and no scenery.
+   Both also use skin.css. The drawing loop rests in these looks (plainLook in assets/js/main.js). */
+
+html:is([data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.love-note,.own-look,.own-look *)),
+html:is([data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.love-note,.own-look,.own-look *))::before,
+html:is([data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.love-note,.own-look,.own-look *))::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+html:is([data-look=minimal],[data-look=access]) body{background:var(--ink)!important}
+html:is([data-look=minimal],[data-look=access]) :is(.marquee,.josta,.josta-v,.triad,.sky-hint,.constellation svg.links,.dial-ring,.dial-trail,.hero-logo .inf-glow,.hero-logo .inf-dust,.hero-logo .inf-run,.cta .orbits){display:none!important}
+html:is([data-look=minimal],[data-look=access]) :is(.hero-logo,.tilt,.magnetic,.btn){transform:none!important}
+html:is([data-look=minimal],[data-look=access]) :is(.lg-l,.hero-title,.hero-pro,.hero-kicker){translate:none!important}
+html:is([data-look=minimal],[data-look=access]) :is(.reveal,.reveal-blur){opacity:1!important;translate:none!important;transform:none!important;filter:none!important}
+html:is([data-look=minimal],[data-look=access]) .scrub .w{opacity:1!important}
+html:is([data-look=minimal],[data-look=access]) body .scrub .w.hl.on{color:inherit!important}
+html:is([data-look=minimal],[data-look=access]) body :is(.card,.stat,.hero-signup,.cta,.bp-panel){box-shadow:none!important}
+
+/* the logo as a plain drawing */
+html:is([data-look=minimal],[data-look=access]) .hero-logo :is(.inf-b,.inf-o){display:none}
+html:is([data-look=minimal],[data-look=access]) .hero-logo .inf-a{stroke:var(--text);stroke-width:5}
+html:is([data-look=minimal],[data-look=access]) .hero-logo .dipper>path{display:none}
+html:is([data-look=minimal],[data-look=access]) .hero-logo .dipper>path:nth-of-type(5){display:inline;stroke:var(--text);stroke-width:5}
+html:is([data-look=minimal],[data-look=access]) .hero-logo .ds>*:not(.star-dot){display:none}
+html:is([data-look=minimal],[data-look=access]) .star-dot{fill:var(--text)}
+html:is([data-look=minimal],[data-look=access]) .dial .dial-dipper>path:nth-of-type(1){stroke:none}
+html:is([data-look=minimal],[data-look=access]) .dial .dial-dipper>path:nth-of-type(2){stroke:var(--text);stroke-width:4}
+html:is([data-look=minimal],[data-look=access]) .dial .dial-dipper circle{fill:var(--text);stroke:none}
+html:is([data-look=minimal],[data-look=access]) :is(.hero-logo,.dial) :is(.sf,.sc){fill:var(--star);stroke:var(--star);stroke-width:2}
+html:is([data-look=minimal],[data-look=access]) :is(.hero-logo,.dial) :is(.sl,.sl-s,.sl-h){display:none}

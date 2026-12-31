@@ -1,86 +1,86 @@
-/* What the light looks "Woven belt", "Amber sea" and "Frutiger Aero" share. Each look sets the variables in its own file
-   (woven.css, amber.css, aero.css): --box, --box-r, --btn-r, --field, --field-r, --cta-r, --edge, --hot, --hot-2, --on-hot,
+/* What the light looks "Woven belt", "Amber sea", "Frutiger Aero", "Minimal" and "Accessible" share. Each look sets the variables in its own file
+   (woven.css, amber.css, aero.css, minimal.css, access.css): --box, --box-r, --btn-r, --field, --field-r, --cta-r, --edge, --hot, --hot-2, --on-hot,
    next to the theme's own colours. A new light look needs only its name added to the selectors here. */
 
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body{color:var(--text)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body::before{display:none}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body{color:var(--text)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body::before{display:none}
 
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *)),
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *))::before,
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *))::after{
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *)),
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *))::before,
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *))::after{
 	color:var(--text)!important;background-color:transparent!important;background-image:none!important;
 	box-shadow:none!important;text-shadow:none!important;border-color:var(--line)!important;
 	backdrop-filter:none!important;-webkit-text-stroke:0!important;
 }
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer,.hero,.page-hero){background:none!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) main :focus-visible{outline:3px solid var(--sky)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer,.hero,.page-hero){background:none!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) main :focus-visible{outline:3px solid var(--sky)!important}
 
 /* the space scenery stays in space */
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(canvas.rain,.stardust,.cursor-glow,.hero-anchor,.borealis,.aurora,.scroll-cue,.lg-l--halo,.lg-l--rays,.lg-l--flare,.star-node,.cta .orbits,.josta::after){display:none!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(.card,.btn)::before,html:is([data-look=woven],[data-look=amber],[data-look=aero]) .card::after{display:none!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) canvas.sky{opacity:1!important;translate:none!important} /* reaches the edges */
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(canvas.rain,.stardust,.cursor-glow,.hero-anchor,.borealis,.aurora,.scroll-cue,.lg-l--halo,.lg-l--rays,.lg-l--flare,.star-node,.cta .orbits,.josta::after){display:none!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(.card,.btn)::before,html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .card::after{display:none!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) canvas.sky{opacity:1!important;translate:none!important} /* reaches the edges */
 
 /* ---------- Petal-cut boxes ---------- */
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body :is(.card,.stat,.newsletter,.season-step,.hero-signup,.bp-panel,.bp-list>li,.activity-update-form,.bp-feedback,.comment-body,.sky-hint),
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body #item-header{background-color:var(--box)!important;border:1px solid var(--line)!important;border-radius:var(--box-r)}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .hero-signup{box-shadow:0 24px 60px -24px var(--edge)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .stat{padding:24px 26px}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .sky-hint{border-radius:var(--btn-r);animation:none;opacity:1!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .newsletter{padding:26px 24px!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .cta{background-color:var(--box)!important;border-radius:var(--cta-r);border-color:var(--line)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) :is(.btn,.elementor-button,.avid-btn,.button,.wp-element-button,button[type=submit],input[type=submit]):not(:where(.own-look *)){background-color:var(--box)!important;border:1.5px solid var(--line-2)!important;border-radius:var(--btn-r);color:var(--text)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit],.button-primary,.wp-element-button):not(:where(.own-look *)){background-color:var(--hot)!important;border-color:var(--hot)!important;color:var(--on-hot)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .avid-btn.avid-primary{background-color:var(--sky)!important;border-color:var(--sky)!important;color:#fff!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],.avid-primary):not(:where(.own-look *)) *{color:var(--on-hot)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit]):not(:where(.own-look *)):hover{background-color:var(--hot-2)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body :is(.btn--ghost,.avid-btn:not(.avid-primary)):hover{background-color:var(--ink-3)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) :is(input:not([type=submit],[type=button],[type=checkbox],[type=radio],[type=file]),textarea,select):not(:where(.own-look *)){background-color:var(--field)!important;border:1px solid var(--edge)!important;border-radius:var(--field-r);color:var(--text)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(main,.site-main,.site-header,.site-footer) ::placeholder{color:var(--muted)!important;opacity:1}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(input[type=checkbox],input[type=radio]){accent-color:var(--red)}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .badge{border-radius:var(--field-r)}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .badge::before{background-color:currentColor!important;color:inherit!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .badge--live{color:var(--green)!important;border-color:currentColor!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .badge--prototype{color:var(--gold)!important;border-color:currentColor!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .icon-orb svg,html:is([data-look=woven],[data-look=amber],[data-look=aero]) .glyph svg{stroke:var(--red)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body :is(.card,.stat,.newsletter,.season-step,.hero-signup,.bp-panel,.bp-list>li,.activity-update-form,.bp-feedback,.comment-body,.sky-hint),
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body #item-header{background-color:var(--box)!important;border:1px solid var(--line)!important;border-radius:var(--box-r)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .hero-signup{box-shadow:0 24px 60px -24px var(--edge)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .stat{padding:24px 26px}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .sky-hint{border-radius:var(--btn-r);animation:none;opacity:1!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .newsletter{padding:26px 24px!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .cta{background-color:var(--box)!important;border-radius:var(--cta-r);border-color:var(--line)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :is(.btn,.elementor-button,.avid-btn,.button,.wp-element-button,button[type=submit],input[type=submit]):not(:where(.own-look *)){background-color:var(--box)!important;border:1.5px solid var(--line-2)!important;border-radius:var(--btn-r);color:var(--text)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit],.button-primary,.wp-element-button):not(:where(.own-look *)){background-color:var(--hot)!important;border-color:var(--hot)!important;color:var(--on-hot)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .avid-btn.avid-primary{background-color:var(--sky)!important;border-color:var(--sky)!important;color:#fff!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],.avid-primary):not(:where(.own-look *)) *{color:var(--on-hot)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit]):not(:where(.own-look *)):hover{background-color:var(--hot-2)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body :is(.btn--ghost,.avid-btn:not(.avid-primary)):hover{background-color:var(--ink-3)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) :is(input:not([type=submit],[type=button],[type=checkbox],[type=radio],[type=file]),textarea,select):not(:where(.own-look *)){background-color:var(--field)!important;border:1px solid var(--edge)!important;border-radius:var(--field-r);color:var(--text)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(main,.site-main,.site-header,.site-footer) ::placeholder{color:var(--muted)!important;opacity:1}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(input[type=checkbox],input[type=radio]){accent-color:var(--red)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .badge{border-radius:var(--field-r)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .badge::before{background-color:currentColor!important;color:inherit!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .badge--live{color:var(--green)!important;border-color:currentColor!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .badge--prototype{color:var(--gold)!important;border-color:currentColor!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .icon-orb svg,html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .glyph svg{stroke:var(--red)}
 
 /* ---------- Text ---------- */
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body :is(.kicker,.footer-grid h4,.ss-num,.hint-fine i,.hint-touch i,.love-note){color:var(--red)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .kicker::before{background-color:var(--red)!important;clip-path:none;border-radius:70% 0 70% 0}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body :is(.lead,.hero-sub,.card p,.principle p){color:var(--muted)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body :is(.hero-tagline,.hero-pro){color:var(--red)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .scrub .w{opacity:.45}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .scrub .w.on{opacity:1}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .scrub .w.hl.on{color:var(--red)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body :is(.entry-content,.bp-content,.hero-signup) a:not(.btn,.button,.avid-btn,.elementor-button,.wp-element-button,:where(.own-look *)){color:var(--sky)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .footer-word{color:var(--red)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body main :is(code,kbd){color:var(--red)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .trail a{color:var(--sky)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .hero .love-note{filter:none;z-index:5;text-shadow:3px 0px 0 var(--box),-3px 0px 0 var(--box),0px 3px 0 var(--box),0px -3px 0 var(--box),2px 2px 0 var(--box),-2px 2px 0 var(--box),2px -2px 0 var(--box),-2px -2px 0 var(--box),0 0 22px var(--box)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .hero-inner>:is(.hero-tagline,.hero-sub,.triad){text-shadow:0 0 14px var(--ink),0 0 6px var(--ink)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body :is(.kicker,.footer-grid h4,.ss-num,.hint-fine i,.hint-touch i,.love-note){color:var(--red)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .kicker::before{background-color:var(--red)!important;clip-path:none;border-radius:70% 0 70% 0}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body :is(.lead,.hero-sub,.card p,.principle p){color:var(--muted)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body :is(.hero-tagline,.hero-pro){color:var(--red)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .scrub .w{opacity:.45}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .scrub .w.on{opacity:1}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .scrub .w.hl.on{color:var(--red)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body :is(.entry-content,.bp-content,.hero-signup) a:not(.btn,.button,.avid-btn,.elementor-button,.wp-element-button,:where(.own-look *)){color:var(--sky)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .footer-word{color:var(--red)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body main :is(code,kbd){color:var(--red)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .trail a{color:var(--sky)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .hero .love-note{filter:none;z-index:5;text-shadow:3px 0px 0 var(--box),-3px 0px 0 var(--box),0px 3px 0 var(--box),0px -3px 0 var(--box),2px 2px 0 var(--box),-2px 2px 0 var(--box),2px -2px 0 var(--box),-2px -2px 0 var(--box),0 0 22px var(--box)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .hero-inner>:is(.hero-tagline,.hero-sub,.triad){text-shadow:0 0 14px var(--ink),0 0 6px var(--ink)!important}
 
 /* ---------- Seasons ---------- */
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-name{z-index:2;padding:.3em .8em;border-radius:var(--field-r);background-color:var(--box)!important;letter-spacing:.06em}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-name.on{background-color:var(--hot)!important;color:var(--on-hot)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-step{padding:16px 24px;opacity:1}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-step.on{background-color:var(--hot)!important;border-color:var(--hot)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-step.on :is(*){color:var(--on-hot)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-bar{background-color:var(--line)!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-bar i{background-color:var(--red)!important}
-@media (min-width:821px) and (max-height:980px){html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-step{padding:14px 20px}}
-@media (min-width:821px) and (max-height:680px){html:is([data-look=woven],[data-look=amber],[data-look=aero]) body .season-step{padding:8px 18px}}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-name{z-index:2;padding:.3em .8em;border-radius:var(--field-r);background-color:var(--box)!important;letter-spacing:.06em}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-name.on{background-color:var(--hot)!important;color:var(--on-hot)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-step{padding:16px 24px;opacity:1}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-step.on{background-color:var(--hot)!important;border-color:var(--hot)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-step.on :is(*){color:var(--on-hot)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-bar{background-color:var(--line)!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-bar i{background-color:var(--red)!important}
+@media (min-width:821px) and (max-height:980px){html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-step{padding:14px 20px}}
+@media (min-width:821px) and (max-height:680px){html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body .season-step{padding:8px 18px}}
 
 /* ---------- Belt, header, footer, bar ---------- */
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .josta>i{background:url(../img/josta.svg) calc(var(--jx) * 1px) 0/auto 100% repeat-x!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .cta .josta-v{background:url(../img/josta-v.svg) 0 calc(var(--jy,0) * 1px)/100% auto repeat-y!important}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .site-header.is-scrolled{background:var(--ink)!important;border-bottom:1px solid var(--line)}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .menu-toggle span{background:var(--text)!important}
-@media (max-width:900px){html:is([data-look=woven],[data-look=amber],[data-look=aero]) .main-nav{background:var(--ink)!important}}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .constellation svg.links line{stroke:var(--line-2)}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) #avtp-bar{--avtp-ink:var(--box);--avtp-panel:var(--box);--avtp-card:var(--field);--avtp-text:var(--text);--avtp-muted:var(--muted);--avtp-gold:var(--gold);--avtp-red:var(--red);--avtp-line:var(--line);--avtp-line-2:var(--line-2);--avtp-fill:var(--line);--avtp-fill-2:var(--line-2);background:var(--box);border-bottom:1px solid var(--line);color-scheme:light}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) #avtp-bar :is(.avtp-brand,h2,h3),
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) #avtp-bar :is(a,button,b,strong):not(.avtp-btn--gold,.avtp-btn--gold *,.avtp-badge),
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) #avtp-bar .avs-hint{color:var(--text)}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) #avtp-bar .avtp-nav a.is-active{color:var(--red)}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) #avtp-bar .avtp-tip{background:var(--text);color:var(--box)}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) :is(.hero-logo .inf-run,.dial-trail){display:none}
-html:is([data-look=woven],[data-look=amber],[data-look=aero]) .dial .dial-dipper,html:is([data-look=woven],[data-look=amber],[data-look=aero]) .dial>svg>path{filter:none}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .josta>i{background:url(../img/josta.svg) calc(var(--jx) * 1px) 0/auto 100% repeat-x!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .cta .josta-v{background:url(../img/josta-v.svg) 0 calc(var(--jy,0) * 1px)/100% auto repeat-y!important}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .site-header.is-scrolled{background:var(--ink)!important;border-bottom:1px solid var(--line)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .menu-toggle span{background:var(--text)!important}
+@media (max-width:900px){html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .main-nav{background:var(--ink)!important}}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .constellation svg.links line{stroke:var(--line-2)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar{--avtp-ink:var(--box);--avtp-panel:var(--box);--avtp-card:var(--field);--avtp-text:var(--text);--avtp-muted:var(--muted);--avtp-gold:var(--gold);--avtp-red:var(--red);--avtp-line:var(--line);--avtp-line-2:var(--line-2);--avtp-fill:var(--line);--avtp-fill-2:var(--line-2);background:var(--box);border-bottom:1px solid var(--line);color-scheme:light}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar :is(.avtp-brand,h2,h3),
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar :is(a,button,b,strong):not(.avtp-btn--gold,.avtp-btn--gold *,.avtp-badge),
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar .avs-hint{color:var(--text)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar .avtp-nav a.is-active{color:var(--red)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar .avtp-tip{background:var(--text);color:var(--box)}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) :is(.hero-logo .inf-run,.dial-trail){display:none}
+html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .dial .dial-dipper,html:is([data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .dial>svg>path{filter:none}

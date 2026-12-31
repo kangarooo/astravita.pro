@@ -36,7 +36,17 @@ html[data-look=flowers] .for-flowers,html[data-look=woven] .for-woven,html[data-
 	.look-switch{left:8px;bottom:calc(8px + var(--avtp-bottom,0px))}
 	.look-switch button:is([data-look-to],[data-look-open]){min-width:44px;min-height:44px}
 	.look-switch button:not([aria-pressed=true]) span{display:none}
+	.look-switch:is(.is-open,.is-demo) .look-list{display:grid;grid-template-columns:repeat(4,1fr)}
 }
-/* six buttons in one row: no room for a name */
-@media (max-width:480px){.look-switch [data-look-to] span{display:none!important}}
+.look-list{flex-wrap:wrap;max-width:calc(100vw - 24px)}
+.look-switch:is(.is-open,.is-demo){border-radius:26px}
+/* open: ‹ name › above the row of all looks. The name has a fixed place, so the arrows never move */
+.look-step{display:none}
+.look-switch.is-open{flex-direction:column;padding:5px}
+.look-switch.is-open .look-step{display:grid;grid-template-columns:48px minmax(120px,1fr) 48px;align-items:center;text-align:center}
+.look-step b{font-size:1.05em;line-height:1.2}
+.look-switch .look-step button{display:block;min-height:44px;margin:0;padding:0 0 .12em;border:0;border-radius:999px;background:rgba(127,127,127,.28);color:inherit;font:700 1.7em/1 system-ui,sans-serif;cursor:pointer}
+.look-switch .look-step button:hover{background:rgba(127,127,127,.5)}
+.look-switch .look-list span{display:none}
+
 @media (prefers-reduced-motion:reduce){.look-demo{animation:none}}

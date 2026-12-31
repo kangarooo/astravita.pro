@@ -13,7 +13,8 @@
 	// the first-visit demo of the looks has ended), and only a device that stays slow gets a lighter level.
 	const LEVELS = ['full', 'light', 'still'];
 	const fx = () => doc.dataset.fx || 'full';
-	const calm = () => reduce || fx() === 'still';   // nothing moves by itself
+	const plainLook = () => doc.dataset.look === 'minimal' || doc.dataset.look === 'access';
+	const calm = () => reduce || fx() === 'still' || plainLook();   // nothing moves by itself
 	if (!reduce && !doc.dataset.fxFixed) {
 		const keep = l => { try { localStorage.setItem('astravita-fx2', JSON.stringify({ l, t: Date.now() })); } catch (e) { /* private mode */ } };
 		// Pictures a second that are too few. A battery saver holds a fast computer at 30: that is not slow.
@@ -330,7 +331,7 @@
 			if (ow && oh) for (const e of this.extra) { e.x *= this.w / ow; e.y *= this.h / oh; }
 			while (this.extra.length < m) this.extra.push(this.star(this.extra.length % 13 === 12));
 			this.goalExtra = m;
-			if (reduce) this.draw(0); else if (calm() && this.seen) this.wake();
+			if (reduce) this.draw(0); else if (this.seen && !document.hidden) { if (calm()) this.wake(); else this.start(); }
 		}
 		// Added stars: mostly tiny dim dust; one in thirteen is bright, with a flare
 		star(bright) {
@@ -393,6 +394,8 @@
 			ctx.clearRect(0, 0, w, h);
 			if (stars.length > this.goal) stars.pop();
 			if (this.extra.length > this.goalExtra) this.extra.pop();
+			if (document.documentElement.dataset.look === 'access') return;   // no scenery
+			if (document.documentElement.dataset.look === 'minimal') { this.drawMinimal(); return; }
 			if (document.documentElement.dataset.look === 'paper') { this.drawPaper(t); return; }
 			if (document.documentElement.dataset.look === 'flowers') { this.drawFlowers(t); return; }
 			if (document.documentElement.dataset.look === 'woven') { this.drawWoven(t); return; }
@@ -810,6 +813,24 @@
 			ctx.setLineDash([]);
 		}
 
+		/* Minimal look: an empty page; clicks leave dots joined by a thin line */
+		drawMinimal() {
+			const { ctx, mine } = this, now = performance.now(), TAU = Math.PI * 2;
+			ctx.lineWidth = 1; ctx.strokeStyle = ctx.fillStyle = '#111';
+			for (let i = 1; i < mine.length; i++) {
+				const a = mine[i - 1], b = mine[i], k = reduce ? 1 : Math.min(1, (now - b.t0) / 400);
+				ctx.globalAlpha = a.a; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke();
+			}
+			for (const m of mine) { ctx.globalAlpha = m.a; ctx.beginPath(); ctx.arc(m.x, m.y, 4, 0, TAU); ctx.fill(); }
+			ctx.strokeStyle = '#d3202f'; ctx.lineWidth = 1.5;
+			for (const hz of this.hearts) {
+				const n = hz.pts.length, upto = (reduce ? 1 : Math.min(1, (now - hz.t0) / 900)) * n;
+				ctx.globalAlpha = hz.a; ctx.beginPath();
+				for (let i = 0; i <= upto; i++) ctx.lineTo(...hz.pts[i % n]);
+				ctx.stroke();
+			}
+			ctx.globalAlpha = 1; this.bursts = []; this.warp = 0;
+		}
 		/* Frutiger Aero look, what stands still: bands of light, clouds, hills with grass, the lake. Painted once per size. */
 		aeroLand(top, k) {
 			const { w, h } = this, q = this.c.width / w, key = [w, h, top, q].join();
@@ -828,6 +849,18 @@
 					g.fillStyle = f; g.beginPath(); g.arc(x + dx * s, y + dy * s, r * s, 0, TAU); g.fill();
 				}
 			};
+			// aurora: soft curtains of green and blue light, as on the desktops of 2007
+			g.globalCompositeOperation = 'screen';
+			for (const [x0, y0, x1, y1, wd, col] of [[-0.05, 0.75, 1.05, 0.08, 0.34, '120,255,190'], [-0.05, 0.42, 1.05, 0.5, 0.24, '150,240,255'], [-0.05, 0.12, 1.05, 0.75, 0.16, '205,255,130']]) {
+				for (let j = 0; j < 7; j++) {   // thin sheets laid over each other
+					const o = top * wd * (j / 7), f = g.createLinearGradient(0, 0, w, 0);
+					f.addColorStop(0, `rgba(${col},0)`); f.addColorStop(0.45, `rgba(${col},.1)`); f.addColorStop(0.8, `rgba(${col},.05)`); f.addColorStop(1, `rgba(${col},0)`);
+					g.fillStyle = f; g.beginPath(); g.moveTo(w * x0, top * y0 + o);
+					g.bezierCurveTo(w * 0.35, top * (y0 - 0.55) + o, w * 0.6, top * (y1 + 0.6) + o * 0.6, w * x1, top * y1 + o);
+					g.lineTo(w * x1, top * (y1 + wd) + o * 0.3); g.bezierCurveTo(w * 0.6, top * (y1 + 0.6 + wd) + o, w * 0.35, top * (y0 - 0.55 + wd) + o, w * x0, top * (y0 + wd) + o); g.fill();
+				}
+			}
+			g.globalCompositeOperation = 'source-over';
 			cloud(w * 0.05, top * 0.3, 1.1 * k); cloud(w * 0.55, top * 0.16, 0.8 * k); cloud(w * 0.95, top * 0.52, 1.25 * k); cloud(w * 0.3, top * 0.66, 0.7 * k);
 			const lake = g.createLinearGradient(0, top + 40 * k, 0, h);
 			lake.addColorStop(0, '#93dcf5'); lake.addColorStop(0.45, '#c3ecfa'); lake.addColorStop(1, 'rgba(210,240,251,0)');
@@ -836,6 +869,16 @@
 				[-78, 34, 0.0042, 0.4, '#a6e3c4', '#74cba0'], [-44, 30, 0.0057, 2.1, '#a9e65c', '#5fbf3a'], [4, 24, 0.0036, 4.4, '#d3f884', '#7fce2c']
 			];
 			const at = this.aeroHill = (i, x) => top + (hills[i][0] + Math.sin(x * hills[i][2] + hills[i][3]) * hills[i][1] + Math.sin(x * hills[i][2] * 2.3 + i) * 7) * k;
+			// a clean glass city far away
+			[[0.135, 84, 24], [0.153, 128, 20], [0.169, 70, 26], [0.482, 96, 24], [0.5, 150, 20], [0.516, 112, 28], [0.845, 70, 22], [0.861, 122, 20], [0.877, 92, 26]].forEach(([fx0, H, W], i) => {
+				if (w < 700) { H *= 0.7; W *= 0.7; }
+				const x = w * fx0, y = top - 60 * k, f = g.createLinearGradient(x, 0, x + W * k, 0);
+				f.addColorStop(0, 'rgba(232,250,255,.95)'); f.addColorStop(0.45, 'rgba(126,200,236,.9)'); f.addColorStop(0.5, 'rgba(84,170,216,.9)'); f.addColorStop(1, 'rgba(176,228,248,.9)');
+				g.fillStyle = f; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - H * k + (i % 3) * 7 * k); g.quadraticCurveTo(x + W * k * 0.5, y - H * k - 12 * k, x + W * k, y - H * k + (i % 2) * 12 * k); g.lineTo(x + W * k, y); g.fill();
+				g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1; g.beginPath();
+				for (let yy = y - 12 * k; yy > y - H * k + 14 * k; yy -= 8 * k) { g.moveTo(x + 2, yy); g.lineTo(x + W * k - 2, yy); }
+				g.stroke();
+			});
 			hills.forEach(([, , , , lite, deep], i) => {
 				const f = g.createLinearGradient(0, top - 110 * k, 0, top + 80 * k);
 				f.addColorStop(0, lite); f.addColorStop(1, deep);
@@ -852,6 +895,12 @@
 				const y = at(2, x) + 2, n = (5 + (i * 7 % 9)) * k, lean = (i * 5 % 7 - 3) * k;
 				g.strokeStyle = i % 3 ? '#8ed53a' : '#5fae1c'; g.lineWidth = 1.8;
 				g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x, y - n * 0.6, x + lean, y - n); g.stroke();
+			}
+			for (let x = 23, i = 0; x < w; x += 61 + i * 13 % 47, i++) {   // dew
+				const y = at(2, x) + (12 + i * 17 % 34) * k, r = (3 + i % 3 * 1.6) * k, f = g.createRadialGradient(x, y + r * 0.5, 0, x, y, r);
+				f.addColorStop(0, 'rgba(255,255,255,.95)'); f.addColorStop(0.7, 'rgba(190,255,170,.5)'); f.addColorStop(1, 'rgba(40,110,20,.55)');
+				g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+				g.fillStyle = '#fff'; g.beginPath(); g.arc(x - r * 0.35, y - r * 0.4, r * 0.28, 0, TAU); g.fill();
 			}
 			g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; g.beginPath();   // the shore
 			for (let x = 0; x <= w + 12; x += 12) g.lineTo(x, top + (62 + Math.sin(x * 0.006) * 9) * k + 1);

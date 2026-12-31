@@ -7,9 +7,9 @@
  * It runs before plugins, the theme and translations are loaded, so it needs no WordPress functions
  * and nothing else from the theme: the theme may be the very thing being updated.
  *
- * Opened directly in a browser it is a preview: ?look=space, paper, flowers, woven, amber or aero.
+ * Opened directly in a browser it is a preview: ?look=space, paper, flowers, woven, amber, aero, minimal or access.
  *
- * Astra Vita maintenance drop-in, version 3
+ * Astra Vita maintenance drop-in, version 4
  */
 
 $av_live = defined( 'ABSPATH' );   // false: opened directly, as a preview
@@ -59,7 +59,7 @@ if ( $av_dir ) {
 <?php endif; ?>
 <script>
 // The look this visitor chose on the site
-(function(d){try{var l=(/[?&]look=(\w+)/.exec(location.search)||[])[1]||localStorage.getItem('astravita-look');if(['space','paper','flowers','woven','amber','aero'].indexOf(l)>-1)d.dataset.look=l}catch(e){}})(document.documentElement);
+(function(d){try{var l=(/[?&]look=(\w+)/.exec(location.search)||[])[1]||localStorage.getItem('astravita-look');if(['space','paper','flowers','woven','amber','aero','minimal','access'].indexOf(l)>-1)d.dataset.look=l}catch(e){}})(document.documentElement);
 </script>
 <style>
 <?php echo $av_fonts; // phpcs:ignore -- built above from fixed names and an escaped path ?>
@@ -70,6 +70,8 @@ if ( $av_dir ) {
 [data-look=woven]{--bg:#e4dfd3;--text:#2c211d;--muted:#5b4c44;--accent:#9c1427;--on-accent:#fff;--line:#9c1427;color-scheme:light}
 [data-look=amber]{--bg:#f7e6c4;--text:#3a1c08;--muted:#5c3718;--accent:#f2a127;--on-accent:#341703;--line:#b3650a;color-scheme:light}
 [data-look=aero]{--bg:#e2f6fd;--text:#0a2c45;--muted:#23465c;--accent:#a4e045;--on-accent:#10320a;--line:#0a5796;--display:"Frutiger","Segoe UI","Myriad Pro","Manrope",system-ui,sans-serif;--body:"Frutiger","Segoe UI","Myriad Pro","Manrope",system-ui,sans-serif;color-scheme:light}
+[data-look=minimal]{--bg:#fff;--text:#111;--muted:#555;--accent:#111;--on-accent:#fff;--line:#111;--display:"Manrope",system-ui,sans-serif;color-scheme:light}
+[data-look=access]{--bg:#fff;--text:#111;--muted:#2e2e2e;--accent:#0b3a94;--on-accent:#fff;--line:#2b2b2b;--display:system-ui,"Segoe UI",Arial,sans-serif;--body:system-ui,"Segoe UI",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
 [data-look=space] body{background:radial-gradient(60rem 40rem at 12% 8%,rgba(92,60,190,.34),transparent 70%),radial-gradient(60rem 42rem at 92% 88%,rgba(20,96,190,.4),transparent 70%),var(--bg)}
@@ -99,6 +101,11 @@ main{width:min(1080px,100%);padding:32px 24px;display:grid;grid-template-columns
 [data-look=flowers] .poppy{display:inline}
 html:not([data-look=space]) .sky{display:none}
 .amber,.aero{display:none}
+[data-look=minimal],[data-look=access]{--rod:#111;--rod-w:3;--dot:#111}
+:is([data-look=minimal],[data-look=access]) .sun .edge{stroke:none}
+:is([data-look=minimal],[data-look=access]) .ring{stroke:none}
+[data-look=minimal] button{border-radius:0}
+[data-look=access] body{font-size:1.25rem}[data-look=access] h1{font-weight:700}[data-look=access] button{border-radius:8px}[data-look=access] .turn{transition:none}
 [data-look=aero] .aero{display:inline}
 [data-look=aero]{--rod:#fff;--rod-w:8}
 [data-look=aero] .ring{stroke:none}

@@ -1,0 +1,32 @@
+/* "Minimal" look: white, one typeface, thin lines. The red star is the only colour. */
+html[data-look=minimal]{
+	--ink:#fff;--ink-2:#fff;--ink-3:#f2f2f2;
+	--line:#dcdcdc;--line-2:#111;
+	--text:#111;--muted:#555;
+	--red:#111;--carmine:#111;--gold:#111;--green:#111;--violet:#111;--sky:#111;--star:#d3202f;
+	--box:#fff;--box-r:0;--btn-r:0;--field:#fff;--field-r:0;--cta-r:0;--edge:#111;
+	--hot:#111;--hot-2:#444;--on-hot:#fff;
+	--font-display:"Manrope",system-ui,sans-serif;
+	color-scheme:light;
+}
+html[data-look=minimal] :is(.progress,.icon-orb,.glyph,.project .num,.principle .n,.footer-word,.hero-pro,.hero-kicker,.site-main .kicker,.season-bar,.badge::before){display:none!important}
+html[data-look=minimal] .hero--logo .hero-title{font-family:var(--font-display);font-weight:400;letter-spacing:.12em;padding-left:.12em}
+html[data-look=minimal] body :is(h1,h2,h3){font-weight:500;letter-spacing:-.015em}
+html[data-look=minimal] body :is(.card,.stat,.newsletter,.season-step,.hero-signup,.bp-panel,.bp-list>li,.cta){border-width:1px 0 0!important;border-color:var(--line)!important}
+html[data-look=minimal] body :is(.card,.stat){padding-left:0;padding-right:0}
+html[data-look=minimal] body .hero-signup.hero-signup{border:0!important}
+html[data-look=minimal] .hero-signup-title{font-family:var(--font-display)}
+html[data-look=minimal] .newsletter .btn.btn{text-decoration:none!important}
+html[data-look=minimal] body .badge{padding:0;border:0!important;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)!important}
+html[data-look=minimal] body .season-step{border-width:0 0 0 1px!important}
+html[data-look=minimal] body .season-step.on{background:none!important;border-color:var(--star)!important}
+html[data-look=minimal] body .season-step.on :is(*){color:var(--text)!important}
+html[data-look=minimal] body .season-name.on{background:none!important;color:var(--star)!important}
+/* a field is a line to write on */
+html[data-look=minimal] :is(main,.site-main) .hero-signup :is(input[type=text],input[type=email],input[type=password]):not(:where(.own-look *)){border-width:0 0 1px!important;padding-left:0}
+html[data-look=minimal] :is(main,.site-main) .btn--ghost:not(:where(.own-look *)){border-color:transparent!important;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+html[data-look=minimal] body :is(.entry-content,.bp-content,.hero-signup) a:not(.btn,.button,.avid-btn,.elementor-button,.wp-element-button){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+html[data-look=minimal] .look-switch{background:#fff;color:#111;border-color:#111}
+html[data-look=minimal] .look-switch button:is([data-look-to],[data-look-open]):hover{background:#f2f2f2}
+html[data-look=minimal] .look-switch button[data-look-to][aria-pressed=true]{background:#111;color:#fff}
+html[data-look=minimal] .look-switch button:focus-visible{outline-color:#111}

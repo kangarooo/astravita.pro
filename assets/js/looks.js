@@ -251,11 +251,23 @@
 		});
 	}
 
+	/* ---------- Plain looks: every star of the dippers is a dot ---------- */
+	function dots(on) {
+		document.querySelectorAll('.hero-logo .star-dot').forEach(x => x.remove());
+		if (!on) return;
+		document.querySelectorAll('.hero-logo .ds').forEach(d => {
+			const c = document.createElementNS(NS, 'circle');
+			c.setAttribute('r', '13'); c.setAttribute('class', 'star-dot');
+			d.appendChild(c);
+		});
+	}
+
 	/* ---------- Changing the look ---------- */
-	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8', woven: '#f5f2ea', amber: '#fff8e8', aero: '#f7fdff' };   // browser bar on phones
+	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8', woven: '#f5f2ea', amber: '#fff8e8', aero: '#f7fdff', minimal: '#ffffff', access: '#ffffff' };   // browser bar on phones
 	const box = document.querySelector('[data-look-switch]');
 	const picks = box ? [...box.querySelectorAll('[data-look-to]')] : [];
 	const opener = box && box.querySelector('[data-look-open]');
+	const nameOf = box && box.querySelector('[data-look-name]');
 	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	function dress() {   // what the current look adds to the page
@@ -265,15 +277,17 @@
 		woven(look === 'woven');
 		amber(look === 'amber');
 		aero(look === 'aero');
+		dots(look === 'minimal' || look === 'access');
 		const tc = document.querySelector('meta[name=theme-color]');
 		if (tc) tc.content = BAR[look] || BAR.space;
 		picks.forEach(b => {
 			const on = b.dataset.lookTo === look;
 			b.setAttribute('aria-pressed', String(on));
 			if (on && opener) opener.firstElementChild.textContent = b.querySelector('i').textContent;
+			if (on && nameOf) nameOf.textContent = b.title;
 		});
 	}
-	function wear(look, keep) {
+	function wear(look, keep, quick) {
 		if (keep) try { localStorage.setItem('astravita-look', look); } catch (e) { /* private mode */ }
 		if (look === root.dataset.look) return;
 		const change = () => {
@@ -282,7 +296,7 @@
 			dress();
 			window.dispatchEvent(new Event('resize'));   // the star canvases measure themselves again
 		};
-		if (still || (root.dataset.fx || 'full') !== 'full' || !document.startViewTransition || document.hidden) { change(); return; }
+		if (quick || still || (root.dataset.fx || 'full') !== 'full' || !document.startViewTransition || document.hidden) { change(); return; }
 		// the new look opens like a circle from its button
 		const from = picks.find(b => b.dataset.lookTo === look).getBoundingClientRect();
 		root.style.setProperty('--look-x', from.left + from.width / 2 + 'px');
@@ -332,7 +346,7 @@
 			if (i < turnOf.length && !still) {   // with reduced motion the page does not change by itself
 				wear(turnOf[i]);
 				text.textContent = picks.find(b => b.dataset.lookTo === turnOf[i]).title;
-				timer = setTimeout(next, 2400, i + 1);
+				timer = setTimeout(next, 2000, i + 1);
 			} else {
 				wear(home);
 				text.textContent = box.dataset.end;
@@ -344,9 +358,19 @@
 
 	picks.forEach(b => b.addEventListener('click', () => {
 		if (endDemo) endDemo(true);
-		wear(b.dataset.lookTo, true);
-		fold(false, true);
+		wear(b.dataset.lookTo, true);   // the list stays open for trying the next one; a click elsewhere or Esc closes it
 	}));
+	// one look back or on: these buttons keep their place, so the mouse can stay where it is
+	const step = by => {
+		const i = picks.findIndex(b => b.dataset.lookTo === root.dataset.look);
+		wear(picks[(i + by + picks.length) % picks.length].dataset.lookTo, true, true);   // at once, for quick stepping
+	};
+	if (box) {
+		box.querySelectorAll('[data-look-step]').forEach(b => b.addEventListener('click', () => step(+b.dataset.lookStep)));
+		document.addEventListener('keydown', e => {   // ← and → change the look while the list is open
+			if (box.classList.contains('is-open') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest('input,textarea,select,[contenteditable]') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); }
+		});
+	}
 	// one small button until it is asked for
 	function fold(open, focus) {
 		if (!opener) return;
@@ -356,8 +380,15 @@
 	}
 	if (opener) {
 		opener.addEventListener('click', () => fold(true, true));
-		document.addEventListener('click', e => { if (!box.contains(e.target)) fold(false); });
-		box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('is-open')) { e.stopPropagation(); fold(false, true); } });
+		document.addEventListener('click', e => {
+			if (box.contains(e.target)) return;
+			if (e.target === root && e.detail) {   // while a look opens like a circle the browser hides what was clicked
+				const hit = [...box.querySelectorAll('button')].find(b => { const r = b.getBoundingClientRect(); return r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+				if (hit) { hit.click(); return; }
+			}
+			fold(false);
+		});
+		document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('is-open')) { e.stopPropagation(); fold(false, true); } });
 		box.addEventListener('focusout', e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) fold(false); });
 	}
 	dress();
