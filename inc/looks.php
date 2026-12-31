@@ -1,12 +1,13 @@
 <?php
 /**
- * Looks: the visitor can switch between the space, paper sketch and flowers looks.
+ * Looks: the visitor can switch between the space, paper sketch, flowers, woven belt and amber sea looks.
  *
  * The look is an attribute on <html> (data-look), set by a tiny script in the
  * head before anything is painted. The choice is kept in the visitor's browser,
  * so cached pages work for everyone.
  *
- * To add another look: add it here and style it under html[data-look="name"].
+ * To add another look: add it here and style it under html[data-look="name"]
+ * (light looks can build on assets/css/skin.css).
  *
  * @package astravita
  */
@@ -21,6 +22,8 @@ function astravita_looks() {
 		'space'   => __( 'Space', 'astravita' ),
 		'paper'   => __( 'Paper sketch', 'astravita' ),
 		'flowers' => __( 'Flowers', 'astravita' ),
+		'woven'   => __( 'Woven belt', 'astravita' ),
+		'amber'   => __( 'Amber sea', 'astravita' ),
 	);
 }
 
@@ -66,9 +69,11 @@ function astravita_look_head() {
 		wp_json_encode( array_keys( astravita_looks() ) ),
 		$choice ? 'true' : 'false'
 	);
-	// Quality level (assets/css/fx.css): what this device managed last time, or a careful start on a
-	// small one. After a week it gets another try one level up. ?fx=full|light|still|auto overrides.
-	$js .= '(function(d,n){var all=["full","light","still"],l="full";try{var q=(/[?&]fx=(\\w+)/.exec(location.search)||[])[1],s=JSON.parse(localStorage.getItem("astravita-fx")||"null");if(all.indexOf(q)>-1){l=q;d.dataset.fxFixed="1"}else if(s&&q!=="auto"&&all.indexOf(s.l)>-1){l=s.l;if(Date.now()-s.t>6048e5){l=all[Math.max(0,all.indexOf(l)-1)];localStorage.removeItem("astravita-fx")}}else if(n.hardwareConcurrency<3||n.deviceMemory<3||(n.connection&&n.connection.saveData))l="light"}catch(e){}d.dataset.fx=l})(document.documentElement,navigator);';
+	// Quality level (assets/css/fx.css). The main page always opens with all effects and is measured only after
+	// its presentation (assets/js/main.js). Other pages start with what this device managed there, for a day.
+	// ?fx=full, light or still in the address is the visitor's own choice and is kept; ?fx=auto ends it.
+	$opening = is_front_page() || in_array( $GLOBALS['pagenow'] ?? '', array( 'wp-login.php', 'wp-signup.php', 'wp-activate.php' ), true );
+	$js     .= '(function(d,n,opening){var all=["full","light","still"],l="full",k="astravita-fx2";try{var q=(/[?&]fx=(\\w+)/.exec(location.search)||[])[1];localStorage.removeItem("astravita-fx");if(q==="auto")localStorage.removeItem(k);else if(all.indexOf(q)>-1)localStorage.setItem(k,JSON.stringify({l:q,mine:1}));var s=JSON.parse(localStorage.getItem(k)||"null");if(s&&all.indexOf(s.l)>-1&&(s.mine||(!opening&&Date.now()-s.t<864e5))){l=s.l;if(s.mine)d.dataset.fxFixed="1"}else if(n.connection&&n.connection.saveData)l="light"}catch(e){}d.dataset.fx=l;if(opening)d.dataset.fxOpening="1"})(document.documentElement,navigator,' . ( $opening ? 'true' : 'false' ) . ');';
 	if ( $choice && astravita_look_demo_on() ) {
 		// First visit: assets/js/looks.js shows all looks. The search menu of the AstraVita bar also
 		// presents itself on a first visit, so its start is held until the demo calls astravitaLooksDone().
@@ -97,7 +102,10 @@ function astravita_look_assets() {
 	wp_enqueue_style( 'astravita-looks', $uri . '/assets/css/looks.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-flowers', $uri . '/assets/css/flowers.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-paper', $uri . '/assets/css/paper.css', array( 'astravita' ), ASTRAVITA_VERSION );
-	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-skin', $uri . '/assets/css/skin.css', array( 'astravita' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-woven', $uri . '/assets/css/woven.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-amber', $uri . '/assets/css/amber.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers', 'astravita-woven', 'astravita-amber' ), ASTRAVITA_VERSION );
 	wp_enqueue_script( 'astravita-looks', $uri . '/assets/js/looks.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
@@ -114,6 +122,8 @@ function astravita_look_switch() {
 		'space'   => '✦',
 		'paper'   => '✎',
 		'flowers' => '✿',
+		'woven'   => '✚',
+		'amber'   => '≈',
 	);
 	?>
 <div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Look of the site', 'astravita' ); ?>" data-look-switch

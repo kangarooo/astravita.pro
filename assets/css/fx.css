@@ -18,6 +18,10 @@ html[data-look=space]:is([data-fx=light],[data-fx=still]) .site-header.is-scroll
 html:is([data-fx=light],[data-fx=still]) .reveal-blur{filter:none}
 html:is([data-fx=light],[data-fx=still]) :is(.dial .dial-dipper,.dial>svg>path){filter:none}
 
+/* the logo keeps still under the mouse (it still spins on hover); the title and the sky go on moving */
+html:is([data-fx=light],[data-fx=still]) .hero-logo{transform:none!important}
+html:is([data-fx=light],[data-fx=still]) .hero-logo .lg-l{translate:none!important}
+
 /* the logo draws itself in about two seconds instead of five */
 html[data-fx=light] .lg-l--halo{animation:haloIn .8s var(--ease) forwards}
 html[data-fx=light] .lg-l--rays{animation:fadeIn .6s ease 1.5s forwards}

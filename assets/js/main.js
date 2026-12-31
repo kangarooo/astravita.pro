@@ -9,50 +9,38 @@
 	const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
 	/* ---------- Quality: full, light or still (assets/css/fx.css) ---------- */
-	// The head script sets the first level. Here the real frame rate is watched, and when this device
-	// cannot show everything smoothly the site steps down one level and remembers it.
+	// Everything is shown first. Measuring starts when the presentation is over (the logo has drawn itself and
+	// the first-visit demo of the looks has ended), and only a device that stays slow gets a lighter level.
 	const LEVELS = ['full', 'light', 'still'];
 	const fx = () => doc.dataset.fx || 'full';
 	const calm = () => reduce || fx() === 'still';   // nothing moves by itself
-	const keepFx = l => { try { localStorage.setItem('astravita-fx', JSON.stringify({ l, t: Date.now() })); } catch (e) { /* private mode */ } };
-	const setFx = l => {
-		doc.dataset.fx = l;
-		keepFx(l);
-		window.dispatchEvent(new Event('astravita:fx'));
-	};
 	if (!reduce && !doc.dataset.fxFixed) {
-		const down = () => setFx(LEVELS[LEVELS.indexOf(fx()) + 1]);
-		let from = 0, frames = 0, slow = 0, until = performance.now() + 15000, before = 0, on = false;
+		const keep = l => { try { localStorage.setItem('astravita-fx2', JSON.stringify({ l, t: Date.now() })); } catch (e) { /* private mode */ } };
+		// Pictures a second that are too few. A battery saver holds a fast computer at 30: that is not slow.
+		const LOW = { full: 24, light: 14 }, SECONDS = 5;
+		let from = 0, frames = 0, slow = 0, good = 0, before = 0;
+		const start = t => { from = t; frames = 0; };
 		const watch = t => {
-			if (document.hidden || fx() === 'still') { on = false; return; }
-			if (t - before > 2500) { from = t; frames = 0; slow = 0; }   // the tab was away
-			before = t;
-			frames++;
-			if (t - from >= 1000) {
-				const fps = (frames - 1) * 1000 / (t - from), light = fx() === 'light';
-				from = t; frames = 1;
-				slow = fps < (light ? 24 : 42) ? slow + (fps < (light ? 12 : 20) ? 2 : 1) : 0;   // two slow seconds in a row, or one very slow
-				if (slow > 1) { down(); slow = 0; until = t + 8000; }
-			}
-			if (t > until) { on = false; return; }
+			if (fx() === 'still') return;
 			requestAnimationFrame(watch);
+			// not a fair moment: the tab was away, or the look is just changing
+			const busy = t - before > 1500 || document.querySelector('.look-switch.is-demo') || doc.classList.contains('look-turn');
+			before = t;
+			if (busy) { start(t); slow = 0; return; }
+			frames++;
+			if (t - from < 1000) return;
+			const fps = frames * 1000 / (t - from);
+			start(t);
+			if (fps >= LOW[fx()]) { slow = 0; if (++good === 5) keep(fx()); return; }   // it copes: remember that
+			good = 0;
+			if (++slow < SECONDS) return;
+			slow = 0;
+			doc.dataset.fx = LEVELS[LEVELS.indexOf(fx()) + 1];
+			keep(fx());
+			window.dispatchEvent(new Event('astravita:fx'));
 		};
-		const look = ms => { until = performance.now() + ms; if (!on) { on = true; before = -1e4; requestAnimationFrame(watch); } };
-		look(15000);
-		setInterval(() => { if (!document.hidden && fx() !== 'still') look(3200); }, 20000);   // now and then, later too
-		// No graphics card in use: the processor would draw everything, so start lighter at once
-		let known = null;
-		try { known = localStorage.getItem('astravita-fx'); } catch (e) { /* private mode */ }
-		if (!known && fx() === 'full') {
-			const gl = strict => document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: strict });
-			const test = () => {
-				let good = gl(true), poor = good ? null : gl(false);
-				if (poor && fx() === 'full') down(); else if (good) keepFx(fx());
-				const ext = (good || poor) && (good || poor).getExtension('WEBGL_lose_context');
-				if (ext) ext.loseContext();
-			};
-			window.requestIdleCallback ? requestIdleCallback(test, { timeout: 1500 }) : setTimeout(test, 600);
-		}
+		const begin = () => setTimeout(() => requestAnimationFrame(t => { before = t; start(t); watch(t); }), doc.dataset.fxOpening ? 10000 : 3000);
+		if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
 	}
 
 	/* ---------- Header: hide on scroll down, progress bar ---------- */
@@ -165,6 +153,37 @@
 		return (blooms[key] = c);
 	};
 	const KINDS = ['daisy', 'cornflower', 'poppy'];
+
+	/* Woven look: the morning star in cross-stitch, sewn once per thread colour */
+	const STAR8 = 'M-66 -196L0 -131L66 -196V-66H196L131 0L196 66H66V196L0 131L-66 196V66H-196L-131 0L-196 -66H-66Z';
+	const sewnStars = {};
+	const sewnStar = (dark, lite) => {
+		if (sewnStars[lite]) return sewnStars[lite];
+		const S = 132, n = 11, u = S / n, c = document.createElement('canvas'), g = c.getContext('2d'), p = new Path2D(STAR8);
+		c.width = c.height = S; g.lineWidth = u * 0.3; g.lineCap = 'round';
+		for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+			const x = (i + 0.5) * u, y = (j + 0.5) * u, a = u * 0.33;
+			if (!g.isPointInPath(p, (i - 5) * 38, (j - 5) * 38)) continue;
+			g.strokeStyle = dark; g.beginPath(); g.moveTo(x - a, y + a); g.lineTo(x + a, y - a); g.stroke();
+			g.strokeStyle = lite; g.beginPath(); g.moveTo(x - a, y - a); g.lineTo(x + a, y + a); g.stroke();
+		}
+		return (sewnStars[lite] = c);
+	};
+	const THREADS = [['#7c0e1d', '#b01a30'], ['#223766', '#3c5a9c'], ['#8a4c0a', '#c67a1c']];
+
+	/* Amber look: polished pebbles of amber */
+	const pebbles = [];
+	const pebble = i => {
+		if (pebbles[i]) return pebbles[i];
+		const S = 112, c = document.createElement('canvas'), g = c.getContext('2d'), r = [40, 33, 37][i];
+		c.width = c.height = S; g.translate(S / 2, S / 2);
+		const path = () => { g.beginPath(); for (let a = 0; a <= 40; a++) { const q = a / 40 * Math.PI * 2, d = r * (1 + 0.13 * Math.sin(q * 2 + i) + 0.07 * Math.sin(q * 3 + i * 2)); g.lineTo(Math.cos(q) * d * 1.12, Math.sin(q) * d * 0.88); } g.closePath(); };
+		const f = g.createRadialGradient(-r * 0.2, -r * 0.2, 2, 0, 0, r * 1.25);
+		f.addColorStop(0, ['#ffd268', '#ffe28e', '#f39a22'][i]); f.addColorStop(0.6, ['#e58a12', '#efa52c', '#b9560a'][i]); f.addColorStop(0.9, '#9c4504'); f.addColorStop(1, '#ffc04e');
+		path(); g.fillStyle = f; g.fill(); g.strokeStyle = '#7f3a03'; g.lineWidth = 2; g.stroke();
+		g.fillStyle = 'rgba(255,250,220,.85)'; g.beginPath(); g.ellipse(-r * 0.36, -r * 0.4, r * 0.32, r * 0.13, -0.5, 0, Math.PI * 2); g.fill();
+		return (pebbles[i] = c);
+	};
 
 	class Sky {
 		constructor(canvas) {
@@ -309,6 +328,8 @@
 			ctx.clearRect(0, 0, w, h);
 			if (document.documentElement.dataset.look === 'paper') { this.drawPaper(t); return; }
 			if (document.documentElement.dataset.look === 'flowers') { this.drawFlowers(t); return; }
+			if (document.documentElement.dataset.look === 'woven') { this.drawWoven(t); return; }
+			if (document.documentElement.dataset.look === 'amber') { this.drawAmber(t); return; }
 			this.drawExtra(t);
 			const px = mouse.x > -999 ? (mouse.x / w - 0.5) : 0;
 			const py = mouse.y > -999 ? (mouse.y / h - 0.5) : 0;
@@ -613,6 +634,171 @@
 				for (let i = -4; i <= 4; i++) { ctx.moveTo(0, 0); ctx.lineTo(Math.sin(i * 0.32) * R, -Math.cos(i * 0.32) * R); }
 				ctx.stroke();
 				ctx.fillStyle = '#6b4a26'; ctx.beginPath(); ctx.ellipse(0, R * 1.7, 1.8, 4, 0, 0, Math.PI * 2); ctx.fill();
+				ctx.restore();
+			}
+		}
+
+		/* Woven look: rows of embroidery that take colour near the pointer; clicks sew stars, comets are needles */
+		drawWoven(t) {
+			const { ctx, w, h, mouse, mine } = this, now = performance.now(), red = THREADS[0];
+			const pen = (col, wd, dash) => { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.setLineDash(dash || []); };
+			ctx.lineCap = 'round';
+			const gap = w < 700 ? 104 : 148, plain = sewnStar('#c3b9a6', '#cfc6b5');
+			for (let j = 0, y = gap * 0.6; y < h; y += gap * 0.62, j++) for (let i = 0, x = (j % 2 ? 0 : gap / 2); x < w + 30; x += gap, i++) {
+				const near = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 230);
+				const turn = Math.max(0, Math.sin(t * 0.0006 + i * 2.4 + j * 5.1) - 0.86) * 5;   // one here and there by itself
+				const dye = Math.min(1, near * 1.5 + (calm() ? 0 : turn));
+				ctx.globalAlpha = 0.75; ctx.drawImage(plain, x - 17, y - 17, 34, 34);
+				if (dye > 0.02) { ctx.globalAlpha = dye; const c = THREADS[(i + j) % 3]; ctx.drawImage(sewnStar(c[0], c[1]), x - 17, y - 17, 34, 34); }
+			}
+			ctx.globalAlpha = 1;
+			this.warp = this.warp > 0.01 ? this.warp * 0.965 : 0;
+			// the visitor's stars, joined by a running stitch
+			for (let i = 1; i < mine.length; i++) {
+				const a = mine[i - 1], b = mine[i], k = reduce ? 1 : Math.min(1, (now - b.t0) / 500);
+				pen(red[1], 2.6, [9, 7]);
+				ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke();
+			}
+			const needle = (x, y, ang, L) => {
+				ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.setLineDash([]);
+				ctx.fillStyle = '#6d7480'; ctx.beginPath(); ctx.moveTo(L, 0); ctx.lineTo(0, 2.4); ctx.lineTo(-L * 0.12, 0); ctx.lineTo(0, -2.4); ctx.fill();
+				ctx.fillStyle = '#eef1f5'; ctx.fillRect(1, -0.8, L * 0.16, 1.6);
+				ctx.restore();
+			};
+			const last = mine[mine.length - 1];
+			if (last && mouse.x > -999 && !reduce) {   // the thread is still in the needle
+				const dx = mouse.x - last.x, dy = mouse.y - last.y, sag = Math.max(0, 90 - Math.hypot(dx, dy) * 0.12);
+				pen(red[1], 1.8);
+				ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.quadraticCurveTo(last.x + dx / 2, last.y + dy / 2 + sag, mouse.x, mouse.y); ctx.stroke();
+				needle(mouse.x, mouse.y, Math.atan2(dy - sag, dx), 34);
+			}
+			mine.forEach((m, i) => {   // sewn row by row
+				const c = THREADS[i % 3], k = reduce ? 1 : Math.min(1, Math.ceil((now - m.t0) / 600 * 11) / 11), R = 33;
+				if (k > 0) ctx.drawImage(sewnStar(c[0], c[1]), 0, 0, 132, 132 * k, m.x - R, m.y - R, R * 2, R * 2 * k);
+			});
+			// hearts: filled with stitches from the top down. Every stitch is drawn once, on a canvas of its own
+			for (const hz of this.hearts) {
+				if (!hz.cloth) {
+					const p = new Path2D('M' + hz.pts.map(q => q.join(' ')).join('L') + 'Z'), xs = hz.pts.map(q => q[0]), ys = hz.pts.map(q => q[1]);
+					const x0 = Math.min(...xs), y0 = Math.min(...ys), x1 = Math.max(...xs), y1 = Math.max(...ys), u = Math.max(8, (x1 - x0) / 13);
+					Object.assign(hz, { u, x0, y0, W: x1 - x0 + u * 2, H: y1 - y0 + u * 2, cells: [], sewn: 0, cloth: document.createElement('canvas') });
+					hz.cloth.width = hz.W * 2; hz.cloth.height = hz.H * 2;
+					hz.g = hz.cloth.getContext('2d');
+					for (let y = y0; y <= y1; y += u) for (let x = x0; x <= x1; x += u) if (hz.g.isPointInPath(p, x, y)) hz.cells.push([x - x0 + u, y - y0 + u]);
+					hz.g.scale(2, 2); hz.g.lineCap = 'round'; hz.g.lineWidth = u * 0.3;
+				}
+				const upto = Math.min(hz.cells.length, reduce ? 1e4 : Math.ceil((now - hz.t0) / 1400 * hz.cells.length)), a = hz.u * 0.33;
+				if (upto > hz.sewn) {
+					const some = hz.cells.slice(hz.sewn, upto);
+					hz.sewn = upto;
+					[-1, 1].forEach((s, i) => { hz.g.strokeStyle = red[i]; hz.g.beginPath(); for (const [x, y] of some) { hz.g.moveTo(x - a, y - a * s); hz.g.lineTo(x + a, y + a * s); } hz.g.stroke(); });
+				}
+				ctx.drawImage(hz.cloth, hz.x0 - hz.u, hz.y0 - hz.u, hz.W, hz.H);
+			}
+			this.bursts = this.bursts.filter(b => now - b.t0 < 600);
+			for (const b of this.bursts) {   // cut ends of thread
+				const k = (now - b.t0) / 600;
+				ctx.globalAlpha = 1 - k; pen(red[1], 2);
+				ctx.beginPath();
+				for (let i = 0; i < 8; i++) { const a = i * 0.785, r = 40 + k * 22; ctx.moveTo(b.x + Math.cos(a) * r, b.y + Math.sin(a) * r); ctx.lineTo(b.x + Math.cos(a + 0.1) * (r + 10), b.y + Math.sin(a + 0.1) * (r + 10)); }
+				ctx.stroke();
+			}
+			ctx.globalAlpha = 1;
+			// needles sewing across the cloth in place of comets
+			if (!calm()) {
+				this.comingComets(t);
+				for (const c of this.comets) {
+					if (!c.slow) { c.slow = true; c.dur *= c.great ? 1 : 3; }
+					const k = (t - c.t0) / c.dur;
+					if (k < 0) continue;
+					const go = Math.min(1, k * 1.3), x = c.x + (c.tx - c.x) * go, y = c.y + (c.ty - c.y) * go, c2 = THREADS[c.great ? 0 : 1];
+					ctx.globalAlpha = Math.min(1, (1 - k) * 4) * 0.85;
+					pen(c2[1], c.great ? 3 : 2, [10, 8]);
+					ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(x, y); ctx.stroke();
+					if (go < 1) needle(x, y, c.ang, c.great ? 46 : 30);
+				}
+				ctx.globalAlpha = 1;
+			}
+			ctx.setLineDash([]);
+		}
+
+		/* Amber look: the sea at sunset with waves running up the sand; clicks drop amber, comets are gulls */
+		drawAmber(t) {
+			const { ctx, w, h, mine } = this, now = performance.now(), TAU = Math.PI * 2;
+			const top = Math.round(Math.min(h * 0.5, innerHeight * 0.66)), sea = Math.min(150, h * 0.2);
+			if (this.hz !== top) { this.hz = top; this.c.parentElement.style.setProperty('--hz', top + 'px'); }
+			const T = calm() ? 9000 : t;   // a calm sea stands still
+			const edge = (y0, amp, len, speed, ph) => x => y0 + Math.sin(x / len + T * speed + ph) * amp + Math.sin(x / (len * 0.43) - T * speed * 0.7 + ph * 2) * amp * 0.45;
+			const line = f => { for (let x = 0; x <= w + 20; x += 20) ctx.lineTo(x, f(x)); };
+			ctx.lineJoin = ctx.lineCap = 'round';
+			// the wave that runs up the beach and slides back; now and then a big one
+			const s = (Math.sin(T * 0.00055) + 1) / 2, big = Math.max(0, Math.sin(T * 0.00021)) ** 4;
+			const reach = sea + 26 + s * 46 + big * s * Math.min(190, h * 0.16) + this.warp * 60;
+			const wash = edge(top + reach, 9, 130, 0.0006, 1);
+			ctx.fillStyle = 'rgba(150,104,48,.2)';   // wet sand
+			ctx.beginPath(); ctx.moveTo(0, top + sea); line(x => Math.max(wash(x) + 8, top + sea + 60 + Math.sin(x / 170) * 10)); ctx.lineTo(w + 20, top + sea); ctx.fill();
+			const back = ctx.createLinearGradient(0, top, 0, top + reach + 12);
+			back.addColorStop(0, '#e9c583'); back.addColorStop(0.12, '#86c4b8'); back.addColorStop(0.55, '#8fd0c4'); back.addColorStop(1, 'rgba(206,238,226,.72)');
+			ctx.fillStyle = back;
+			ctx.beginPath(); ctx.moveTo(0, top); ctx.lineTo(w + 20, top); ctx.lineTo(w + 20, wash(w + 20)); for (let x = Math.ceil(w / 20) * 20; x >= -20; x -= 20) ctx.lineTo(x, wash(x)); ctx.fill();
+			ctx.strokeStyle = '#fffdf4'; ctx.lineWidth = 5; ctx.beginPath(); line(wash); ctx.stroke();
+			ctx.strokeStyle = 'rgba(255,253,244,.6)'; ctx.lineWidth = 2; ctx.setLineDash([26, 14, 8, 18]); ctx.beginPath(); line(x => wash(x) - 13 + Math.sin(x / 40) * 3); ctx.stroke(); ctx.setLineDash([]);
+			for (let i = 0; i < 4; i++) {   // rollers
+				const y = top + sea * (0.16 + i * 0.24), f = edge(y, 2 + i * 2, 60 + i * 34, 0.0009 - i * 0.0001, i * 2);
+				ctx.fillStyle = `rgba(34,122,122,${0.1 + i * 0.03})`;
+				ctx.beginPath(); ctx.moveTo(0, y + 14 + i * 6); line(f); ctx.lineTo(w + 20, y + 14 + i * 6); ctx.fill();
+				ctx.strokeStyle = `rgba(255,253,240,${0.35 + i * 0.12})`; ctx.lineWidth = 1 + i * 0.6; ctx.setLineDash([60 + i * 30, 50]); ctx.lineDashOffset = -T * 0.012 * (i + 1);
+				ctx.beginPath(); line(f); ctx.stroke(); ctx.setLineDash([]);
+			}
+			// the sun's road on the water
+			ctx.fillStyle = '#fff6c9';
+			for (let i = 0; i < 30; i++) {
+				const k = i / 30, y = top + 3 + k * sea * 0.95, wd = 10 + k * 34;
+				ctx.globalAlpha = Math.max(0, 0.35 + Math.sin(T * 0.002 + i * 2.3) * 0.5) * (1 - k * 0.5);
+				ctx.fillRect(w * (innerWidth > 900 ? 0.92 : 0.78) + Math.sin(i * 7.7) * (18 + k * 46) - wd / 2, y, wd, 2 + k * 1.5);
+			}
+			ctx.globalAlpha = 1;
+			// a small boat on the horizon
+			const bx = ((T * 0.006 + w * 0.2) % (w + 160)) - 80;
+			ctx.save(); ctx.translate(bx, top + 5); ctx.rotate(Math.sin(T * 0.001) * 0.04);
+			ctx.fillStyle = '#7a3a12'; ctx.beginPath(); ctx.moveTo(-17, -4); ctx.lineTo(19, -4); ctx.lineTo(12, 5); ctx.lineTo(-11, 5); ctx.fill();
+			ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.moveTo(1, -42); ctx.lineTo(1, -7); ctx.lineTo(20, -7); ctx.fill();
+			ctx.fillStyle = '#9c1427'; ctx.beginPath(); ctx.moveTo(-2, -34); ctx.lineTo(-2, -7); ctx.lineTo(-15, -7); ctx.fill();
+			ctx.restore();
+			this.warp = this.warp > 0.01 ? this.warp * 0.965 : 0;
+			// the visitor's amber on a string of beads
+			const bead = (x, y, r) => ctx.drawImage(pebble(1), x - r, y - r, r * 2, r * 2);
+			for (let i = 1; i < mine.length; i++) {
+				const a = mine[i - 1], b = mine[i], d = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(2, Math.round(d / 17)), sag = Math.min(46, d * 0.14);
+				const upto = reduce ? n : Math.min(n, (now - b.t0) / 600 * n);
+				for (let j = 1; j < upto; j++) { const k = j / n; bead(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k + Math.sin(k * Math.PI) * sag, j % 3 ? 7 : 11); }
+			}
+			mine.forEach((m, i) => {   // falls the last bit and lands
+				const k = reduce ? 1 : Math.min(1, (now - m.t0) / 420), R = 34;
+				ctx.save(); ctx.globalAlpha = Math.min(1, k * 3); ctx.translate(m.x, m.y - (1 - k * k) * 46); ctx.rotate(i * 1.3 + (1 - k)); ctx.drawImage(pebble(i % 3), -R, -R, R * 2, R * 2); ctx.restore();
+			});
+			for (const hz of this.hearts) {   // a heart of beads
+				const n = hz.pts.length * 2, upto = reduce ? n : Math.min(n, (now - hz.t0) / 1400 * n);
+				for (let i = 0; i < upto; i++) { const a = hz.pts[(i >> 1) % hz.pts.length], b = hz.pts[((i >> 1) + 1) % hz.pts.length], k = i % 2 / 2; bead(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, i % 2 ? 11 : 16); }
+			}
+			this.bursts = this.bursts.filter(b => now - b.t0 < 1100);
+			for (const b of this.bursts) for (let i = 0; i < 3; i++) {   // rings on water
+				const k = (now - b.t0 - 300 - i * 130) / 700;
+				if (k <= 0 || k >= 1) continue;
+				ctx.strokeStyle = `rgba(255,253,244,${0.9 * (1 - k)})`; ctx.lineWidth = 2.5;
+				ctx.beginPath(); ctx.ellipse(b.x, b.y + 16, 24 + k * 52, 8 + k * 18, 0, 0, TAU); ctx.stroke();
+			}
+			// gulls in place of comets
+			if (calm()) return;
+			this.comingComets(t);
+			for (const c of this.comets) {
+				if (!c.slow) { c.slow = true; c.dur *= c.great ? 1.5 : 7; c.y = rnd(0.05, 0.5) * top; c.ty = rnd(0.05, 0.6) * top; c.x = c.tx > c.x ? -40 : w + 40; c.tx = c.x < 0 ? w + 60 : -60; }
+				const k = (t - c.t0) / c.dur;
+				if (k < 0) continue;
+				const R = c.great ? 26 : 9 + c.wd * 4, flap = Math.sin(t * (c.great ? 0.005 : 0.008) + c.len) * 0.5 + 0.35;
+				ctx.save(); ctx.translate(c.x + (c.tx - c.x) * k, c.y + (c.ty - c.y) * k + Math.sin(t * 0.001 + c.len) * 12);
+				ctx.strokeStyle = '#5b3a24'; ctx.lineWidth = c.great ? 3.2 : 2;
+				ctx.beginPath(); ctx.moveTo(-R, -R * flap * 0.6); ctx.quadraticCurveTo(-R * 0.45, -R * flap, 0, 0); ctx.quadraticCurveTo(R * 0.45, -R * flap, R, -R * flap * 0.6); ctx.stroke();
 				ctx.restore();
 			}
 		}
@@ -968,14 +1154,33 @@
 	}
 
 	/* ---------- Hero depth: layers follow the mouse, or the phone's tilt ---------- */
-	// Sets --mx / --my (-1..1) on the hero; CSS moves each layer by a different amount.
+	// Each layer moves by its own number of pixels. Written on the layers themselves: a CSS variable on the
+	// hero would make the browser go through every part of the logo on every frame.
 	if (heroL && !reduce) {
-		let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-		const tick = () => {
-			x += (tx - x) * 0.07; y += (ty - y) * 0.07;
-			heroL.style.setProperty('--mx', x.toFixed(4));
-			heroL.style.setProperty('--my', y.toFixed(4));
-			raf = Math.abs(tx - x) > 0.0005 || Math.abs(ty - y) > 0.0005 ? requestAnimationFrame(tick) : 0;
+		const layers = [
+			['.hero-space', -34, -22],
+			['.hero--logo canvas.sky', -14, -9],
+			['.hero-beam', -6, 0],
+			['.hero-logo', 16, 10],
+			['.lg-l--halo', -6, -4],
+			['.lg-l--rays', -12, -8],
+			['.lg-l--inf', 4, 3],
+			['.lg-l--dippers', 16, 11],
+			['.lg-l--star', 26, 18],
+			['.lg-l--flare', 30, 20],
+			['.hero--logo .hero-title,.hero--logo .hero-pro,.hero--logo .hero-kicker', 8, 5]
+		].flatMap(([q, dx, dy]) => $$(q).map(el => [el, dx, dy]));
+		const tilt = $('.hero-logo', heroL);
+		let tx = 0, ty = 0, x = 0, y = 0, raf = 0, before = 0;
+		const tick = now => {
+			const k = 1 - Math.pow(0.93, Math.min(6, before ? (now - before) / 16.7 : 1));   // as quick on a slow device
+			before = now;
+			x += (tx - x) * k; y += (ty - y) * k;
+			const end = Math.abs(tx - x) < 0.004 && Math.abs(ty - y) < 0.004;
+			for (const [el, dx, dy] of layers) el.style.translate = `${(x * dx).toFixed(1)}px ${(y * dy).toFixed(1)}px`;
+			if (tilt) tilt.style.transform = `perspective(900px) rotateX(${(y * -13).toFixed(2)}deg) rotateY(${(x * 17).toFixed(2)}deg)`;
+			raf = end ? 0 : requestAnimationFrame(tick);
+			if (end) before = 0;
 		};
 		const clamp = v => Math.max(-1, Math.min(1, v));
 		const aim = (a, b) => {

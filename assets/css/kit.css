@@ -43,3 +43,26 @@ html[data-look=flowers]{
 	--av-band:none;--av-band-room:0px
 }
 html[data-look=flowers] .page-hero canvas.sky{opacity:.42!important} /* the flowers do not cover the title */
+
+/* Woven belt: a linen patch. */
+html[data-look=woven]{
+	--av-accent:#9c1427;--av-on-accent:#fff;--av-picked:#9c1427;
+	--av-ink:#2c211d;--av-dim:#5b4c44;--av-line:#3c2c2445;--av-edge:#3c2c2499;--av-soft:#3c2c2412;
+	--av-field:#fbf9f4;--av-ring:#1b4fd1;--av-corner:2px;
+	--av-sheet:#f5f2ea;--av-sheet-corner:3px;--av-sheet-shadow:0 24px 60px -30px #3c2c2499;
+	--av-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%239c1427' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M7 8c8 7 17 16 26 25M33 6C25 15 16 25 6 34'/%3E%3C/svg%3E");--av-mark-place:-7px -8px -6px -5px;--av-mark-ring:#2c211d;
+	--av-band:none;--av-band-room:0px
+}
+
+/* Amber sea: a pale pebble. */
+html[data-look=amber]{
+	--av-accent:#f2a127;--av-on-accent:#341703;--av-picked:#8f3a00;
+	--av-ink:#3a1c08;--av-dim:#6b4322;--av-line:#5c2e0845;--av-edge:#5c2e0899;--av-soft:#5c2e0812;
+	--av-field:#fffdf6;--av-ring:#1b4fd1;--av-corner:14px 12px 16px 11px;
+	--av-sheet:#fff8e8;--av-sheet-corner:30px 22px 34px 24px;--av-sheet-shadow:0 24px 60px -30px #5c2e0899;
+	--av-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%238f3a00' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M7 8c8 7 17 16 26 25M33 6C25 15 16 25 6 34'/%3E%3C/svg%3E");--av-mark-place:-7px -8px -6px -5px;--av-mark-ring:#3a1c08;
+	--av-band:none;--av-band-room:0px
+}
+
+/* Main button of the Projects plugin: the light looks clear plugin colours, this one keeps them */
+html:is([data-look=flowers],[data-look=woven],[data-look=amber]) body main .avpr .avpr-btn--main.avpr-btn--main{background-color:var(--av-accent)!important;border-color:var(--av-accent)!important;color:var(--av-on-accent)!important}

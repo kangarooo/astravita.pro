@@ -1,5 +1,5 @@
 /* Look switch, the first-visit demo of all looks, the drawn boxes of the paper look
-   and the poppy of the flowers look. No dependencies. */
+   the poppy of the flowers look, the cross-stitch of the woven look and the piece of amber. No dependencies. */
 (() => {
 	'use strict';
 	const root = document.documentElement;
@@ -150,8 +150,87 @@
 		document.querySelectorAll('.dial-dipper circle').forEach(c => daisy(c.parentNode, +c.getAttribute('cx'), +c.getAttribute('cy'), 24));
 	}
 
+	/* ---------- Woven look: the logo and the dial in cross-stitch ---------- */
+	const THREAD = { red: ['#7c0e1d', '#b01a30'], blue: ['#223766', '#3c5a9c'], ochre: ['#8a4c0a', '#c67a1c'], white: ['#c9bfae', '#fffdf6'] };
+	// Turns a shape into stitches on a grid: its line, or (fill) everything inside it
+	function sewn(shape, step, colour, fill, hole) {
+		const cells = new Map(), put = (x, y) => { const i = Math.round(x / step), j = Math.round(y / step); cells.set(i + ',' + j, [i * step, j * step]); };
+		if (fill) {
+			const b = shape.getBBox(), pt = shape.ownerSVGElement.createSVGPoint();
+			// counted from the middle, so both halves are the same
+			const nx = Math.floor(b.width / step / 2), ny = Math.floor(b.height / step / 2), mx = b.x + b.width / 2, my = b.y + b.height / 2;
+			for (let j = -ny; j <= ny; j++) for (let i = -nx; i <= nx; i++) {
+				pt.x = mx + i * step; pt.y = my + j * step;
+				if (shape.isPointInFill(pt) && !(hole && hole.isPointInFill(pt))) cells.set(i + ',' + j, [pt.x, pt.y]);
+			}
+		} else {
+			const len = shape.getTotalLength();
+			for (let l = 0; l <= len; l += step / 2) { const p = shape.getPointAtLength(l); put(p.x, p.y); }
+		}
+		const g = stitches([...cells.values()], step, colour);
+		if (fill) {   // closely sewn: nothing shows between the stitches
+			const under = document.createElementNS(NS, 'path');
+			under.setAttribute('d', shape.getAttribute('d'));
+			under.setAttribute('style', `fill:${THREAD[colour][0]}`);
+			under.setAttribute('class', 'under');
+			g.prepend(under);
+		}
+		return g;
+	}
+	function stitches(cells, step, colour) {
+		const g = document.createElementNS(NS, 'g'), a = step * 0.36, parts = Math.min(40, Math.ceil(cells.length / 5));
+		g.setAttribute('class', 'xst');
+		let out = '';
+		for (let n = 0; n < parts; n++) {   // sewn a few stitches at a time
+			const some = cells.slice(Math.floor(n * cells.length / parts), Math.floor((n + 1) * cells.length / parts));
+			const leg = (s, col) => `<path stroke="${col}" stroke-width="${(step * 0.3).toFixed(1)}" d="${some.map(([x, y]) => `M${(x - a).toFixed(1)} ${(y - a * s).toFixed(1)}L${(x + a).toFixed(1)} ${(y + a * s).toFixed(1)}`).join('')}"/>`;
+			out += `<g style="--n:${n}">${leg(-1, THREAD[colour][0])}${leg(1, THREAD[colour][1])}</g>`;
+		}
+		g.innerHTML = out;
+		return g;
+	}
+	const KNOT = s => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].map(([x, y]) => [x * s, y * s]);
+	function woven(on) {
+		document.querySelectorAll('.xst').forEach(x => x.remove());
+		if (!on) return;
+		document.querySelectorAll('.hero-logo').forEach(l => {
+			const inf = l.querySelector('.inf-a'), sf = l.querySelector('.sf'), sc = l.querySelector('.sc');
+			if (inf) inf.parentNode.append(sewn(inf, 17, 'blue'));
+			l.querySelectorAll('.dipper').forEach(d => d.insertBefore(sewn(d.querySelector('path'), 17, 'ochre'), d.querySelector('.dstars')));
+			l.querySelectorAll('.ds').forEach(d => d.append(stitches(KNOT(15), 15, 'red')));
+			if (sf) sf.parentNode.append(sewn(sf, 16.4, 'red', true, sc), sewn(sc, 16.4, 'white', true));
+		});
+		document.querySelectorAll('.dial').forEach(l => {
+			const dip = l.querySelector('.dial-dipper'), sf = l.querySelector('.sf'), sc = l.querySelector('.sc');
+			dip.append(sewn(dip.querySelector('path'), 12, 'ochre'));
+			dip.querySelectorAll('circle').forEach(c => {
+				const k = stitches(KNOT(10), 10, 'red');
+				k.setAttribute('transform', `translate(${c.getAttribute('cx')} ${c.getAttribute('cy')})`);
+				dip.append(k);
+			});
+			sf.parentNode.append(sewn(sf, 10.6, 'red', true, sc), sewn(sc, 10.6, 'white', true));
+		});
+	}
+
+	/* ---------- Amber look: the logo inside a piece of amber ---------- */
+	const PEBBLE = 'M-640 -30C-668 -262 -470 -452 -214 -498C40 -546 334 -512 508 -366C672 -230 700 6 612 214C520 430 268 520 10 516C-250 520 -474 474 -572 296C-620 210 -630 90 -640 -30Z';
+	function amberPiece(id) {
+		const t = document.createElement('template');
+		t.innerHTML = `<svg class="amber-piece" viewBox="-640 -520 1280 1040" aria-hidden="true"><defs><radialGradient id="${id}" cx=".44" cy=".4" r=".68"><stop offset="0" stop-color="#f8b43a"/><stop offset=".42" stop-color="#dd8110"/><stop offset=".78" stop-color="#a94e05"/><stop offset=".94" stop-color="#c9690b"/><stop offset="1" stop-color="#ffc557"/></radialGradient></defs>`
+			+ `<ellipse cx="10" cy="520" rx="470" ry="34" fill="#7a3a08" opacity=".22"/><path d="${PEBBLE}" fill="url(#${id})" stroke="#8c4004" stroke-width="5"/>`
+			+ `<path d="M-560 -120C-540 -300 -380 -424 -150 -452C-300 -380 -440 -290 -560 -120Z" fill="#fff3c4" opacity=".75"/><path d="M560 200C480 380 300 452 90 462C290 416 440 330 560 200Z" fill="#ffd983" opacity=".6"/>`
+			+ `<g fill="none" stroke="#ffe7a6" stroke-width="4" opacity=".55">${[[-420, 250, 15], [-385, 288, 8], [-455, 205, 6], [360, -330, 13], [398, -300, 7], [130, 420, 9], [-60, -430, 8], [505, 60, 8]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}<path d="M-300 392C-230 372 -190 400 -120 380M430 -190C470 -160 480 -120 520 -100"/></g></svg>`;
+		return t.content.firstChild;
+	}
+	function amber(on) {
+		document.querySelectorAll('.amber-piece').forEach(x => x.remove());
+		if (!on) return;
+		document.querySelectorAll('.hero-logo').forEach((h, i) => h.prepend(amberPiece('avAmber' + i)));
+		document.querySelectorAll('.dial').forEach((h, i) => h.prepend(amberPiece('avAmberD' + i)));
+	}
+
 	/* ---------- Changing the look ---------- */
-	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8' };   // browser bar on phones
+	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8', woven: '#f5f2ea', amber: '#fff8e8' };   // browser bar on phones
 	const box = document.querySelector('[data-look-switch]');
 	const picks = box ? [...box.querySelectorAll('[data-look-to]')] : [];
 	const opener = box && box.querySelector('[data-look-open]');
@@ -161,6 +240,8 @@
 		const look = root.dataset.look;
 		if (marked.size || look === 'paper') paper(look === 'paper');
 		flowers(look === 'flowers');
+		woven(look === 'woven');
+		amber(look === 'amber');
 		const tc = document.querySelector('meta[name=theme-color]');
 		if (tc) tc.content = BAR[look] || BAR.space;
 		picks.forEach(b => {
@@ -227,7 +308,7 @@
 			if (i < turnOf.length && !still) {   // with reduced motion the page does not change by itself
 				wear(turnOf[i]);
 				text.textContent = picks.find(b => b.dataset.lookTo === turnOf[i]).title;
-				timer = setTimeout(next, 3400, i + 1);
+				timer = setTimeout(next, 2700, i + 1);
 			} else {
 				wear(home);
 				text.textContent = box.dataset.end;

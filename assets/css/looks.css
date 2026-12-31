@@ -29,11 +29,12 @@
 /* no half-changed colours in the picture of the new look */
 .look-turn *,.look-turn *::before,.look-turn *::after{transition:none!important}
 
-.for-flowers,html[data-look=flowers] .for-stars{display:none}
-html[data-look=flowers] .for-flowers{display:inline}
+.for-flowers,.for-woven,.for-amber,html:is([data-look=flowers],[data-look=woven],[data-look=amber]) .for-stars{display:none}
+html[data-look=flowers] .for-flowers,html[data-look=woven] .for-woven,html[data-look=amber] .for-amber{display:inline}
 
 @media (max-width:700px){
 	.look-switch{left:8px;bottom:8px}
 	.look-switch button:is([data-look-to],[data-look-open]){min-width:44px;min-height:44px}
+	.look-switch button:not([aria-pressed=true]) span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.look-demo{animation:none}}

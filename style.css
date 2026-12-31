@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.26.0
+Version: 1.27.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -516,19 +516,9 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .hero--logo canvas.rain{opacity:.28}
 
 /* layered logo: continuous motion runs on whole layers (compositor), not inside the SVG */
-.hero-logo{--lw:min(720px,98vw,62vh);position:relative;width:var(--lw);aspect-ratio:1280/1040;margin:0 auto 18px;transform:perspective(900px) rotateX(calc(var(--my) * -13deg)) rotateY(calc(var(--mx) * 17deg));translate:calc(var(--mx) * 16px) calc(var(--my) * 10px)}
+.hero-logo{--lw:min(720px,98vw,62vh);position:relative;width:var(--lw);aspect-ratio:1280/1040;margin:0 auto 18px;transform:perspective(900px) rotateX(0deg) rotateY(0deg)}
 /* depth: far layers move against the pointer, near layers with it */
-.hero--logo{--mx:0;--my:0}
-.hero-space{translate:calc(var(--mx) * -34px) calc(var(--my) * -22px)}
-.hero--logo canvas.sky{translate:calc(var(--mx) * -14px) calc(var(--my) * -9px)}
-.hero-beam{translate:calc(var(--mx) * -6px) 0}
-.lg-l--halo{translate:calc(var(--mx) * -6px) calc(var(--my) * -4px)}
-.lg-l--rays{translate:calc(var(--mx) * -12px) calc(var(--my) * -8px)}
-.lg-l--inf{translate:calc(var(--mx) * 4px) calc(var(--my) * 3px)}
-.lg-l--dippers{translate:calc(var(--mx) * 16px) calc(var(--my) * 11px)}
-.lg-l--star{translate:calc(var(--mx) * 26px) calc(var(--my) * 18px)}
-.lg-l--flare{translate:calc(var(--mx) * 30px) calc(var(--my) * 20px)}
-.hero--logo .hero-title,.hero--logo .hero-pro,.hero--logo .hero-kicker{translate:calc(var(--mx) * 8px) calc(var(--my) * 5px)}
+/* the layers are moved by main.js (Hero depth) */
 .lg-l{position:absolute;inset:0;pointer-events:none}
 .lg-l svg{display:block;width:100%;height:100%;overflow:visible}
 .lg-l--halo{inset:14% 26%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,240,224,.95),rgba(255,106,90,.5) 16%,rgba(90,140,255,.14) 45%,transparent 100%);opacity:0;transform:scale(.3);animation:haloIn 1.6s var(--ease) .1s forwards,halo 5s ease-in-out 4.8s infinite;will-change:transform,opacity}
