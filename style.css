@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.23.0
+Version: 1.24.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -68,6 +68,7 @@ p{margin:0 0 1.1em}
 .trail li+li::before{content:"›";opacity:.6}
 .trail a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.3em}
 .trail a:hover{text-decoration-color:currentColor}
+.trail li:nth-child(n+4).trail-now{display:none} /* long paths: the title right below says it */
 .trail-now span{overflow:hidden;max-width:38ch;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
 @media(max-width:640px){.trail-now{display:none!important}}
 html[data-look=paper] .trail a{color:var(--red)}
@@ -297,13 +298,20 @@ section[id]{scroll-margin-top:60px}
 @media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
 
 /* ---------- Inner pages ---------- */
-.page-hero{position:relative;padding:clamp(150px,20vw,230px) 0 clamp(50px,7vw,80px);overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+/* Compact: the page itself starts on the first screen. Width: Customize → Astra Vita. */
+body:has(.page-hero){--wrap:var(--page-wrap,1600px)}
+body.single-post :is(.page-hero,.entry,.site-main>.wrap){--wrap:820px} /* articles stay readable */
+.page-hero{position:relative;padding:clamp(100px,9vw,124px) 0 54px;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
 .page-hero canvas.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .page-hero .aurora{opacity:.45}
-.page-hero h1{font-size:clamp(2.4rem,6vw,5rem);max-width:16ch}
-.page-hero .meta{color:var(--muted);font-size:.9rem}
-.entry{padding:clamp(50px,7vw,90px) 0}
+.page-hero h1{margin:.1em 0 .2em!important;font-size:clamp(1.75rem,3.2vw,2.9rem);max-width:30ch;overflow-wrap:break-word;text-wrap:balance}
+.page-hero .meta{margin:0;color:var(--muted);font-size:.9rem}
+.entry{padding:clamp(24px,3vw,44px) 0 clamp(40px,5vw,72px)}
 .entry-content{max-width:760px;margin-inline:auto}
+body:has(.page-hero) .entry-content{max-width:none}
+body.page:has(.page-hero) .entry-content :is(p,blockquote),body.page:has(.page-hero) .entry-content > :is(ul,ol,h2,h3,h4,pre){max-width:75ch}
+body.page:has(.page-hero) .entry-content > :not(.alignwide,.alignfull){margin-inline:0!important} /* everything starts under the title */
+body.page:has(.page-hero) .entry-content > .alignwide{--aw:100%}
 .entry-content > *{margin-block:0 1.3em}
 .entry-content > .alignwide{--aw:min(1100px,calc(100vw - var(--gutter)*2));width:var(--aw);max-width:none;margin-inline:calc((100% - var(--aw))/2)}
 .entry-content > .alignfull{width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw)}
@@ -337,7 +345,7 @@ section[id]{scroll-margin-top:60px}
 .page-numbers.current{background:var(--red);border-color:var(--red)}
 .search-form{display:flex;gap:10px;max-width:520px}
 .search-form input[type=search]{flex:1;padding:.9em 1.2em;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:#fff;font:inherit}
-.comments-area{max-width:760px;margin:0 auto 80px}
+.comments-area{max-width:820px;margin:0 auto 80px}
 .comment-list{list-style:none;padding:0}
 .comment-body{padding:20px 0;border-top:1px solid var(--line)}
 .error-404{min-height:80vh;display:grid;place-items:center;text-align:center}
@@ -678,7 +686,7 @@ html:has(.has-network-bar){scroll-padding-top:80px}
 .has-network-bar .progress{top:64px}
 .has-network-bar.admin-bar .progress{top:96px}
 .has-network-bar .hero{min-height:calc(100svh - 64px);padding-top:56px}
-.has-network-bar .page-hero{padding-top:clamp(86px,14vw,166px)}
+.has-network-bar .page-hero{padding-top:clamp(12px,1.6vw,26px)}
 @media (max-width:782px){.has-network-bar.admin-bar .progress{top:110px}}
 
 /* Caps Lock warning on the login page: WordPress's own login styles are not loaded, so it was always shown, at full size. */

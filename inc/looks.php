@@ -93,6 +93,7 @@ add_action( 'login_head', 'astravita_look_head', 0 );
  */
 function astravita_look_assets() {
 	$uri = get_template_directory_uri();
+	wp_enqueue_style( 'astravita-kit', $uri . '/assets/css/kit.css', array( 'astravita' ), ASTRAVITA_VERSION ); // The design that plugins use.
 	wp_enqueue_style( 'astravita-looks', $uri . '/assets/css/looks.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-flowers', $uri . '/assets/css/flowers.css', array( 'astravita' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-paper', $uri . '/assets/css/paper.css', array( 'astravita' ), ASTRAVITA_VERSION );
@@ -103,7 +104,7 @@ add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
 add_action( 'login_enqueue_scripts', 'astravita_look_assets', 30 );
 
 /**
- * The switch, in the bottom corner of every page: one button for each look.
+ * The switch, in the bottom corner of every page: one small button that opens the list of looks.
  */
 function astravita_look_switch() {
 	if ( ! astravita_look_switch_on() || ( 'login_footer' === current_action() && ! astravita_is_login() ) ) {
@@ -119,9 +120,12 @@ function astravita_look_switch() {
 	data-title="<?php esc_attr_e( 'Change the look here', 'astravita' ); ?>"
 	data-end="<?php esc_attr_e( 'Pick the one you like, any time.', 'astravita' ); ?>"
 	data-skip="<?php esc_attr_e( 'Skip', 'astravita' ); ?>">
+	<button type="button" data-look-open aria-expanded="false" aria-controls="look-list" aria-label="<?php esc_attr_e( 'Change the look', 'astravita' ); ?>" title="<?php esc_attr_e( 'Change the look', 'astravita' ); ?>"><i aria-hidden="true">✦</i></button>
+	<div class="look-list" id="look-list">
 	<?php foreach ( astravita_looks() as $astravita_key => $astravita_name ) : ?>
 	<button type="button" data-look-to="<?php echo esc_attr( $astravita_key ); ?>" title="<?php echo esc_attr( $astravita_name ); ?>"><i aria-hidden="true"><?php echo esc_html( $astravita_icons[ $astravita_key ] ?? '●' ); ?></i><span><?php echo esc_html( $astravita_name ); ?></span></button>
 	<?php endforeach; ?>
+	</div>
 </div>
 	<?php
 }

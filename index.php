@@ -18,7 +18,7 @@ if ( is_search() ) {
 	$astravita_title = __( 'Latest news', 'astravita' );
 }
 
-get_template_part( 'template-parts/page-hero', null, array( 'title' => $astravita_title, 'kicker' => get_bloginfo( 'name' ) ) );
+get_template_part( 'template-parts/page-hero', null, array( 'title' => $astravita_title, 'trail' => astravita_trail() ) );
 ?>
 <div class="wrap">
 	<?php if ( have_posts() ) : ?>

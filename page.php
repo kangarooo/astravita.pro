@@ -19,7 +19,7 @@ while ( have_posts() ) :
 	$astravita_elementor = class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->documents->get( get_the_ID() ) && \Elementor\Plugin::$instance->documents->get( get_the_ID() )->is_built_with_elementor();
 
 	if ( ! $astravita_elementor ) {
-		get_template_part( 'template-parts/page-hero', null, array( 'title' => get_the_title(), 'kicker' => get_bloginfo( 'name' ) ) );
+		get_template_part( 'template-parts/page-hero', null, array( 'title' => astravita_screen_title( get_the_ID() ), 'trail' => astravita_trail( get_the_ID() ) ) );
 	}
 	?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class( $astravita_elementor ? '' : 'entry' ); ?>>

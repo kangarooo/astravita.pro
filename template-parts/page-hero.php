@@ -23,7 +23,7 @@ $astravita_args = wp_parse_args( $args ?? array(), array( 'title' => '', 'kicker
 		<?php elseif ( $astravita_args['kicker'] ) : ?>
 			<span class="kicker reveal"><?php echo esc_html( $astravita_args['kicker'] ); ?></span>
 		<?php endif; ?>
-		<h1 class="reveal" style="--d:.08s;margin-top:.4em"><?php echo wp_kses_post( $astravita_args['title'] ); ?></h1>
+		<h1 class="reveal" style="--d:.08s"><?php echo wp_kses_post( $astravita_args['title'] ); ?></h1>
 		<?php if ( $astravita_args['meta'] ) : ?>
 			<p class="meta reveal" style="--d:.16s"><?php echo wp_kses_post( $astravita_args['meta'] ); ?></p>
 		<?php endif; ?>

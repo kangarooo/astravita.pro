@@ -13,7 +13,7 @@
 	const TEXT = 'h1,h2,h3,h4,h5,p,blockquote,figure,table,.kicker,.brand,.main-nav a,.hero-logo,.footer-grid>div,.elementor-widget-image,.bp-navs a';
 	// a box that already holds these: text inside gets no second box
 	const HOLDERS = '.card,.stat,.cta,.newsletter,.season-step,.principle,.hero-signup,.bp-panel,.bp-shortcut,.bp-list>li,.activity-update-form,#item-header,.bp-feedback,.comment-body,.footer-grid>div,blockquote,figure,table';
-	const SKIP = '.screen-reader-text,.screen-reader-text *,.love-note,.wp-hide-pw,.look-switch,[aria-hidden=true] p';
+	const SKIP = '.page-hero .meta,.screen-reader-text,.screen-reader-text *,.love-note,.wp-hide-pw,.look-switch,[aria-hidden=true] p';
 	const HOT = '.btn:not(.btn--ghost),.elementor-button,.avid-primary,[type=submit],.button-primary';
 
 	const marked = new Set();
@@ -154,6 +154,7 @@
 	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8' };   // browser bar on phones
 	const box = document.querySelector('[data-look-switch]');
 	const picks = box ? [...box.querySelectorAll('[data-look-to]')] : [];
+	const opener = box && box.querySelector('[data-look-open]');
 	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	function dress() {   // what the current look adds to the page
@@ -162,7 +163,11 @@
 		flowers(look === 'flowers');
 		const tc = document.querySelector('meta[name=theme-color]');
 		if (tc) tc.content = BAR[look] || BAR.space;
-		picks.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lookTo === look)));
+		picks.forEach(b => {
+			const on = b.dataset.lookTo === look;
+			b.setAttribute('aria-pressed', String(on));
+			if (on && opener) opener.firstElementChild.textContent = b.querySelector('i').textContent;
+		});
 	}
 	function wear(look, keep) {
 		if (keep) try { localStorage.setItem('astravita-look', look); } catch (e) { /* private mode */ }
@@ -235,7 +240,21 @@
 	picks.forEach(b => b.addEventListener('click', () => {
 		if (endDemo) endDemo(true);
 		wear(b.dataset.lookTo, true);
+		fold(false, true);
 	}));
+	// one small button until it is asked for
+	function fold(open, focus) {
+		if (!opener) return;
+		box.classList.toggle('is-open', open);
+		opener.setAttribute('aria-expanded', String(open));
+		if (focus) (open ? picks.find(b => b.getAttribute('aria-pressed') === 'true') || picks[0] : opener).focus({ preventScroll: true });
+	}
+	if (opener) {
+		opener.addEventListener('click', () => fold(true, true));
+		document.addEventListener('click', e => { if (!box.contains(e.target)) fold(false); });
+		box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('is-open')) { e.stopPropagation(); fold(false, true); } });
+		box.addEventListener('focusout', e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) fold(false); });
+	}
 	dress();
 
 	if (root.dataset.lookDemo) {

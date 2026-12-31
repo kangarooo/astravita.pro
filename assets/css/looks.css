@@ -1,12 +1,15 @@
 /* Look switch (all looks), the first-visit demo and the change between looks. Script: assets/js/looks.js */
 
-.look-switch{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;gap:2px;padding:4px;border:1px solid rgba(232,185,98,.5);border-radius:999px;background:rgba(6,10,28,.9);color:#f4f1ea;font:600 .85rem/1.2 "Manrope",system-ui,sans-serif}
-.look-switch button[data-look-to]{display:flex;align-items:center;justify-content:center;gap:.45em;min-width:40px;min-height:40px;margin:0;padding:0 .6em;border:0;border-radius:999px;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none;cursor:pointer;transition:background-color .2s}
-.look-switch button[data-look-to]:hover{background:rgba(255,255,255,.12)}
+.look-switch{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;gap:2px;padding:2px;border:1px solid rgba(232,185,98,.5);border-radius:999px;background:rgba(6,10,28,.9);color:#f4f1ea;font:600 .85rem/1.2 "Manrope",system-ui,sans-serif}
+.look-switch button:is([data-look-to],[data-look-open]){display:flex;align-items:center;justify-content:center;gap:.45em;min-width:40px;min-height:40px;margin:0;padding:0 .6em;border:0;border-radius:999px;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none;cursor:pointer;transition:background-color .2s}
+.look-switch button:is([data-look-to],[data-look-open]):hover{background:rgba(255,255,255,.12)}
 .look-switch button[data-look-to][aria-pressed=true]{background:#e8b962;color:#1a1204}
 .look-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .look-switch i{font-style:normal;font-size:1.15em;line-height:1}
-.look-switch button:not([aria-pressed=true]) span{display:none}
+.look-list{display:none;gap:2px}
+.look-switch:is(.is-open,.is-demo) .look-list{display:flex}
+.look-switch:is(.is-open,.is-demo) [data-look-open]{display:none!important}
+.look-switch.is-demo button:not([aria-pressed=true]) span{display:none}
 .nav-open .look-switch{display:none}
 @media print{.look-switch{display:none}}
 
@@ -30,7 +33,7 @@
 html[data-look=flowers] .for-flowers{display:inline}
 
 @media (max-width:700px){
-	.look-switch{left:10px;bottom:10px}
-	.look-switch button[data-look-to]{min-width:44px;min-height:44px}
+	.look-switch{left:8px;bottom:8px}
+	.look-switch button:is([data-look-to],[data-look-open]){min-width:44px;min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){.look-demo{animation:none}}
