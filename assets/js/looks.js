@@ -9,7 +9,7 @@
 	/* ---------- Paper look: a drawn, skewed box around every element ---------- */
 	const AREAS = ['main', '.site-main', '.site-header', '.site-footer'];
 	// boxes with paper inside / boxes around plain text
-	const FILLED = '.btn,.card,.sky-hint,.stat,.cta,.newsletter,.season-step,.principle,.badge,.hero-signup,.bp-panel,.bp-shortcut,.bp-list>li,.activity-update-form,#item-header,.bp-feedback,.page-numbers,.comment-body,.avid-btn,.elementor-button,.button,button,textarea,select,input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])';
+	const FILLED = '.sketch,.btn,.card,.sky-hint,.stat,.cta,.newsletter,.season-step,.principle,.badge,.hero-signup,.bp-panel,.bp-shortcut,.bp-list>li,.activity-update-form,#item-header,.bp-feedback,.page-numbers,.comment-body,.avid-btn,.elementor-button,.button,button,textarea,select,input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])';
 	const TEXT = 'h1,h2,h3,h4,h5,p,blockquote,figure,table,.kicker,.brand,.main-nav a,.hero-logo,.footer-grid>div,.elementor-widget-image,.bp-navs a';
 	// a box that already holds these: text inside gets no second box
 	const HOLDERS = '.card,.stat,.cta,.newsletter,.season-step,.principle,.hero-signup,.bp-panel,.bp-shortcut,.bp-list>li,.activity-update-form,#item-header,.bp-feedback,.comment-body,.footer-grid>div,blockquote,figure,table';
@@ -24,6 +24,7 @@
 
 	function wants(el) {
 		if (marked.has(el) || el.matches(SKIP)) return;
+		if (el.closest('.own-look') && !el.matches('.sketch')) return;   // a plugin with its own surfaces
 		if (el.tagName === 'P' && el.querySelector('input,button,select,textarea,.btn,.button,.avid-btn')) return;   // the field has its own box
 		if (!el.matches(FILLED) && el.parentElement.closest(HOLDERS)) return;
 		const cs = getComputedStyle(el);

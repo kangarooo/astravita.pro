@@ -24,9 +24,9 @@ html[data-look=paper] body{
 html[data-look=paper] body::before{display:none}
 
 /* everything becomes pen on paper */
-html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*),
-html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*)::before,
-html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*)::after{
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *)),
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *))::before,
+html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *))::after{
 	color:var(--text)!important;background-color:transparent!important;background-image:none!important;
 	box-shadow:none!important;text-shadow:none!important;border-color:transparent!important;
 	backdrop-filter:none!important;-webkit-text-stroke:0!important;
@@ -34,6 +34,9 @@ html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*)::
 html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) :where(*:not(.dashicons,[class*=eicon],[class*=fa-])){font-family:var(--font-body)!important}
 html[data-look=paper] :is(main,.site-main,.site-header,.site-footer,.hero,.page-hero){background:none!important}
 html[data-look=paper] :is(h1,h2,h3,h4,h5){font-weight:400;letter-spacing:0;line-height:1.15}
+
+/* Plugins with class "own-look" bring their own surfaces, made of the colour variables above.
+   Inside them only an element with class "sketch" gets a drawn box. */
 
 /* ---------- The drawn boxes ---------- */
 html[data-look=paper] body [data-sk][data-sk]{
@@ -87,7 +90,7 @@ html[data-look=paper] .josta{box-shadow:none}
 html[data-look=paper] .josta>i{background:url(../img/josta.svg) calc(var(--jx) * 1px) 0/auto 100% repeat-x!important}
 html[data-look=paper] .cta .josta-v{background:url(../img/josta-v.svg) 0 calc(var(--jy,0) * 1px)/100% auto repeat-y!important}
 html[data-look=paper] .footer-word{color:rgba(43,58,120,.75)!important;letter-spacing:.05em;line-height:1}
-html[data-look=paper] :is(.entry-content,.bp-content,.hero-signup) a:not([data-sk]){text-decoration:underline wavy 1px var(--red);text-underline-offset:.25em}
+html[data-look=paper] :is(.entry-content,.bp-content,.hero-signup) a:not([data-sk],:where(.own-look *)){text-decoration:underline wavy 1px var(--red);text-underline-offset:.25em}
 html[data-look=paper] :is(input,textarea,select)[data-sk]{color:var(--text)!important;padding:.75em 1em!important}
 html[data-look=paper] :is(main,.site-main,.site-header,.site-footer) ::placeholder{color:#6a759c!important;opacity:1}
 html[data-look=paper] :is(input[type=checkbox],input[type=radio]){accent-color:var(--red)}
@@ -143,3 +146,5 @@ html[data-look=paper] .season-step:not(.on){opacity:1}
 	html[data-look=paper] .season-name{font-size:.9rem;letter-spacing:.02em;padding:.1em .45em}
 	html[data-look=paper] .season-name.on{transform:scale(1.1) rotate(-4deg)}
 }
+
+html[data-look=paper] body .own-look .sketch[data-sk][data-sk]{background-color:transparent!important}

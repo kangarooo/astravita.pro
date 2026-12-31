@@ -13,9 +13,9 @@ html[data-look=flowers]{
 html[data-look=flowers] body{color:var(--text)!important;background:linear-gradient(180deg,#d8edf8 0,#eaf5ea 100vh) no-repeat #eaf5ea!important}
 html[data-look=flowers] body::before{display:none}
 
-html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*),
-html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*)::before,
-html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*)::after{
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *)),
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *))::before,
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :where(*:not(.own-look,.own-look *))::after{
 	color:var(--text)!important;background-color:transparent!important;background-image:none!important;
 	box-shadow:none!important;text-shadow:none!important;border-color:var(--line)!important;
 	backdrop-filter:none!important;-webkit-text-stroke:0!important;
@@ -36,13 +36,13 @@ html[data-look=flowers] .stat{padding:24px 26px}
 html[data-look=flowers] .sky-hint{border-radius:22px 6px 22px 6px;animation:none;opacity:1!important}
 html[data-look=flowers] .newsletter{padding:26px 24px!important}
 html[data-look=flowers] body .cta{background-color:#fff!important;border-radius:90px 14px 90px 14px;border-color:var(--line)!important}
-html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn,.elementor-button,.avid-btn,.button,.wp-element-button,button[type=submit],input[type=submit]){background-color:#fff!important;border:1.5px solid var(--line-2)!important;border-radius:22px 6px 22px 6px;color:var(--text)!important}
-html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit],.button-primary,.wp-element-button){background-color:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn,.elementor-button,.avid-btn,.button,.wp-element-button,button[type=submit],input[type=submit]):not(:where(.own-look *)){background-color:#fff!important;border:1.5px solid var(--line-2)!important;border-radius:22px 6px 22px 6px;color:var(--text)!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit],.button-primary,.wp-element-button):not(:where(.own-look *)){background-color:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
 html[data-look=flowers] body .avid-btn.avid-primary{background-color:var(--sky)!important;border-color:var(--sky)!important;color:#fff!important}
-html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],.avid-primary) *{color:#fff!important}
-html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit]):hover{background-color:#a01620!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],.avid-primary):not(:where(.own-look *)) *{color:#fff!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit]):not(:where(.own-look *)):hover{background-color:#a01620!important}
 html[data-look=flowers] body :is(.btn--ghost,.avid-btn:not(.avid-primary)):hover{background-color:#dcecd8!important}
-html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(input:not([type=submit],[type=button],[type=checkbox],[type=radio],[type=file]),textarea,select){background-color:#f6fbf5!important;border:1px solid rgba(23,56,42,.5)!important;border-radius:14px 4px 14px 4px;color:var(--text)!important}
+html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) :is(input:not([type=submit],[type=button],[type=checkbox],[type=radio],[type=file]),textarea,select):not(:where(.own-look *)){background-color:#f6fbf5!important;border:1px solid rgba(23,56,42,.5)!important;border-radius:14px 4px 14px 4px;color:var(--text)!important}
 html[data-look=flowers] :is(main,.site-main,.site-header,.site-footer) ::placeholder{color:#557061!important;opacity:1}
 html[data-look=flowers] :is(input[type=checkbox],input[type=radio]){accent-color:var(--red)}
 html[data-look=flowers] .badge{border-radius:12px 4px 12px 4px}
@@ -59,7 +59,7 @@ html[data-look=flowers] body :is(.hero-tagline,.hero-pro){color:var(--red)!impor
 html[data-look=flowers] .scrub .w{opacity:.45}
 html[data-look=flowers] .scrub .w.on{opacity:1}
 html[data-look=flowers] body .scrub .w.hl.on{color:var(--red)!important}
-html[data-look=flowers] body :is(.entry-content,.bp-content,.hero-signup) a:not(.btn,.button,.avid-btn,.elementor-button,.wp-element-button){color:var(--sky)!important}
+html[data-look=flowers] body :is(.entry-content,.bp-content,.hero-signup) a:not(.btn,.button,.avid-btn,.elementor-button,.wp-element-button,:where(.own-look *)){color:var(--sky)!important}
 html[data-look=flowers] body .footer-word{color:rgba(200,32,43,.85)!important}
 html[data-look=flowers] body main :is(code,kbd){color:var(--red)!important}
 html[data-look=flowers] .trail a{color:var(--sky)!important}
