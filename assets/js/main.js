@@ -1045,3 +1045,15 @@
 
 	onScroll();
 })();
+
+/* Networks tell how tall their post is. Only the frame that sent the message changes. */
+addEventListener('message', e => {
+	const f = [...document.querySelectorAll('.av-embed:not([style*="--ratio"]) iframe')].find(x => x.contentWindow === e.source);
+	if (!f || new URL(f.src).origin !== e.origin) return;
+	let d = e.data;
+	if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+	if (!d || typeof d !== 'object') return;
+	const tw = d['twttr.embed'];
+	const h = Number((tw && tw.params && tw.params[0] && tw.params[0].height) || (d.details && d.details.height) || d.height || (d.type === 'resize.embed' && d.data) || 0);
+	if (h > 80) f.height = Math.min(Math.ceil(h), 1600);
+});

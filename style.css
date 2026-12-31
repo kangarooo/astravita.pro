@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.24.0
+Version: 1.25.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -716,3 +716,19 @@ html:has(.has-network-bar){scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){.seasons-sticky{padding:100px 0}}
 @media (min-width:821px) and (max-width:1300px){.dial{width:min(43vw,calc(100vh - var(--bar) - 48px));width:min(43vw,calc(100svh - var(--bar) - 48px))}}
 @media (prefers-reduced-motion:no-preference){.season-step:not(.on){opacity:.6}}
+
+/* ---------- Posts from other networks and from the feed (inc/embeds.php) ---------- */
+.av-embed{max-width:560px;margin:0 0 1.4em!important}
+.av-embed iframe{display:block;width:100%;max-width:100%;border:0;border-radius:14px;background:#0002}
+.av-embed[style*="--ratio"]{max-width:min(100%,900px,calc(72vh * var(--ratio)))}
+.av-embed[style*="--ratio"] iframe{height:auto;aspect-ratio:var(--ratio)}
+.av-embed figcaption{margin-top:.35em;font-size:.9rem;opacity:.85}
+.wp-block-embed__wrapper:has(.av-embed)::before{display:none!important}
+.wp-block-embed__wrapper .av-embed iframe{position:static!important}
+.av-post{box-sizing:border-box;max-width:560px;margin:0 0 1.4em;padding:18px 20px;border-radius:var(--av-sheet-corner);background:var(--av-sheet);color:var(--av-ink);box-shadow:var(--av-sheet-shadow);overflow-wrap:anywhere}
+.av-post p{margin:0 0 .7em}
+.av-post .av-post-by{display:flex;align-items:center;gap:12px}
+.av-post-by img{flex:none;width:40px;height:40px;border-radius:50%!important}
+.av-post-by b,.av-post-by small{display:block;line-height:1.35}
+.av-post small{color:var(--av-dim)}
+.av-post .av-post-go{margin:0}.av-post .av-post-go a{color:inherit}
