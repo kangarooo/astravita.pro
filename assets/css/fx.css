@@ -7,10 +7,13 @@
 .is-away,.is-away *,.is-away *::before,.is-away *::after,.is-away::after{animation-play-state:paused!important}
 
 /* ---------- light ---------- */
-html:is([data-fx=light],[data-fx=still]) :is(.grad,.brand-mark .star,.aurora i,.constellation svg.links line,.cta .orbits *,.brand .m-dippers,.dial-ring,.sky-hint,.borealis i,.lg-l--star,.lg-spinner,.ornament){animation:none}
+/* paused, not removed: what turns stays at its angle and nothing jumps when the level changes */
+html:is([data-fx=light],[data-fx=still]) :is(.grad,.brand-mark .star,.aurora i,.constellation svg.links line,.cta .orbits *,.brand .m-dippers,.dial-ring,.borealis i,.lg-l--star,.lg-spinner,.ornament){animation-play-state:paused}
+html:is([data-fx=light],[data-fx=still]) .sky-hint{animation:none;opacity:1}
 html:is([data-fx=light],[data-fx=still]) :is(.kicker,.badge--live,.sky-hint)::before,
-html:is([data-fx=light],[data-fx=still]) :is(.scroll-cue,.hero-pro i)::after{animation:none}
-html:is([data-fx=light],[data-fx=still]) :is(canvas.rain,.stardust,.cursor-glow),
+html:is([data-fx=light],[data-fx=still]) :is(.scroll-cue,.hero-pro i)::after{animation-play-state:paused}
+html:is([data-fx=light],[data-fx=still]) :is(canvas.rain,.cursor-glow){opacity:0!important;transition:opacity 1.5s}
+html:is([data-fx=light],[data-fx=still]) .stardust,
 html:is([data-fx=light],[data-fx=still]) .josta::after{display:none!important}
 html:is([data-fx=light],[data-fx=still]) body::before{display:none}
 html:is([data-fx=light],[data-fx=still]) :is(.site-header.is-scrolled,.btn--ghost,.main-nav,.main-nav .sub-menu){backdrop-filter:none}
@@ -19,27 +22,30 @@ html:is([data-fx=light],[data-fx=still]) .reveal-blur{filter:none}
 html:is([data-fx=light],[data-fx=still]) :is(.dial .dial-dipper,.dial>svg>path){filter:none}
 
 /* the logo keeps still under the mouse (it still spins on hover); the title and the sky go on moving */
-html:is([data-fx=light],[data-fx=still]) .hero-logo{transform:none!important}
-html:is([data-fx=light],[data-fx=still]) .hero-logo .lg-l{translate:none!important}
+html:is([data-fx=light],[data-fx=still]) .hero-logo{transform:none!important;transition:transform .9s var(--ease)}
+html:is([data-fx=light],[data-fx=still]) .hero-logo .lg-l{translate:none!important;transition:translate .9s var(--ease)}
 
 /* the logo draws itself in about two seconds instead of five */
-html[data-fx=light] .lg-l--halo{animation:haloIn .8s var(--ease) forwards}
-html[data-fx=light] .lg-l--rays{animation:fadeIn .6s ease 1.5s forwards}
-html[data-fx=light] .lg-l--flare{animation:flare .7s ease 1.6s forwards}
-html[data-fx=light] .lg-l--dippers{animation:unfold .8s cubic-bezier(.16,1,.3,1) .5s forwards}
-html[data-fx=light] .hero-logo .sl{animation:draw .7s ease forwards}
-html[data-fx=light] .hero-logo .sf{animation:starIn .6s var(--ease) .3s forwards}
-html[data-fx=light] .hero-logo :is(.sc,.sl-s,.sl-h){animation:fadeIn .4s ease .5s forwards}
-html[data-fx=light] .hero-logo :is(.inf-a,.inf-b,.inf-glow,.inf-o){animation:draw 1.2s ease .2s forwards}
-html[data-fx=light] .hero-logo .inf-dust{animation:fadeIn .4s ease 1.3s forwards}
+html[data-fx=light]:not([data-fx-late]) .lg-l--halo{animation:haloIn .8s var(--ease) forwards}
+html[data-fx=light]:not([data-fx-late]) .lg-l--rays{animation:fadeIn .6s ease 1.5s forwards}
+html[data-fx=light]:not([data-fx-late]) .lg-l--flare{animation:flare .7s ease 1.6s forwards}
+html[data-fx=light]:not([data-fx-late]) .lg-l--dippers{animation:unfold .8s cubic-bezier(.16,1,.3,1) .5s forwards}
+html[data-fx=light]:not([data-fx-late]) .hero-logo .sl{animation:draw .7s ease forwards}
+html[data-fx=light]:not([data-fx-late]) .hero-logo .sf{animation:starIn .6s var(--ease) .3s forwards}
+html[data-fx=light]:not([data-fx-late]) .hero-logo :is(.sc,.sl-s,.sl-h){animation:fadeIn .4s ease .5s forwards}
+html[data-fx=light]:not([data-fx-late]) .hero-logo :is(.inf-a,.inf-b,.inf-glow,.inf-o){animation:draw 1.2s ease .2s forwards}
+html[data-fx=light]:not([data-fx-late]) .hero-logo .inf-dust{animation:fadeIn .4s ease 1.3s forwards}
 html:is([data-fx=light],[data-fx=still]) .hero-logo .inf-run{animation:none;opacity:0}
-html[data-fx=light] .hero-logo :is(.ds,.ds.tw){animation:pop .35s var(--ease) calc(1s + var(--j) * .08s) forwards}
+html[data-fx=light]:not([data-fx-late]) .hero-logo :is(.ds,.ds.tw){animation:pop .35s var(--ease) calc(1s + var(--j) * .08s) forwards}
+/* stepped down during the visit (data-fx-late): the logo is drawn already, its endless parts just stop */
+html[data-fx-late] .hero-logo :is(.lg-l--halo,.lg-l--rays,.lg-l--flare,.ds.tw){animation-play-state:paused}
 
 html[data-fx=still] .hero .love-note.show{animation-duration:2.6s!important}
 
 /* ---------- still: a finished picture, without waiting ---------- */
-html[data-fx=still] :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *,
-html[data-fx=still] :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *::before,
-html[data-fx=still] :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
-html[data-fx=still] .marquee-track{animation:none!important}
+html[data-fx=still]:not([data-fx-late]) :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *,
+html[data-fx=still]:not([data-fx-late]) :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *::before,
+html[data-fx=still]:not([data-fx-late]) :is(main,.site-main,.site-header,.site-footer,.marquee,.josta) *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+html[data-fx=still] .marquee-track{animation-play-state:paused!important}
+html[data-fx=still][data-fx-late] :is(main,.site-main,.site-header,.site-footer) :not(.love-note,.love-note *){animation-play-state:paused!important}
 html[data-fx=still] :is(.reveal,.reveal-blur){opacity:1;translate:none;transition:none}

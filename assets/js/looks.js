@@ -255,6 +255,7 @@
 		if (look === root.dataset.look) return;
 		const change = () => {
 			root.dataset.look = look;
+			delete root.dataset.fxLate;
 			dress();
 			window.dispatchEvent(new Event('resize'));   // the star canvases measure themselves again
 		};

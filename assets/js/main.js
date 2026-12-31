@@ -35,6 +35,7 @@
 			good = 0;
 			if (++slow < SECONDS) return;
 			slow = 0;
+			doc.dataset.fxLate = '1';   // fades and pauses instead of starting over (fx.css)
 			doc.dataset.fx = LEVELS[LEVELS.indexOf(fx()) + 1];
 			keep(fx());
 			window.dispatchEvent(new Event('astravita:fx'));
@@ -193,6 +194,8 @@
 			this.running = false;
 			this.mouse = { x: -9999, y: -9999 };
 			this.shooting = null;
+			this.w = this.h = this.goal = this.goalExtra = 0;
+			this.stars = [];
 			this.extra = [];     // added layer: fine star dust and bright flare stars
 			this.comets = [];
 			this.nextComet = performance.now() + rnd(1500, 3500);
@@ -205,7 +208,7 @@
 			this.resize();
 			if (canvas.hasAttribute('data-interactive')) this.interactive();
 			window.addEventListener('resize', () => this.resize());
-			window.addEventListener('astravita:fx', () => { this.meadow = null; this.resize(); if (this.running) { this.stop(); this.start(); } });
+			window.addEventListener('astravita:fx', () => { this.resize(); if (this.running) { this.stop(); this.start(); } });
 			canvas.parentElement.addEventListener('pointermove', e => {
 				const r = this.c.getBoundingClientRect();
 				this.mouse.x = e.clientX - r.left; this.mouse.y = e.clientY - r.top;
@@ -255,13 +258,17 @@
 			const full = fx() === 'full', some = full ? 1 : 0.55;   // lighter levels: fewer stars, fewer pixels
 			const dpr = Math.min(window.devicePixelRatio || 1, full ? 1.5 : 1);
 			const r = this.c.getBoundingClientRect();
+			if (!r.width || !r.height) return;   // hidden just now: keep everything as it is
 			const ow = this.w, oh = this.h;
 			this.w = r.width; this.h = r.height;
 			this.c.width = r.width * dpr; this.c.height = r.height * dpr;
 			this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 			const n = Math.round(Math.min(220, (this.w * this.h) / 6500) * this.density * some);
 			const colors = ['255,255,255', '255,255,255', '255,255,255', '240,192,106', '92,200,255', '255,51,72'];
-			this.stars = Array.from({ length: n }, () => ({
+			// stars that are there stay where they are; too many go out one by one (draw)
+			this.goal = n;
+			if (ow && oh) for (const s of this.stars) { s.x *= this.w / ow; s.y *= this.h / oh; }
+			const more = Array.from({ length: Math.max(0, n - this.stars.length) }, () => ({
 				x: Math.random() * this.w,
 				y: Math.random() * this.h,
 				z: Math.random() * 0.9 + 0.1,          // depth for parallax
@@ -271,11 +278,12 @@
 				vy: (Math.random() - 0.5) * 0.06,
 				col: colors[Math.floor(Math.random() * colors.length)]
 			}));
+			this.stars.push(...more);
 			// added layer: keep its stars on resize, only spread them over the new size
 			const m = Math.round(Math.min(260, (this.w * this.h) / 4600) * this.density * some);
 			if (ow && oh) for (const e of this.extra) { e.x *= this.w / ow; e.y *= this.h / oh; }
 			while (this.extra.length < m) this.extra.push(this.star(this.extra.length % 13 === 12));
-			this.extra.length = m;
+			this.goalExtra = m;
 			if (reduce) this.draw(0); else if (calm() && this.seen) this.wake();
 		}
 		// Added stars: mostly tiny dim dust; one in thirteen is bright, with a flare
@@ -326,6 +334,8 @@
 		draw(t) {
 			const { ctx, w, h, stars, mouse } = this;
 			ctx.clearRect(0, 0, w, h);
+			if (stars.length > this.goal) stars.pop();
+			if (this.extra.length > this.goalExtra) this.extra.pop();
 			if (document.documentElement.dataset.look === 'paper') { this.drawPaper(t); return; }
 			if (document.documentElement.dataset.look === 'flowers') { this.drawFlowers(t); return; }
 			if (document.documentElement.dataset.look === 'woven') { this.drawWoven(t); return; }
