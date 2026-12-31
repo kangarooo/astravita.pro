@@ -68,6 +68,11 @@ To put the landing on another page (e.g. About): edit the page → Template → 
 
 Pages built with Elementor render full width without the theme's page header. Template **Full width (no title)** is also available.
 
+## Front page wall
+`inc/wall.php`, `assets/js/wall.js`, `assets/css/wall.css`. Real things from the network float beside the logo; what floats is chosen in AstraVita Promo. It starts after the opening of the page, the presentation of the looks and the introduction of the menu. A card stays under the mouse; a press zooms it in, a press beside it, Esc or the back button puts it back. Windows without room beside the logo, and phones, get one card at the bottom. Visitors can hide the cards. Colours come from `kit.css`.
+
+`do_action( 'astravita_title_end' )` runs under the title of every page: AstraVita Spread puts Invite and Share there.
+
 ## Performance notes
 Avoid animating anything under a CSS `filter: blur()`, `mix-blend-mode` or `backdrop-filter`, and SVG blur filters: the browser repaints the blur on every frame. Glows here are soft gradients or stacked strokes. Continuous motion (logo turn, rays, halo pulse, flare) runs on whole HTML layers with `transform`/`opacity`, and the hero's motion pauses when it is off screen.
 

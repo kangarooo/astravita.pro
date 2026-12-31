@@ -185,6 +185,7 @@ $astravita_signup   = isset( $args['signup'] ) ? $args['signup'] : '';
 					<a class="btn magnetic" href="<?php echo esc_url( astravita_opt( 'astravita_cta_volunteer' ) ); ?>"><?php esc_html_e( 'Volunteer', 'astravita' ); ?> <span class="arrow">→</span></a>
 					<a class="btn btn--gold magnetic" href="<?php echo esc_url( astravita_opt( 'astravita_cta_partner' ) ); ?>"><?php esc_html_e( 'Partner with us', 'astravita' ); ?></a>
 				</div>
+				<?php do_action( 'astravita_title_end' ); // Invite and Share of AstraVita Spread. ?>
 
 				<div class="newsletter">
 					<?php if ( is_active_sidebar( 'newsletter' ) ) : ?>
