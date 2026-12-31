@@ -201,6 +201,7 @@
 			this.nextComet = performance.now() + rnd(1500, 3500);
 			this.nextGreat = performance.now() + rnd(9000, 16000);
 			this.mine = [];      // stars the visitor places
+			this.placed = 0;     // how many so far
 			this.bursts = [];    // expanding rings
 			this.hearts = [];    // heart constellations
 			this.warp = 0;
@@ -229,8 +230,9 @@
 				const [x, y] = pos(e);
 				clickTimer = setTimeout(() => {   // wait: a double click makes a heart instead
 					clickTimer = null;
-					this.mine.push({ x, y, t0: performance.now() });
-					if (this.mine.length > 24) this.mine.shift();
+					// its number stays with it: kind, colour and angle come from that, not from the place in the row
+					this.mine.push({ x, y, t0: performance.now(), id: this.placed++, a: 1 });
+					this.retire(this.mine, 24);
 					this.bursts.push({ x, y, t0: performance.now(), col: '240,192,106' });
 					host.classList.add('has-stars');
 					this.wake();
@@ -245,8 +247,8 @@
 					pts.push([x + 16 * Math.pow(Math.sin(t), 3) * k * 0.55,
 						y - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * k * 0.55]);
 				}
-				this.hearts.push({ pts, t0: performance.now() });
-				if (this.hearts.length > 3) this.hearts.shift();
+				this.hearts.push({ pts, t0: performance.now(), a: 1 });
+				this.retire(this.hearts, 3);
 				this.bursts.push({ x, y, t0: performance.now(), col: '255,51,72' });
 				host.classList.add('has-stars');
 				this.wake();
@@ -331,7 +333,18 @@
 			this.last = t;
 			this.draw(t);
 		}
+		// Too many: the oldest fade out where they are, the others stay as they were
+		retire(list, max) {
+			const now = performance.now(), here = list.filter(m => !m.gone);
+			here.slice(0, Math.max(0, here.length - max)).forEach(m => { m.gone = now; });
+		}
+		fade(list) {
+			const now = performance.now();
+			for (const m of list) if (m.gone) m.a = reduce ? 0 : Math.max(0, 1 - (now - m.gone) / 900);
+			while (list.length && !list[0].a) list.shift();
+		}
 		draw(t) {
+			this.fade(this.mine); this.fade(this.hearts);
 			const { ctx, w, h, stars, mouse } = this;
 			ctx.clearRect(0, 0, w, h);
 			if (stars.length > this.goal) stars.pop();
@@ -412,6 +425,7 @@
 				ctx.lineWidth = 1.2;
 				for (let i = 1; i < mine.length; i++) {
 					const a = mine[i - 1], b = mine[i];
+					ctx.globalAlpha = a.a;
 					const k = Math.min(1, (now - b.t0) / 600);
 					const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
 					g.addColorStop(0, 'rgba(240,192,106,.75)'); g.addColorStop(1, 'rgba(255,51,72,.75)');
@@ -419,6 +433,7 @@
 					ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke();
 				}
 				for (const m of mine) {
+					ctx.globalAlpha = m.a;
 					const p = 0.6 + 0.4 * Math.sin((now - m.t0) * 0.004);
 					const rg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 16);
 					rg.addColorStop(0, `rgba(255,244,214,${p})`); rg.addColorStop(1, 'rgba(255,180,80,0)');
@@ -428,6 +443,7 @@
 			}
 			// heart constellations (double click)
 			for (const hz of this.hearts) {
+				ctx.globalAlpha = hz.a;
 				const k = Math.min(1, (now - hz.t0) / 1400);
 				const n = hz.pts.length, upto = k * n;
 				ctx.strokeStyle = 'rgba(255,90,110,.8)'; ctx.lineWidth = 1.4;
@@ -449,6 +465,7 @@
 				});
 			}
 			// bursts
+			ctx.globalAlpha = 1;
 			this.bursts = this.bursts.filter(b => now - b.t0 < 900);
 			for (const b of this.bursts) {
 				const k = (now - b.t0) / 900;
@@ -516,14 +533,18 @@
 			pen('#2b3a78', 2);
 			for (let i = 1; i < mine.length; i++) {
 				const a = mine[i - 1], b = mine[i], k = reduce ? 1 : Math.min(1, (now - b.t0) / 600);
+				ctx.globalAlpha = a.a;
 				ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke();
 			}
-			mine.forEach((m, i) => {
+			mine.forEach(m => {
+				const i = m.id;
+				ctx.globalAlpha = m.a;
 				const k = reduce ? 1 : Math.min(1, (now - m.t0) / 350);
 				stamp('gold', m.x, m.y, 17 * k * (1.5 - 0.5 * k), i + (1 - k) * 3 + Math.sin(step * 0.7 + i) * 0.12);
 			});
 			// hearts: red pen, a paper star on every second point
 			for (const hz of this.hearts) {
+				ctx.globalAlpha = hz.a;
 				const n = hz.pts.length, upto = (reduce ? 1 : Math.min(1, (now - hz.t0) / 1400)) * n;
 				pen('#c9303c', 2.4);
 				ctx.beginPath();
@@ -532,6 +553,7 @@
 				hz.pts.forEach(([x, y], i) => { if (i <= upto && i % 2 === 0) stamp('red', x, y, 9, i + Math.sin(step * 0.7 + i) * 0.15); });
 			}
 			// short pen strokes flying out where a star lands
+			ctx.globalAlpha = 1;
 			this.bursts = this.bursts.filter(b => now - b.t0 < 600);
 			for (const b of this.bursts) {
 				const k = (now - b.t0) / 600;
@@ -602,16 +624,20 @@
 			pen('#3f8f55', 2.4);
 			for (let i = 1; i < mine.length; i++) {
 				const a = mine[i - 1], b = mine[i], k = reduce ? 1 : Math.min(1, (now - b.t0) / 600);
+				ctx.globalAlpha = a.a;
 				const cx = (a.x + b.x) / 2 + (b.y - a.y) * 0.16, cy = (a.y + b.y) / 2 - (b.x - a.x) * 0.16;
 				ctx.beginPath(); ctx.moveTo(a.x, a.y);
 				ctx.quadraticCurveTo(a.x + (cx - a.x) * k, a.y + (cy - a.y) * k, a.x * (1 - k) ** 2 + 2 * cx * k * (1 - k) + b.x * k * k, a.y * (1 - k) ** 2 + 2 * cy * k * (1 - k) + b.y * k * k); ctx.stroke();
 			}
-			mine.forEach((m, i) => {
+			mine.forEach(m => {
+				const i = m.id;
+				ctx.globalAlpha = m.a;
 				const k = reduce ? 1 : Math.min(1, (now - m.t0) / 500);
 				stamp(KINDS[i % 3], m.x, m.y, 24 * k * (1.6 - 0.6 * k), i - (1 - k) * 2 + Math.sin(t * 0.001 + i) * 0.1);
 			});
 			// hearts made of flowers
 			for (const hz of this.hearts) {
+				ctx.globalAlpha = hz.a;
 				const n = hz.pts.length, upto = (reduce ? 1 : Math.min(1, (now - hz.t0) / 1400)) * n;
 				pen('#3f8f55', 2.4);
 				ctx.beginPath();
@@ -620,6 +646,7 @@
 				hz.pts.forEach(([x, y], i) => { if (i <= upto) stamp(i % 2 ? 'daisy' : 'poppy', x, y, 13, i + Math.sin(t * 0.001 + i) * 0.12); });
 			}
 			// a few petals fly off where a flower lands
+			ctx.globalAlpha = 1;
 			this.bursts = this.bursts.filter(b => now - b.t0 < 900);
 			for (const b of this.bursts) {
 				const k = (now - b.t0) / 900;
@@ -666,6 +693,7 @@
 			// the visitor's stars, joined by a running stitch
 			for (let i = 1; i < mine.length; i++) {
 				const a = mine[i - 1], b = mine[i], k = reduce ? 1 : Math.min(1, (now - b.t0) / 500);
+				ctx.globalAlpha = a.a;
 				pen(red[1], 2.6, [9, 7]);
 				ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke();
 			}
@@ -676,18 +704,22 @@
 				ctx.restore();
 			};
 			const last = mine[mine.length - 1];
+			ctx.globalAlpha = 1;
 			if (last && mouse.x > -999 && !reduce) {   // the thread is still in the needle
 				const dx = mouse.x - last.x, dy = mouse.y - last.y, sag = Math.max(0, 90 - Math.hypot(dx, dy) * 0.12);
 				pen(red[1], 1.8);
 				ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.quadraticCurveTo(last.x + dx / 2, last.y + dy / 2 + sag, mouse.x, mouse.y); ctx.stroke();
 				needle(mouse.x, mouse.y, Math.atan2(dy - sag, dx), 34);
 			}
-			mine.forEach((m, i) => {   // sewn row by row
+			mine.forEach(m => {   // sewn row by row
+				const i = m.id;
+				ctx.globalAlpha = m.a;
 				const c = THREADS[i % 3], k = reduce ? 1 : Math.min(1, Math.ceil((now - m.t0) / 600 * 11) / 11), R = 33;
 				if (k > 0) ctx.drawImage(sewnStar(c[0], c[1]), 0, 0, 132, 132 * k, m.x - R, m.y - R, R * 2, R * 2 * k);
 			});
 			// hearts: filled with stitches from the top down. Every stitch is drawn once, on a canvas of its own
 			for (const hz of this.hearts) {
+				ctx.globalAlpha = hz.a;
 				if (!hz.cloth) {
 					const p = new Path2D('M' + hz.pts.map(q => q.join(' ')).join('L') + 'Z'), xs = hz.pts.map(q => q[0]), ys = hz.pts.map(q => q[1]);
 					const x0 = Math.min(...xs), y0 = Math.min(...ys), x1 = Math.max(...xs), y1 = Math.max(...ys), u = Math.max(8, (x1 - x0) / 13);
@@ -705,6 +737,7 @@
 				}
 				ctx.drawImage(hz.cloth, hz.x0 - hz.u, hz.y0 - hz.u, hz.W, hz.H);
 			}
+			ctx.globalAlpha = 1;
 			this.bursts = this.bursts.filter(b => now - b.t0 < 600);
 			for (const b of this.bursts) {   // cut ends of thread
 				const k = (now - b.t0) / 600;
@@ -781,16 +814,21 @@
 			for (let i = 1; i < mine.length; i++) {
 				const a = mine[i - 1], b = mine[i], d = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(2, Math.round(d / 17)), sag = Math.min(46, d * 0.14);
 				const upto = reduce ? n : Math.min(n, (now - b.t0) / 600 * n);
+				ctx.globalAlpha = a.a;
 				for (let j = 1; j < upto; j++) { const k = j / n; bead(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k + Math.sin(k * Math.PI) * sag, j % 3 ? 7 : 11); }
 			}
-			mine.forEach((m, i) => {   // falls the last bit and lands
+			mine.forEach(m => {   // falls the last bit and lands
+				const i = m.id;
+				ctx.globalAlpha = m.a;
 				const k = reduce ? 1 : Math.min(1, (now - m.t0) / 420), R = 34;
-				ctx.save(); ctx.globalAlpha = Math.min(1, k * 3); ctx.translate(m.x, m.y - (1 - k * k) * 46); ctx.rotate(i * 1.3 + (1 - k)); ctx.drawImage(pebble(i % 3), -R, -R, R * 2, R * 2); ctx.restore();
+				ctx.save(); ctx.globalAlpha = Math.min(1, k * 3) * m.a; ctx.translate(m.x, m.y - (1 - k * k) * 46); ctx.rotate(i * 1.3 + (1 - k)); ctx.drawImage(pebble(i % 3), -R, -R, R * 2, R * 2); ctx.restore();
 			});
 			for (const hz of this.hearts) {   // a heart of beads
+				ctx.globalAlpha = hz.a;
 				const n = hz.pts.length * 2, upto = reduce ? n : Math.min(n, (now - hz.t0) / 1400 * n);
 				for (let i = 0; i < upto; i++) { const a = hz.pts[(i >> 1) % hz.pts.length], b = hz.pts[((i >> 1) + 1) % hz.pts.length], k = i % 2 / 2; bead(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, i % 2 ? 11 : 16); }
 			}
+			ctx.globalAlpha = 1;
 			this.bursts = this.bursts.filter(b => now - b.t0 < 1100);
 			for (const b of this.bursts) for (let i = 0; i < 3; i++) {   // rings on water
 				const k = (now - b.t0 - 300 - i * 130) / 700;
