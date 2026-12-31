@@ -49,6 +49,11 @@
 	const words = i => el('p', { className: 'wall-kind' }, i.example && el('i', {}, t.example), i.kind === 'resolution' ? (i.by ? t.has.replace('%1$s', () => i.by) : t.some) : i.label);
 	const by = i => { const s = [i.text, i.kind !== 'resolution' && i.by].filter(Boolean).join(' · '); return s && el('p', { className: 'wall-by' }, s); };
 
+	/** Who does it: small pictures, or first letters, and how many. */
+	const crowd = i => i.kind === 'resolution' && i.count > 0 && el('p', { className: 'wall-crowd' },
+		(i.faces || []).map(f => f.img ? el('img', { src: f.img, alt: f.name, title: f.name, width: 28, height: 28 }) : el('b', { title: f.name, 'aria-label': f.name, role: 'img' }, f.name.slice(0, 1).toUpperCase())),
+		el('span', {}, (i.count === 1 ? t.person : t.people).replace('%s', i.count)));
+
 	const keep = d => { let a = []; try { a = JSON.parse(store(DRAFT)) || []; } catch (e) { /* broken: begin again */ } store(DRAFT, JSON.stringify(a.concat(d).slice(-10))); };
 	const post = async (url, body) => {
 		const r = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': W.nonce }, body: JSON.stringify(body || {}) });
@@ -99,7 +104,7 @@
 	const zoom = (i, card) => {
 		if (opened) return;
 		let inside = kept.get(i.id);
-		if (!inside) { inside = el('div', { className: 'wall-in' }, words(i), el('p', { className: 'wall-words', id: 'wall-title' }, i.title), by(i), el('div', { className: 'wall-do' }, actions(i))); kept.set(i.id, inside); }
+		if (!inside) { inside = el('div', { className: 'wall-in' }, words(i), el('p', { className: 'wall-words', id: 'wall-title' }, i.title), by(i), crowd(i), el('div', { className: 'wall-do' }, actions(i))); kept.set(i.id, inside); }
 		opened = el('dialog', { className: 'wall-open own-look', 'aria-labelledby': 'wall-title', onclick: e => { if (e.target === opened) close(); }, onclose: () => {
 			opened.remove(); opened = null;
 			if (pushed) { pushed = false; history.back(); }
@@ -148,7 +153,7 @@
 		for (let n = 0; n < items.length && !item; n++) { const i = items[at++ % items.length]; if (!busy.has(i.id)) item = i; }
 		if (!item) return;
 		const card = el('article', { className: 'wall-card wall-float', onclick: () => zoom(item, card) },
-			el('div', { className: 'wall-body' }, words(item), el('button', { type: 'button', className: 'wall-words', 'aria-haspopup': 'dialog' }, item.title), by(item)));
+			el('div', { className: 'wall-body' }, words(item), el('button', { type: 'button', className: 'wall-words', 'aria-haspopup': 'dialog' }, item.title), by(item), crowd(item)));
 		if (room) {
 			const [side, top] = SPOTS[spot];
 			card.style.cssText = `--w:${room}px;--lag:${-spot * 1.3}s;${side}:${14 + (spot % 3) * 4}px;top:${top}%`;

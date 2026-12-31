@@ -41,6 +41,10 @@ function astravita_wall_assets() {
 					/* translators: 1: member's name, 2: resolution */
 					'has'     => __( '%1$s has a New Year resolution:', 'astravita' ),
 					'some'    => __( 'New Year resolution:', 'astravita' ),
+					/* translators: %s: number of people */
+					'person'  => __( '%s person does it', 'astravita' ),
+					/* translators: %s: number of people */
+					'people'  => __( '%s people do it', 'astravita' ),
 					'metoo'   => __( 'Me too', 'astravita' ),
 					'own'     => __( 'or write your own…', 'astravita' ),
 					'add'     => __( 'Add', 'astravita' ),

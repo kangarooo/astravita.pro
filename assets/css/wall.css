@@ -47,3 +47,6 @@
 @media (prefers-reduced-motion:reduce){.wall-card,.wall-card.is-out{transition:none;transform:none}.wall-card.is-in>.wall-body{animation:none}}
 html[data-fx=still] .wall-card.is-in>.wall-body{animation:none}
 @media print{.wall{display:none}}
+.wall-crowd{display:flex;align-items:center;margin:.6em 0 0;padding-left:6px;color:var(--av-dim);font-size:.84rem}
+.wall-crowd :is(img,b){display:grid;place-items:center;flex:none;width:28px;height:28px;margin-left:-6px;border:2px solid var(--av-sheet,#10142b);border-radius:50%;object-fit:cover;background:var(--av-accent);color:var(--av-on-accent);font-size:.8rem;line-height:1}
+.wall-crowd span{margin-left:.6em}
