@@ -54,6 +54,5 @@ body.buddypress .frame .bp-title{margin:0 0 14px;font-size:clamp(1.5rem,2.2vw,2r
 
 /* The look button stands in the left side, not on the text */
 @media (min-width:1101px){
-	html[data-avtp-sides]:not([data-avtp-focus]) .look-switch{z-index:99999;left:3px;bottom:60px}
-	html[data-avtp-sides][data-avtp-left]:not([data-avtp-focus]) .look-switch{left:62px;bottom:8px}
+	html[data-avtp-sides]:not([data-avtp-focus]) .look-switch{z-index:99999;left:3px;bottom:9px}
 }

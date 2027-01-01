@@ -20,7 +20,7 @@ with sync_playwright() as p:
             d=g.evaluate(SEEN); print('     twice:',d) if d else None
             ok(f'{u} {path} no overflow', g.evaluate("document.documentElement.scrollWidth<=innerWidth"))
     g=who(); g.goto(U+'/needs/'); ok('visitors: no grey WordPress bar', g.locator('#wpadminbar').count()==0); ok('visitors: places, no Today', g.locator('.avtp-rail--left').is_visible() and g.locator('#avtp-today').count()==0)
-    g.locator('.avtp-rail--left .avtp-pin').click(); g.mouse.move(700,500); g.wait_for_timeout(400); ok('the side closes', g.locator('.avtp-rail--left').bounding_box()['width']<70); g.reload(); ok('and stays closed', g.locator('.avtp-rail--left').bounding_box()['width']<70)
+    g.mouse.move(700,500); g.wait_for_timeout(3800); ok('the side slides in', g.locator('.avtp-rail--left').bounding_box()['width']<70); g.reload(); ok('and stays in', g.locator('.avtp-rail--left').bounding_box()['width']<70)
     g.keyboard.press('Alt+m'); g.wait_for_timeout(400); ok('hidden menus: none of it', not g.locator('.avtp-rail--left').is_visible())
     g=who(); g.goto(U+'/'); ok('front page: no side, big footer stays', not g.locator('.avtp-rail--left').count() and g.locator('.site-footer').count()==1)
     g.goto(U+'/wp-login.php'); ok('login page keeps its footer, no side', g.locator('.site-footer').count()==1 and g.locator('.avtp-rail').count()==0)
