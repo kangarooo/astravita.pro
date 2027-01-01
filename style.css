@@ -4,7 +4,7 @@ Theme URI: https://astravita.pro
 Author: ASTRA VITA
 Author URI: https://astravita.pro
 Description: A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor.
-Version: 1.43.0
+Version: 1.44.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -283,7 +283,7 @@ html[data-avtp-deep] .scrub .w.hl{color:var(--gold)}
 
 /* ---------- Footer ---------- */
 .site-footer{position:relative;margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);padding:70px 0 34px;overflow:hidden}
-.footer-word{font-family:var(--font-display);font-weight:800;font-size:min(10vw,150px);white-space:nowrap;line-height:.8;letter-spacing:-.05em;text-align:center;margin:0 0 60px;color:transparent;-webkit-text-stroke:1px rgba(200,212,255,.14);background:radial-gradient(300px circle at var(--fx,50%) 50%,rgba(240,192,106,.9),transparent 70%);-webkit-background-clip:text;background-clip:text;user-select:none}
+.footer-word{font-family:var(--font-display);font-weight:800;font-size:min(7vw,92px);white-space:nowrap;line-height:.8;letter-spacing:-.05em;text-align:center;margin:0 0 60px;color:transparent;-webkit-text-stroke:1px rgba(200,212,255,.14);background:radial-gradient(300px circle at var(--fx,50%) 50%,rgba(240,192,106,.9),transparent 70%);-webkit-background-clip:text;background-clip:text;user-select:none}
 .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
 .footer-grid h4{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
 .footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45em}
@@ -515,7 +515,7 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .hero--logo canvas.rain{opacity:.28}
 
 /* layered logo: continuous motion runs on whole layers (compositor), not inside the SVG */
-.hero-logo{--lw:min(720px,98vw,62vh);position:relative;width:var(--lw);aspect-ratio:1280/1040;margin:0 auto 18px;transform:perspective(900px) rotateX(0deg) rotateY(0deg)}
+.hero-logo{--lw:min(450px,74vw,42vh);position:relative;width:var(--lw);aspect-ratio:1280/1040;margin:0 auto 18px;transform:perspective(900px) rotateX(0deg) rotateY(0deg)}
 /* depth: far layers move against the pointer, near layers with it */
 /* the layers are moved by main.js (Hero depth) */
 .lg-l{position:absolute;inset:0;pointer-events:none}
@@ -566,7 +566,7 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 
 /* Signup (wp-signup.php / wp-activate.php): the form in a card to the right of the logo */
 .hero-top{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,64px);width:100%}
-.hero--signup .hero-logo{--lw:min(620px,52vw,60vh);margin:0;flex:none}
+.hero--signup .hero-logo{--lw:min(420px,38vw,46vh);margin:0;flex:none}
 .hero-signup{position:relative;z-index:3;flex:0 1 420px;text-align:left;cursor:auto;padding:28px 30px 24px;border:1px solid rgba(232,185,98,.4);border-radius:22px;background:rgba(6,10,28,.78);box-shadow:0 0 40px rgba(108,200,255,.12),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;animation:fadeUp 1s var(--ease) .5s forwards}
 .hero-signup-title{font:400 1.05rem "Michroma",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8b962;margin:0 0 .9em}
 .hero-signup #signup-content,.hero-signup .mu_register{width:auto;margin:0;padding:0;font-size:.95rem;color:#e9ecf8}
@@ -583,7 +583,7 @@ main + .josta{margin-top:clamp(40px,6vw,80px)}
 .hero-signup a{color:#7fd4ff}
 .hero-signup .prefix_address,.hero-signup .suffix_address{color:#b9c2e8}
 .hero-signup input[type=radio],.hero-signup input[type=checkbox]{accent-color:#e8b962}
-@media (max-width:960px){.hero-top{flex-direction:column;gap:8px}.hero--signup .hero-logo{--lw:min(560px,92vw,52vh)}.hero-signup{flex:none;width:min(100%,460px)}}
+@media (max-width:960px){.hero-top{flex-direction:column;gap:8px}.hero--signup .hero-logo{--lw:min(300px,62vw,30vh)}.hero-signup{flex:none;width:min(100%,460px)}}
 /* Login (wp-login.php): same landing, login card next to the logo.
    Design only: every option the AstraVita ID plugin (or WordPress) prints
    stays where it puts it; the theme only recolours it for the dark card. */

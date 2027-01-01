@@ -23,7 +23,7 @@ html[data-look=aero] body{background:
 	linear-gradient(180deg,#d2f0fb,#e2f6fd 40%,#e9f9dc)!important}
 html[data-look=aero] body :is(.hero,.page-hero){background:
 	radial-gradient(circle at 84% 12%,#fff 0 26px,rgba(255,255,255,.7) 60px,rgba(255,255,255,.25) 170px,transparent 420px),
-	linear-gradient(180deg,#4db4ee 0,#8fd4f7 calc(var(--hz,60%) * .5),#dcf5fe var(--hz,60%),#d2f0fb 100%)!important}
+	linear-gradient(180deg,#1584d6 0,#4fb4ef calc(var(--hz,60%) * .42),#d4f4ff var(--hz,60%),#d2f0fb 100%)!important}
 
 /* gel buttons: a hard line of light across the middle */
 html[data-look=aero] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit],.button-primary,.wp-element-button):not(:where(.own-look *)){
@@ -31,7 +31,7 @@ html[data-look=aero] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not
 html[data-look=aero] body .season-step.on{background-image:var(--gel)!important;border-color:#4f8a12!important}
 /* glass panels: bright rim, a sheen over the top edge */
 html[data-look=aero] body :is(.card,.stat,.hero-signup,.cta,.bp-panel,.newsletter,.season-step:not(.on),.bp-list>li,.sky-hint){
-	background-image:linear-gradient(180deg,#fff,rgba(214,241,252,.55) 46px,rgba(255,255,255,0) 47px)!important;
+	background-image:radial-gradient(260px circle at var(--lx,-400px) var(--ly,-400px),rgba(96,208,255,.42),rgba(190,255,140,.16) 55%,transparent 75%),linear-gradient(180deg,#fff,rgba(214,241,252,.6) 46px,rgba(255,255,255,0) 47px)!important;
 	border-color:rgba(9,82,130,.3)!important;box-shadow:inset 0 0 0 1px #fff,0 16px 34px -24px rgba(6,60,100,.85)!important}
 html[data-look=aero] body .sky-hint{background-image:linear-gradient(180deg,#fff,rgba(214,241,252,.7) 50%,rgba(255,255,255,0) 51%)!important}
 html[data-look=aero] body .hero-kicker{color:var(--text)!important}
@@ -75,3 +75,50 @@ html[data-look=aero] .dial .dial-dipper circle{stroke:#06406f;stroke-width:2.500
 html[data-look=aero] .dial .aero-orb{inset:8%;width:84%!important;height:84%!important;animation:none}
 html[data-look=aero] .dial-ring{display:none}
 @media (prefers-reduced-motion:reduce){.aero-orb{animation:none}}
+
+/* ---------- The whole site lives in the scene: sky, soft light, hills at the foot of the window ---------- */
+html[data-look=aero] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+	url(../img/aero-hills.svg) center bottom/max(100%,1100px) auto no-repeat,
+	radial-gradient(circle at 88% 9%,#fff 0 20px,rgba(255,255,255,.6) 60px,transparent 340px),
+	radial-gradient(circle at 12% 30%,rgba(255,255,255,.34) 0 38px,transparent 52px),
+	radial-gradient(circle at 20% 44%,rgba(205,255,140,.2) 0 58px,transparent 84px),
+	radial-gradient(circle at 74% 36%,rgba(255,255,255,.22) 0 74px,transparent 102px),
+	radial-gradient(circle at 64% 54%,rgba(140,228,255,.24) 0 30px,transparent 46px),
+	linear-gradient(180deg,#8fd6f8 0,#c6edfc 45%,#eafaf4 100%)}
+.aero-air{display:none}
+html[data-look=aero][data-fx=full]:not([data-a-still]) .aero-air{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aero-air i{position:absolute;bottom:-90px;left:var(--x);width:var(--s);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:radial-gradient(ellipse 60% 34% at 50% 20%,rgba(255,255,255,.95),rgba(255,255,255,.1) 75%,transparent 77%),radial-gradient(circle at 62% 82%,rgba(214,255,130,.75),transparent 32%),radial-gradient(circle,transparent 52%,rgba(40,150,220,.45) 92%,rgba(255,255,255,.9));animation:aero-rise var(--t) linear var(--w) infinite}
+.aero-air i:nth-child(1){--x:6%;--s:46px;--t:26s;--w:-4s}.aero-air i:nth-child(2){--x:17%;--s:18px;--t:19s;--w:-12s}.aero-air i:nth-child(3){--x:31%;--s:28px;--t:23s;--w:-19s}.aero-air i:nth-child(4){--x:46%;--s:14px;--t:17s;--w:-7s}
+.aero-air i:nth-child(5){--x:58%;--s:60px;--t:31s;--w:-22s}.aero-air i:nth-child(6){--x:72%;--s:22px;--t:20s;--w:-2s}.aero-air i:nth-child(7){--x:84%;--s:38px;--t:25s;--w:-15s}.aero-air i:nth-child(8){--x:95%;--s:20px;--t:18s;--w:-9s}
+@keyframes aero-rise{25%{transform:translate(18px,-30vh)}50%{transform:translate(-12px,-58vh)}75%{transform:translate(16px,-86vh)}to{transform:translate(0,-118vh)}}
+@media (prefers-reduced-motion:reduce){.aero-air{display:none!important}}
+
+/* the name in blue gel */
+html[data-look=aero] body .hero--logo .hero-title .ch.ch{background:linear-gradient(180deg,#2b93dc 8%,#0e63b2 48%,#073f7c 52%,#1673bd 92%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+/* buttons light up from inside, like the Start button */
+html[data-look=aero] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit],.button-primary,.wp-element-button):not(:where(.own-look *)){transition:box-shadow .25s,scale .15s,filter .2s}
+@media (hover:hover){
+	html[data-look=aero] :is(main,.site-main,.site-header,.site-footer) :is(.btn:not(.btn--ghost),.elementor-button,button[type=submit],input[type=submit],.button-primary,.wp-element-button):not(:where(.own-look *)):hover{background-image:radial-gradient(90px circle at var(--lx,50%) 110%,#fffde0,rgba(255,255,190,0) 100%),var(--gel)!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 0 18px 2px rgba(176,255,80,.85)!important}
+	html[data-look=aero] .hero-logo .aero-orb:first-child{transition:filter .4s}
+	html[data-look=aero] .hero-logo:hover .aero-orb:first-child{filter:brightness(1.16) drop-shadow(0 0 22px rgba(160,240,255,.95))}
+	html[data-look=aero] body .project:hover .project-star{translate:0 -3px}
+}
+/* project pictures are glass balls in the project's colour */
+html[data-look=aero] body .project-star.project-star{width:72px;height:72px;margin:0;transition:translate .3s var(--ease)}
+html[data-look=aero] body .project-star.project-star>i{clip-path:none;border-radius:50%;opacity:1!important;transform:none!important;background:radial-gradient(ellipse 70% 42% at 50% 20%,rgba(255,255,255,.95),rgba(255,255,255,.2) 72%,transparent 74%),radial-gradient(circle at 50% 108%,color-mix(in srgb,var(--p) 30%,#fff) 0,var(--p) 52%,color-mix(in srgb,var(--p) 70%,#001830) 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 8px 14px -7px rgba(0,30,60,.8)}
+html[data-look=aero] body .project-star.project-star>svg{width:32px;height:32px;stroke:#fff;filter:drop-shadow(0 1px 1px rgba(0,20,40,.6))}
+
+/* ---------- Activity and Members ---------- */
+html[data-look=aero] body .frame-box{padding-top:0;border-color:rgba(9,82,130,.4);border-radius:10px;overflow:hidden;background:radial-gradient(220px circle at var(--lx,-400px) var(--ly,-400px),rgba(96,208,255,.42),transparent 75%),rgba(250,254,255,.9)!important;box-shadow:inset 0 0 0 1px #fff,0 14px 28px -20px rgba(6,60,100,.9)}
+html[data-look=aero] body .frame-box h2{margin:0 -8px 6px!important;padding:9px 14px;border-bottom:1px solid rgba(9,82,130,.3);background:linear-gradient(180deg,#f4fcff,#cfeaf8 49%,#b4dcf1 50%,#dbf3fd)!important;color:#0a2c45!important;font-weight:600;text-shadow:0 1px 0 #fff}
+html[data-look=aero] body .feed-login{border-color:rgba(9,82,130,.45);background:radial-gradient(260px circle at var(--lx,-400px) var(--ly,-400px),rgba(96,208,255,.4),transparent 75%),linear-gradient(180deg,#fff,#e6f6fd)!important;box-shadow:inset 0 2px 5px rgba(6,60,100,.14),0 1px 0 #fff}
+html[data-look=aero] body .feed-login b{border:1px solid #4f8a12;background:var(--gel)!important;color:#10320a!important;box-shadow:inset 0 1px 0 #fff}
+html[data-look=aero] body .feed-now a{border:1px solid rgba(255,255,255,.8);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05) 49%,transparent 50%),radial-gradient(90% 90% at 50% 125%,color-mix(in srgb,var(--c) 55%,#8ff0ff),transparent),linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 62%,#042848))!important;box-shadow:0 0 0 1px rgba(6,60,100,.5),0 14px 24px -16px #063c64}
+html[data-look=aero] body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul.members-list>li{border-radius:12px;border-color:rgba(9,82,130,.4)!important}
+html[data-look=aero] body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul.members-list>li::before{opacity:1;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.24) 49%,transparent 50%),radial-gradient(90% 130% at 50% 130%,rgba(255,255,255,.8),transparent 70%),linear-gradient(135deg,var(--h),var(--h2))!important}
+/* the picture in a pane of glass, like the user picture in the Start menu */
+html[data-look=aero] body.buddypress .bp-content #buddypress.buddypress-wrap :is(ul.members-list .item-avatar img,.new_member .bp-member-avatar-content img){border:1px solid rgba(6,60,100,.55)!important;border-radius:10px!important;outline:6px solid rgba(225,246,255,.82);outline-offset:0;box-shadow:0 0 0 7px rgba(6,60,100,.45),0 12px 20px -6px rgba(6,60,100,.7)!important}
+html[data-look=aero] body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul.members-list .item-avatar{margin-bottom:8px}
+html[data-look=aero] body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item.new_member .bp-member-activity-preview .bp-member-short-description{padding:24px 22px 24px 26px;gap:0 24px}
+html[data-look=aero] body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .bp-profile-button a.button{border-color:#1f6ea6!important;background:linear-gradient(180deg,#fff,#dff3fc 49%,#c5e8f8 50%,#eefaff)!important}
+html[data-look=aero] .feed-now [data-kind]{--c:#0860ab}html[data-look=aero] .feed-now [data-kind=event]{--c:#1f6f14}html[data-look=aero] .feed-now [data-kind=resolution]{--c:#a8243e}html[data-look=aero] .feed-now [data-kind=need]{--c:#5a3fae}

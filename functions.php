@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.43.0' );
+define( 'ASTRAVITA_VERSION', '1.44.0' );
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/data.php';
@@ -130,6 +130,7 @@ function astravita_buddypress_assets() {
 		$deps = wp_style_is( 'bp-nouveau', 'registered' ) ? array( 'astravita', 'bp-nouveau' ) : array( 'astravita' );
 		wp_enqueue_style( 'astravita-buddypress', get_template_directory_uri() . '/assets/css/buddypress.css', $deps, ASTRAVITA_VERSION );
 		wp_enqueue_style( 'astravita-social', get_template_directory_uri() . '/assets/css/social.css', array( 'astravita-buddypress' ), ASTRAVITA_VERSION );
+		wp_enqueue_style( 'astravita-people', get_template_directory_uri() . '/assets/css/people.css', array( 'astravita-social', 'astravita-finish' ), ASTRAVITA_VERSION ); // Activity and Members.
 	}
 }
 add_action( 'wp_enqueue_scripts', 'astravita_buddypress_assets', 20 );

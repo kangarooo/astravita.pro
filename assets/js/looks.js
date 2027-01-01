@@ -241,9 +241,26 @@
 				+ `<ellipse cy="526" rx="450" ry="30" fill="#063c64" opacity=".28"/><ellipse rx="630" ry="508" fill="url(#${id})" stroke="#e9fbff" stroke-width="9"/><ellipse rx="617" ry="495" fill="none" stroke="#06407a" stroke-opacity=".5" stroke-width="5"/></svg>`);
 		return t.content.firstChild;
 	}
+	/* light in the glass under the mouse, as on the Windows 7 taskbar; only the panel under it is painted again */
+	const PANE = '.card,.stat,.hero-signup,.cta,.frame-box,.bp-list>li,.feed-login,.season-step,.btn,.elementor-button,.look-wheel button';
+	let pane = null;
+	function light(e) {
+		const p = e.target.closest ? e.target.closest(PANE) : null;
+		if (pane && pane !== p) { pane.style.removeProperty('--lx'); pane.style.removeProperty('--ly'); }
+		pane = p;
+		if (!p) return;
+		const r = p.getBoundingClientRect();
+		p.style.setProperty('--lx', e.clientX - r.left + 'px'); p.style.setProperty('--ly', e.clientY - r.top + 'px');
+	}
 	function aero(on) {
-		document.querySelectorAll('.aero-orb').forEach(x => x.remove());
+		document.querySelectorAll('.aero-orb,.aero-air').forEach(x => x.remove());
+		removeEventListener('pointermove', light);
 		if (!on) return;
+		const air = document.createElement('div');   // bubbles that rise behind the page
+		air.className = 'aero-air'; air.setAttribute('aria-hidden', 'true');
+		air.innerHTML = '<i></i>'.repeat(8);
+		document.body.append(air);
+		if (matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', light, { passive: true });
 		document.querySelectorAll('.hero-logo,.dial').forEach((h, i) => {
 			const parts = [orb('avOrb' + i), orb('avShine' + i, true)];
 			if (h.matches('.dial')) parts.forEach(p => p.setAttribute('preserveAspectRatio', 'none'));   // round there

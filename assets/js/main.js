@@ -230,6 +230,22 @@
 		return (glass[kind] = c);
 	};
 	const INSIDE = ['sprout', 'fish', 'drop'];
+	const balloon = () => {   // 100 x 150, drawn once
+		if (glass.balloon) return glass.balloon;
+		const c = document.createElement('canvas'), g = c.getContext('2d'), TAU = Math.PI * 2;
+		c.width = 200; c.height = 300; g.scale(2, 2); g.translate(50, 50);
+		const skin = new Path2D('M0 -46C30 -46 46 -24 46 -2C46 24 20 42 11 58H-11C-20 42 -46 24 -46 -2C-46 -24 -30 -46 0 -46Z');
+		g.strokeStyle = '#5b3a16'; g.lineWidth = 1; g.beginPath(); g.moveTo(-10, 58); g.lineTo(-6, 74); g.moveTo(10, 58); g.lineTo(6, 74); g.stroke();
+		g.fillStyle = '#a8692a'; g.beginPath(); g.roundRect(-8, 73, 16, 12, 3); g.fill();
+		g.save(); g.clip(skin);
+		[['#0f74c8', 46], ['#fff', 34], ['#7ccf22', 22], ['#fff', 10]].forEach(([col, rx]) => { g.fillStyle = col; g.beginPath(); g.ellipse(0, 4, rx, 62, 0, 0, TAU); g.fill(); });
+		const s = g.createRadialGradient(-16, -22, 4, 0, 0, 62);
+		s.addColorStop(0, 'rgba(255,255,255,.7)'); s.addColorStop(0.4, 'rgba(255,255,255,.05)'); s.addColorStop(1, 'rgba(4,50,100,.5)');
+		g.fillStyle = s; g.fillRect(-50, -50, 100, 120);
+		g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(-12, -30, 20, 9, -0.35, 0, TAU); g.fill();
+		g.restore(); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.2; g.stroke(skin);
+		return (glass.balloon = c);
+	};
 
 	class Sky {
 		constructor(canvas) {
@@ -842,6 +858,15 @@
 				g.beginPath(); g.moveTo(-10, top * y0); g.bezierCurveTo(w * 0.3, top * y1, w * 0.6, top * (y2 + 0.35), w + 10, top * y2);
 				g.lineTo(w + 10, top * y2 + wd * 0.3); g.bezierCurveTo(w * 0.6, top * (y2 + 0.35) + wd, w * 0.3, top * y1 + wd, -10, top * y0 + 4); g.fill();
 			}
+			// the sun's rays
+			g.save(); g.translate(w * 0.84, h * 0.12);
+			for (let i = 0; i < 16; i++) {
+				const L = top * (0.9 + i * 7 % 5 * 0.16), f = g.createRadialGradient(0, 0, 20, 0, 0, L);
+				f.addColorStop(0, 'rgba(255,255,255,.34)'); f.addColorStop(1, 'rgba(255,255,255,0)');
+				g.rotate(TAU / 16 + (i % 3 - 1) * 0.05); g.fillStyle = f;
+				g.beginPath(); g.moveTo(0, 0); g.lineTo(L, -L * (0.03 + i % 4 * 0.012)); g.lineTo(L, L * (0.03 + i % 3 * 0.014)); g.fill();
+			}
+			g.restore();
 			const cloud = (x, y, s) => {
 				for (const [dx, dy, r] of [[-62, 8, 26], [-30, -8, 36], [8, -20, 44], [46, -4, 34], [76, 10, 22], [10, 10, 40]]) {
 					const f = g.createRadialGradient(x + dx * s, y + (dy - 10) * s, 0, x + dx * s, y + dy * s, r * s);
@@ -896,6 +921,13 @@
 				g.strokeStyle = i % 3 ? '#8ed53a' : '#5fae1c'; g.lineWidth = 1.8;
 				g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x, y - n * 0.6, x + lean, y - n); g.stroke();
 			}
+			for (let x = 41, i = 0; x < w; x += 74 + i * 37 % 91, i++) {   // daisies
+				const y = at(2, x) + (6 + i * 23 % 38) * k, r = (4.5 + i % 3 * 1.5) * k;
+				g.strokeStyle = '#4c9a14'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 1, y + r * 2.4); g.stroke();
+				g.fillStyle = '#fff';
+				for (let j = 0; j < 9; j++) { g.beginPath(); g.ellipse(x + Math.cos(j * TAU / 9) * r * 0.7, y + Math.sin(j * TAU / 9) * r * 0.5, r * 0.5, r * 0.24, j * TAU / 9, 0, TAU); g.fill(); }
+				g.fillStyle = '#ffc21f'; g.beginPath(); g.ellipse(x, y, r * 0.34, r * 0.28, 0, 0, TAU); g.fill();
+			}
 			for (let x = 23, i = 0; x < w; x += 61 + i * 13 % 47, i++) {   // dew
 				const y = at(2, x) + (12 + i * 17 % 34) * k, r = (3 + i % 3 * 1.6) * k, f = g.createRadialGradient(x, y + r * 0.5, 0, x, y, r);
 				f.addColorStop(0, 'rgba(255,255,255,.95)'); f.addColorStop(0.7, 'rgba(190,255,170,.5)'); f.addColorStop(1, 'rgba(40,110,20,.55)');
@@ -908,13 +940,18 @@
 			for (const [d, r, col] of [[0.2, 16, '190,255,120'], [0.36, 34, '255,255,255'], [0.5, 11, '120,220,255'], [0.62, 52, '200,245,255']]) {   // the sun in the lens
 				g.fillStyle = `rgba(${col},.2)`; g.beginPath(); g.arc(w * (0.84 - d * 0.75), h * 0.12 + top * d * 0.9, r * k, 0, TAU); g.fill();
 			}
+			for (let i = 0; i < 22; i++) {   // soft discs of light, out of focus
+				const x = (i * 0.618 % 1) * w, y = (i * 0.277 % 1) * top * 0.95, r = (10 + i * 29 % 46) * k;
+				g.fillStyle = `rgba(${['255,255,255', '214,255,150', '160,236,255'][i % 3]},${0.1 + i % 4 * 0.035})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+				g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.5; g.stroke();
+			}
 			this.land = { key, c };
 			return c;
 		}
 		/* Frutiger Aero look: hills, turbines and a lake under rising bubbles; clicks blow bubbles, comets are fish */
 		drawAero(t) {
 			const { ctx, w, h, mine } = this, now = performance.now(), TAU = Math.PI * 2;
-			const small = h < 560, k = small ? 0.62 : 1, top = Math.round(small ? h * 0.72 : Math.min(h * 0.5, innerHeight * 0.66));
+			const small = h < 560, k = small ? 0.62 : 1, top = Math.round(small ? h * 0.72 : Math.min(h * 0.45, innerHeight * 0.58));
 			if (this.hz !== top) { this.hz = top; this.c.parentElement.style.setProperty('--hz', top + 'px'); }
 			const T = calm() ? 9000 : t, n = calm() ? 0 : this.step || 1;
 			ctx.drawImage(this.aeroLand(top, k), 0, 0, w, h);
@@ -929,6 +966,26 @@
 				for (let b = 0; b < 3; b++) { ctx.rotate(TAU / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(7 * s * k, -H * 0.16, 0.6, -H * 0.5); ctx.quadraticCurveTo(-2.4 * s * k, -H * 0.2, 0, 0); ctx.fill(); ctx.stroke(); }
 				ctx.beginPath(); ctx.arc(0, 0, 4 * s * k, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore();
 			}
+			// a glossy balloon drifts over the hills
+			{
+				const s = 0.62 * k, x = ((T * 0.008 + w * 0.25) % (w + 200)) - 100, y = top * 0.3 + Math.sin(T * 0.0005) * 12;
+				ctx.drawImage(balloon(), x - 50 * s, y - 62 * s, 100 * s, 150 * s);
+			}
+			// butterflies over the grass
+			[[0.2, 0.7, '#ff8a1c', '#ffd34d'], [0.66, 0.62, '#1c8fe6', '#8fe2ff'], [0.9, 0.78, '#6cbf1a', '#dcff7a']].forEach(([fx, fy, a, b], i) => {
+				if (small && i === 2) return;
+				const q = T * 0.00022 + i * 2.1, x = w * fx + Math.sin(q) * 130 * k + Math.sin(q * 2.7) * 40 * k, y = top * fy + Math.cos(q * 1.6) * 52 * k + Math.sin(T * 0.004 + i) * 5;
+				const flap = calm() ? 0.8 : 0.3 + Math.abs(Math.sin(T * 0.011 + i)) * 0.7, s = (1 + i * 0.1) * (small ? 0.8 : 1);
+				ctx.save(); ctx.translate(x, y); ctx.rotate(Math.cos(q) * 0.35); ctx.scale(s, s);
+				for (const d of [-1, 1]) {
+					ctx.save(); ctx.scale(d * flap, 1);
+					ctx.fillStyle = a; ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(4, -18, 22, -22, 22, -9); ctx.bezierCurveTo(22, 0, 8, 3, 0, 1); ctx.bezierCurveTo(8, 2, 17, 6, 14, 13); ctx.bezierCurveTo(10, 19, 1, 10, 0, 3); ctx.fill();
+					ctx.fillStyle = b; ctx.beginPath(); ctx.ellipse(13, -9, 6, 4.4, -0.5, 0, TAU); ctx.fill();
+					ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(11, -13, 6, 1.8, -0.4, 0, TAU); ctx.fill();
+					ctx.restore();
+				}
+				ctx.fillStyle = '#0a2c45'; ctx.beginPath(); ctx.ellipse(0, 1, 1.5, 8, 0, 0, TAU); ctx.fill(); ctx.restore();
+			});
 			// light on the lake
 			ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
 			for (let i = 0; i < 26; i++) {

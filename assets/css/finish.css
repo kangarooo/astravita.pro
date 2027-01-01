@@ -59,14 +59,14 @@ html[data-look=minimal] body .project-star.project-star>svg{margin-right:auto;st
 html[data-look=access] body .project-star.project-star>i{opacity:.16}
 
 /* ---------- The Auseklis by "Get involved" (a plain five-point star before) ---------- */
-.cta-star{position:absolute;z-index:-1;right:clamp(28px,6vw,96px);top:50%;width:clamp(190px,23vw,310px);aspect-ratio:1;translate:0 -50%}
+.cta-star{position:absolute;z-index:-1;right:clamp(28px,6vw,96px);top:50%;width:clamp(150px,15vw,210px);aspect-ratio:1;translate:0 -50%}
 html body .cta .cta-star.cta-star>i{position:absolute;inset:0;background:url(../img/mark-star.svg) center/318% auto no-repeat!important;filter:drop-shadow(0 0 34px rgba(255,51,72,.45))}
 html:is([data-look=flowers],[data-look=amber],[data-look=aero]) body .cta .cta-star.cta-star>i{filter:drop-shadow(0 18px 20px rgba(60,20,10,.28))}
 html:is([data-look=paper],[data-look=woven],[data-look=minimal],[data-look=access]) body .cta .cta-star.cta-star>i{background:var(--red)!important;clip-path:var(--star8);filter:none}
 html:is([data-look=minimal],[data-look=access]) body .cta .cta-star.cta-star>i{background:#c41f2d!important}
 html[data-look=paper] body .cta .cta-star.cta-star>i{background:repeating-linear-gradient(48deg,var(--red) 0 2.5px,transparent 2.5px 9px)!important}
 html[data-look=woven] body .cta .cta-star.cta-star>i{background:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.14) 0 2px,transparent 2px 6px),var(--red)!important}
-.cta .orbits{right:calc(clamp(28px,6vw,96px) + clamp(190px,23vw,310px)/2 - min(620px,70vw)/2)}
+.cta .orbits{right:calc(clamp(28px,6vw,96px) + clamp(150px,15vw,210px)/2 - min(620px,70vw)/2)}
 @media (max-width:1100px){.cta-star{display:none}.cta .orbits{right:-12%}}
 
 /* ---------- Seasons: straight edges, and the steps to come can be read ---------- */
