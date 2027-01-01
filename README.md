@@ -101,5 +101,13 @@ Places on the left (the AstraVita bar plugin draws them), the page in the middle
 A bubble has a picture of what it is, the words and a button (Me too, Vote, Open), so people see that it can be pressed. It comes up from below, rises slowly and melts away higher up; under the mouse it stops and lights up. On phones it never lies on the log-in form: then it goes up, under the menu. The same words never float twice at once.
 
 ## Pages without a reload
+`assets/js/pages.js` fetches the next page and changes only its content. The menu, the palette, full screen and the look stay. It works on every page, the main page and the members' feed included.
 
-`assets/js/pages.js` (settings in `inc/ajax.php`) fetches the next page and changes only the content. It does so only when every script of that page is in its `KNOWN` list; any other page, the main page, log in, sign up and payments load in the usual way. A theme script that works on page content listens to `astravita:page` on `window`. After every change raise the version: open tabs then take it in by themselves at a quiet moment.
+- **Scripts of plugins:** `assets/js/keep.js`, the first thing in `<head>`, remembers what each script file attaches to the window, the document and the menu. When a page is left this is undone, and the scripts of the next page start as they would after a reload. A new plugin needs no change here. Scripts in `ONCE` (pages.js) listen for all pages and go on.
+- **When a script cannot start twice** (for example it declares a `const` outside a function), its pages load in the usual way for the rest of the visit.
+- **Another page opened:** the window gets the event `astravita:page`.
+- **Always a normal load:** log in, join, cart, checkout, my account, `/go`, wp-admin, the big text editor, the check for robots, other websites, and when the theme or a plugin has a new version.
+- `data-no-ajax` on a link, a form or a box around them switches it off there. Everything: Appearance > Customize > Astra Vita.
+- **Between sites of the network** (`name.astravita.pro`) a browser always loads anew. The AstraVita bar (`assets/go.js` there) makes that page ready while the mouse rests on the link.
+- **New version of the theme:** open tabs ask `astravita/v1/version` and take it in with the next page, while hidden, or after 20 quiet seconds, never while somebody types.
+

@@ -16,12 +16,24 @@ function astravita_ajax_on() {
 	return (bool) apply_filters( 'astravita_ajax', get_theme_mod( 'astravita_ajax', true ) && ! $form );
 }
 
+/* Before every other script: it has to see what they attach. */
+add_action(
+	'wp_head',
+	function () {
+		if ( astravita_ajax_on() ) {
+			wp_print_inline_script_tag( (string) file_get_contents( get_template_directory() . '/assets/js/keep.js' ), array( 'id' => 'astravita-keep' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- a file of the theme.
+		}
+	},
+	0
+);
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {
 		if ( ! astravita_ajax_on() ) {
 			return;
 		}
+		wp_add_inline_script( 'jquery-core', 'window.astravitaKeep&&astravitaKeep.jq();' );
 		wp_enqueue_script( 'astravita-pages', get_template_directory_uri() . '/assets/js/pages.js', array( 'astravita', 'astravita-looks' ), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_add_inline_script(
 			'astravita-pages',

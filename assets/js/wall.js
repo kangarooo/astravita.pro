@@ -7,7 +7,11 @@
  */
 (() => {
 	'use strict';
+	let here = new AbortController();
+	const start = left => {   // left: says when this page is left
 	const W = window.astravitaWall, hero = document.querySelector('.hero');
+	const addEventListener = (n, f, o) => window.addEventListener(n, f, { ...o, signal: left });
+	const setInterval = (f, ms) => { const i = window.setInterval(f, ms); left.addEventListener('abort', () => clearInterval(i)); return i; };
 	if (!W || (!hero && !W.idle)) return;   // Without the hero this is another page: bubbles come when nothing moves for a while.
 	const t = W.t, root = document.documentElement, DRAFT = 'avpr_draft', OFF = 'astravita-wall-off';
 	const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -224,6 +228,7 @@
 		}, STEP);
 	};
 	const begin = () => {
+		if (left.aborted) return;
 		if (!hero) { quiet(); return; }
 		mark();
 		wall.append(hide);
@@ -248,5 +253,18 @@
 		for (let n = items.length - 1; n > 0; n--) { const m = Math.floor(Math.random() * (n + 1)); [items[n], items[m]] = [items[m], items[n]]; }
 		items.sort((a, b) => !!a.example - !!b.example);   // real ones first
 		if (items.length) begin();
+	});
+	left.addEventListener('abort', () => { if (opened) { pushed = false; opened.remove(); } wall.remove(); });
+	};
+	let had = !!document.querySelector('.hero');
+	start(here.signal);
+	// Another page without a reload (pages.js). Between pages without the hero the bubbles just go on.
+	window.addEventListener('astravita:page', () => {
+		const has = !!document.querySelector('.hero');
+		if (!has && !had) return;
+		had = has;
+		here.abort();
+		here = new AbortController();
+		start(here.signal);
 	});
 })();

@@ -4,8 +4,9 @@
  * A link is fetched in the background (already when the mouse rests on it) and only the content changes: the menu,
  * the palette, full screen and the chosen look stay as they are. Theme scripts listen to "astravita:page" on window.
  *
- * Plugins do not expect this, so a page is opened this way only when every script on it is known to cope (KNOWN).
- * Any other page is loaded in the usual way, prepared in advance where the browser can do that.
+ * Plugins do not expect this. Scripts in ONCE listen to the whole document or belong to the menu, and go on. Every other script
+ * is ended with its page and started again for the next one (assets/js/keep.js remembers what it has attached).
+ * When a script cannot be started a second time, its pages are loaded in the usual way from then on.
  */
 (() => {
 	'use strict';
@@ -15,33 +16,34 @@
 
 	/* ---------- Scripts ---------- */
 	const path = u => new URL(u, location.href).pathname;
-	// They listen on the whole document, or belong to the menu: once is enough for every page.
-	const KNOWN = [
-		/^\/wp-includes\/js\/(jquery\/|heartbeat|dist\/(hooks|i18n|vendor\/moment))/,
+	const ONCE = [
+		/^\/wp-includes\/js\//, /\/vendor\//,
 		/\/plugins\/woocommerce\/assets\/js\/(jquery-blockui|js-cookie|sourcebuster|frontend\/(add-to-cart|woocommerce|order-attribution)(\.min)?\.js)/,
 		/\/plugins\/cloudprinter\/assets\/js\//,
 		/\/plugins\/astravita-pro-(ads|funding|kids-space|life-curriculum|organisations|share|tickets)\/assets\/js\//,
 		/\/plugins\/(astravita-meta-menu|astravitapro-spread|astravitapro-promo|bp-activity-social-share|hostinger-reach)\//,
+		/\/plugins\/astravitapro-referral\/assets\/share\.js/,
 		/\/plugins\/astravitapro-search\/assets\/(engine|keywords)\.js/,
-		/\/plugins\/astravitapro-voice\/assets\/(votes|sheet|after)\.js/,
-		/\/plugins\/buddypress\/bp-core\/js\/(jquery-query|vendor\/(jquery-cookie|jquery-scroll-to|livestamp))/,
+		/\/plugins\/buddypress\/bp-core\/js\/jquery-query/,
 		/\/plugins\/buddypress\/bp-templates\/bp-nouveau\/js\/buddypress-(nouveau|activity)(\.min)?\.js/,
 		/\/plugins\/elementor\/assets\/js\/(webpack\.runtime|frontend-modules|frontend)(\.min)?\.js/,
-		/\/themes\/[^/]+\/assets\/js\/(main|looks|access|wall|pages|frame)\.js/,
-		/^\/cdn-cgi\/scripts\/.*email-decode/,
+		/\/themes\/[^/]+\/assets\/js\/(main|looks|access|wall|pages)\.js/,
 	];
-	// These look through the content when they start and leave nothing behind: they start again for every page.
-	const AGAIN = [/\/themes\/[^/]+\/assets\/js\/frame\.js/, /^\/cdn-cgi\/scripts\/.*email-decode/];
+	const MENU = /\/astravita-meta-menu\/assets\/(bar|deep|news|search)\.js/;
+	const keep = window.astravitaKeep;
+	if (!keep) return;
+	const ends = by => by === '#main' || !is(ONCE, by);   // belongs to one page
 	const local = s => s.src && new URL(s.src, location.href).origin === location.origin;
 	const ran = new Map([...document.scripts].filter(local).map(s => [path(s.src), s.src]));
 	const is = (list, p) => list.some(r => r.test(p));
+	const OWN = 'astravita-own-load';
+	let alone = [];   // scripts that could not be started a second time
+	try { alone = JSON.parse(sessionStorage.getItem(OWN)) || []; } catch (e) { /* no storage */ }
 
 	/* ---------- Which links ---------- */
 	const NEVER = /^\/(wp-admin|wp-json|wp-content|wp-includes|cdn-cgi)(\/|$)|\.[a-z0-9]{2,5}$|\/(feed|cart|checkout|my-account|register|activate|logout|go)(\/|$)/i;
 	const ASKS = /[?&](_wpnonce|nonce|action|add-to-cart|look|look-demo|fx|preview|elementor-preview|customize_changeset_uuid|download|key)(=|&|$)/i;
 	const SEEN = /\/(messages|notifications)(\/|$)/;   // opening these marks things as read: never in advance
-	const home = path(cfg.home);
-	const isHome = u => u.pathname === home;
 	const hereIsHome = () => document.body.classList.contains('av-home');
 	function wanted(a) {
 		if (!a || !a.href || a.hasAttribute('download') || (a.target && a.target !== '_self') || a.closest('[data-no-ajax],#wpadminbar')) return null;
@@ -84,7 +86,6 @@
 	function ahead(a) {
 		const u = wanted(a);
 		if (!u || thrifty || SEEN.test(u.pathname) || key(u) === location.pathname + location.search) return;
-		if (isHome(u) || hereIsHome()) { prepare(u); return; }
 		get(u).then(p => { if (!judge(read(p))) prepare(u); }).catch(() => {});
 	}
 	let resting = 0;
@@ -105,18 +106,16 @@
 		const has = (x, c) => x.body.classList.contains(c);
 		const now = contentOf(document), next = contentOf(d);
 		if (!now || !next || themeOf(d) !== mine || api(d) !== api(document)) return false;   // another site, or a new version of the theme
-		if (has(d, 'av-home') || hereIsHome()) return false;                                   // the main page has its own opening
 		if (has(d, 'logged-in') !== has(document, 'logged-in')) return false;
-		if (!!d.querySelector('#avtp-bar .avtp-rail--left') !== !!document.querySelector('#avtp-bar .avtp-rail--left')) return false;
-		if (root.hasAttribute('data-avtp-deep')) return false;                                 // the menu plugin moves through pages in its own way
-		if (next.querySelector('#bp-nouveau-activity-form,#whats-new-form,.wp-editor-area,[data-turnstile],.cf-turnstile')) return false;   // writing fields with much behind them
+		if (!!d.getElementById('avtp-bar') !== !!document.getElementById('avtp-bar')) return false;
+		if (next.querySelector('.wp-editor-area,[data-turnstile],.cf-turnstile')) return false;   // the big editor and the check for robots
+		const there = new Set([...document.scripts].filter(s => s.src).map(s => s.src.split('?')[0]));
 		for (const s of d.querySelectorAll('script[src]')) {
-			if (!local(s)) { if (next.contains(s)) return false; continue; }
-			const p = path(s.getAttribute('src'));
-			if (!is(KNOWN, p)) return false;
+			const src = new URL(s.getAttribute('src'), location.href).href, p = path(src);
+			if (new URL(src).origin !== location.origin) { if (next.contains(s) || !there.has(src.split('?')[0])) return false; continue; }
+			if (alone.includes(src)) return false;
 			const old = ran.get(p);
-			if (old && old !== new URL(s.getAttribute('src'), location.href).href) return false;   // a plugin has been updated
-			if (old && /\/astravitapro-voice\//.test(p) && next.querySelector('.avv[data-vote],.avv-form')) return false;   // a vote starts with its script
+			if (old && old !== src) return false;   // a plugin has been updated
 		}
 		return true;
 	}
@@ -156,21 +155,38 @@
 	async function scripts(d) {
 		const main = contentOf(d);
 		const before = n => [...ran.keys()].some(p => p.includes(n)), bp = before('buddypress-nouveau') && window.bp && window.bp.Nouveau, feed = before('buddypress-activity');
+		let broken = null, now = '';
+		const fault = e => { if (now && e.filename && path(e.filename) === path(now)) broken = now; };
+		window.addEventListener('error', fault);
+		keep.late = true;
+		// building blocks that scripts fill in, such as those of the post field
+		for (const s of d.querySelectorAll('script[id][type^="text/"]')) if (!main.contains(s) && !isCode(s)) { const old = document.getElementById(s.id), n = document.importNode(s, true); if (old) old.replaceWith(n); else document.body.append(n); }
 		for (const s of d.querySelectorAll('script')) {
 			if (main.contains(s) || !isCode(s)) continue;
 			if (s.getAttribute('src')) {
 				const p = path(s.getAttribute('src'));
-				if (!local(s) || (ran.has(p) && !is(AGAIN, p))) continue;
+				if (new URL(s.getAttribute('src'), location.href).origin !== location.origin || (ran.has(p) && is(ONCE, p))) continue;
+				const again = ran.has(p);
 				ran.set(p, new URL(s.getAttribute('src'), location.href).href);
+				now = again ? ran.get(p) : '';
 				await exec(s);
+				now = '';
 			} else if (/-js-(extra|before|after|translations)$/.test(s.id)) {
 				const handle = s.id.replace(/-js-(extra|before|after|translations)$/, '');
 				const file = d.getElementById(handle + '-js');
-				const first = file && !ran.has(path(file.getAttribute('src')));
+				const first = file && file.getAttribute('src') && !(ran.has(path(file.getAttribute('src'))) && is(ONCE, path(file.getAttribute('src'))));
 				// settings of a script that runs now, or of BuddyPress and Elementor, which start again below
 				if (first || /^(bp-nouveau|elementor-frontend)$/.test(handle)) await exec(s);
 			}
 		}
+		keep.late = false;
+		window.removeEventListener('error', fault);
+		if (broken) {
+			alone.push(broken);
+			try { sessionStorage.setItem(OWN, JSON.stringify(alone)); usual('', true); } catch (e) { /* no storage: stays as it is */ }
+			return;
+		}
+		keep.jq();
 		const $ = window.jQuery;
 		if (!$) return;
 		if (bp && d.getElementById('buddypress')) {
@@ -190,9 +206,22 @@
 	}
 
 	/* ---------- What stays is told where we are ---------- */
+	// The menu of the main page for visitors has no sides: then the whole menu is changed, and its scripts start again
+	const sides = d => { const b = d.getElementById('avtp-bar'); return b ? [!!b.querySelector('.avtp-rail--left'), !!b.querySelector('.avtp-rail--right')].join() : ''; };
+	function otherMenu(d) {
+		if (sides(d) === sides(document)) return false;
+		keep.drop(by => MENU.test(by));
+		document.querySelectorAll('#avs,#avs-tip').forEach(e => e.remove());
+		document.getElementById('avtp-bar').replaceWith(document.importNode(d.getElementById('avtp-bar'), true));
+		[...root.attributes].forEach(a => { if (/^data-avtp-/.test(a.name) && !/-(focus|deep)$/.test(a.name)) root.removeAttribute(a.name); });
+		[...d.documentElement.attributes].forEach(a => { if (/^data-avtp-/.test(a.name)) root.setAttribute(a.name, a.value); });
+		d.head.querySelectorAll('script:not([src])').forEach(s => { if (/avtpSides/.test(s.textContent)) { const n = document.createElement('script'); n.textContent = s.textContent; document.head.append(n); n.remove(); } });
+		[...ran.keys()].forEach(p => { if (MENU.test(p)) ran.delete(p); });
+		return true;
+	}
 	function menus(d) {
 		const bar = document.getElementById('avtp-bar'), next = d.getElementById('avtp-bar');
-		if (bar && next) {
+		if (bar && next && !otherMenu(d)) {
 			bar.querySelectorAll('a[aria-current]').forEach(a => { a.removeAttribute('aria-current'); a.classList.remove('is-active'); });
 			next.querySelectorAll('a[aria-current]').forEach(a => {
 				const kind = a.classList[0] && a.classList[0] !== 'is-active' ? '.' + CSS.escape(a.classList[0]) : ':not([class]),a[class=""]';
@@ -252,7 +281,6 @@
 
 	async function go(u, back) {
 		const me = ++turn, href = u.href;
-		if (!back && (isHome(u) || hereIsHome())) { usual(href); return; }
 		busy(true);
 		let d, page, apply;
 		try {
@@ -263,6 +291,7 @@
 			apply = await styles(d);
 		} catch (e) { if (me === turn) usual(href, back); return; }
 		if (me !== turn) return;
+		if (!keep.leave(ends)) { usual(href, back); return; }   // something is not saved: the browser asks
 
 		const where = new URL(page.url);
 		where.hash = u.hash;
@@ -273,6 +302,7 @@
 		history.scrollRestoration = 'manual';
 		shown = where.pathname + where.search;
 		const wasElementor = hadElementor();
+		keep.drop(ends);
 		apply();
 		head(d);
 		const main = body(d);
@@ -311,18 +341,29 @@
 		if (key(u) === shown && !u.hash) { get(u, true); }   // the same page again: fresh
 		go(u);
 	});
+	// Search fields and filters
+	addEventListener('submit', e => {
+		const f = e.target, by = e.submitter;
+		if (e.defaultPrevented || update.ready || (f.getAttribute('method') || 'get').toLowerCase() !== 'get' || (by && (by.formMethod === 'post' || by.formTarget)) || (f.target && f.target !== '_self') || f.closest('[data-no-ajax],#wpadminbar')) return;
+		const to = new URL((by && by.hasAttribute('formaction') && by.formAction) || f.getAttribute('action') || location.href, location.href);
+		to.search = new URLSearchParams([...new FormData(f, by)].filter(([, v]) => typeof v === 'string')).toString();
+		const u = fits(to.href);
+		if (!u) return;
+		e.preventDefault();
+		go(u);
+	});
 	// Scripts that go to another page themselves, such as the search menu
 	if (window.navigation && window.navigation.addEventListener) window.navigation.addEventListener('navigate', e => {
 		if (leaving || e.navigationType !== 'push' || !e.cancelable || e.hashChange || e.formData || e.downloadRequest !== null || update.ready || e.userInitiated) return;
 		const u = fits(e.destination.url);
-		if (!u || isHome(u) || hereIsHome() || e.destination.sameDocument || root.hasAttribute('data-avtp-deep')) return;
-		try { if (sessionStorage.getItem('avtpDeep')) return; } catch (x) { /* no storage */ }
+		if (!u || e.destination.sameDocument) return;
 		e.preventDefault();
 		go(u);
 	});
 	addEventListener('popstate', () => {
 		const now = location.pathname + location.search;
 		if (now === shown) return;   // a card that was closed, or a place on this page
+		if (location.pathname === shown.split('?')[0] && keep.has('popstate', ends)) { shown = now; return; }   // the page moves by itself, such as the scenes of a story
 		go(new URL(location.href), (history.state && history.state.avY) || 0.01);
 	});
 	let noted = 0;
