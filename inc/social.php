@@ -44,3 +44,15 @@ function astravita_page_cover() {
 		echo '<div class="cover own-look"' . ( $url ? ' style="background-image:url(' . esc_url( $url ) . ')"' : '' ) . '></div>';
 	}
 }
+
+/**
+ * The feed is never kept by a page cache: a member must not get the page of a visitor, which has no place to write.
+ */
+function astravita_feed_fresh() {
+	if ( function_exists( 'bp_is_activity_directory' ) && bp_is_activity_directory() ) {
+		defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
+		do_action( 'litespeed_control_set_nocache', 'astravita feed' );
+		nocache_headers();
+	}
+}
+add_action( 'template_redirect', 'astravita_feed_fresh', 1 );

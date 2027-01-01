@@ -16,6 +16,9 @@ $astravita_feed = $astravita_home ? (string) apply_filters( 'astravita_wall_feed
 		<h1 class="bp-title<?php echo $astravita_home ? ' screen-reader-text' : ''; ?>"><?php the_title(); ?></h1>
 	<?php endif; ?>
 	<?php do_action( 'astravita_title_end' ); // Invite and Share of AstraVita Spread. ?>
+	<?php if ( $astravita_home && ! is_user_logged_in() ) : // The place to write is there for visitors too, and says what it needs. ?>
+		<a class="feed-login" href="<?php echo esc_url( wp_login_url( bp_get_activity_directory_permalink() ) ); ?>"><span><?php esc_html_e( 'What’s new?', 'astravita' ); ?></span><b><?php esc_html_e( 'Log in to write', 'astravita' ); ?></b></a>
+	<?php endif; ?>
 	<?php if ( $astravita_feed ) : ?>
 		<section class="feed-now own-look" data-frame-now="<?php echo esc_url( $astravita_feed ); ?>" data-max="8" data-by="<?php /* translators: 1: kind of post, 2: name of a member */ esc_attr_e( '%1$s by %2$s', 'astravita' ); ?>" aria-label="<?php esc_attr_e( 'Happening now', 'astravita' ); ?>" hidden><ul></ul></section>
 	<?php endif; ?>
