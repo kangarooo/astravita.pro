@@ -16,7 +16,7 @@ $astravita_socials = array_filter(
 	)
 );
 ?>
-<?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'footer' ) ) : ?>
+<?php if ( ! astravita_framed() && ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'footer' ) ) ) : // In the frame the right column ends with these links. ?>
 <div class="josta" data-josta aria-hidden="true"><i></i></div>
 <footer class="site-footer">
 	<div class="wrap">

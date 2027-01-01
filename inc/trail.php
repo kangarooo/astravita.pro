@@ -1,6 +1,9 @@
 <?php
 /**
- * The path above the title of every inner page: AstraVita › Have your say › Make a vote.
+ * The way back above the title: AstraVita › Have your say, over the title "Make a vote".
+ *
+ * It is not shown when it has nothing to add: the page itself is the title right below, and the logo leads to the
+ * front page. So a page straight under the front page has no path at all.
  *
  * The theme builds and shows it. Plugins only add their own steps, and may name the screen:
  *
@@ -47,6 +50,9 @@ function astravita_trail( $id = 0 ) {
 		}
 	}
 	$steps = (array) apply_filters( 'astravita_trail', $steps, $id );
+	if ( ! $steps ) {
+		return array();
+	}
 	array_unshift( $steps, array( astravita_home_label(), home_url( '/' ) ) );
 	return $steps;
 }

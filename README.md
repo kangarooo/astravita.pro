@@ -90,3 +90,9 @@ One menu in every look (`inc/looks.php`, `assets/css/looks.css`, `assets/js/look
 - **Wheel of designs:** click a name, ▲ ▼, arrow keys, mouse wheel or a finger. Its colours are the `--m-…` variables; a new look needs a line there.
 - **Full screen:** class `is-full` on `<html>` hides every menu and popup, only the logo stays. Esc, the logo, Ctrl+K or Alt+M bring them back. It also ends the menu plugin's own hidden mode (`data-avtp-focus`).
 - **Accessibility:** the options work in every look (attributes `data-a-…` on `<html>`). Only the three strong colour choices change to the Accessible look; "As in the design" goes back.
+
+## One frame for every inner page
+Places on the left (the AstraVita bar plugin draws them), the page in the middle, "Goes well with this" and "Happening now" on the right, under the page on phones. Code: `inc/frame.php`, `template-parts/frame-side.php`, `assets/css/frame.css`. Every link stands once: the right column leaves out what the left side already has (`AVTP_Sides::left_urls()`), and only the front page and the login page have the big footer.
+- `astravita_next`: which places go well with a section. `astravita_next_places`: add a place.
+- The path above the title is shown only when there is a step between the front page and this page.
+- The addresses are kept in one option for a day; "Happening now" is read by the browser from the cached list of the front page wall.

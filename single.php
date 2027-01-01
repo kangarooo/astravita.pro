@@ -9,6 +9,7 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
+	astravita_frame_open();
 	get_template_part(
 		'template-parts/page-hero',
 		null,
@@ -47,6 +48,7 @@ while ( have_posts() ) :
 	if ( comments_open() || get_comments_number() ) {
 		comments_template();
 	}
+	astravita_frame_close();
 endwhile;
 
 get_footer();

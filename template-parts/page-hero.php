@@ -10,15 +10,16 @@
 $astravita_args = wp_parse_args( $args ?? array(), array( 'title' => '', 'kicker' => '', 'meta' => '', 'trail' => array() ) );
 ?>
 <header class="page-hero">
-	<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-	<canvas class="sky" data-constellation data-density="0.6" aria-hidden="true"></canvas>
+	<?php if ( ! astravita_framed() ) : // In the frame the title is a line, without a sky. ?>
+		<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+		<canvas class="sky" data-constellation data-density="0.6" aria-hidden="true"></canvas>
+	<?php endif; ?>
 	<div class="wrap">
 		<?php if ( $astravita_args['trail'] ) : ?>
 			<nav class="trail reveal" aria-label="<?php esc_attr_e( 'You are here', 'astravita' ); ?>"><ol>
 				<?php foreach ( $astravita_args['trail'] as $astravita_step ) : ?>
 					<li><a href="<?php echo esc_url( $astravita_step[1] ); ?>"><?php echo esc_html( $astravita_step[0] ); ?></a></li>
 				<?php endforeach; ?>
-				<li class="trail-now"><span aria-current="page"><?php echo esc_html( wp_strip_all_tags( $astravita_args['title'] ) ); ?></span></li>
 			</ol></nav>
 		<?php elseif ( $astravita_args['kicker'] ) : ?>
 			<span class="kicker reveal"><?php echo esc_html( $astravita_args['kicker'] ); ?></span>

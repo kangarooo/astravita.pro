@@ -18,6 +18,7 @@ if ( is_search() ) {
 	$astravita_title = __( 'Latest news', 'astravita' );
 }
 
+astravita_frame_open();
 get_template_part( 'template-parts/page-hero', null, array( 'title' => $astravita_title, 'trail' => astravita_trail() ) );
 ?>
 <div class="wrap">
@@ -47,4 +48,5 @@ get_template_part( 'template-parts/page-hero', null, array( 'title' => $astravit
 	<?php endif; ?>
 </div>
 <?php
+astravita_frame_close();
 get_footer();

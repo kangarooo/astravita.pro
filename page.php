@@ -12,11 +12,14 @@ while ( have_posts() ) :
 
 	// BuddyPress screens: compact social layout, no big page title.
 	if ( function_exists( 'is_buddypress' ) && is_buddypress() ) {
+		astravita_frame_open();
 		get_template_part( 'template-parts/buddypress-page' );
+		astravita_frame_close();
 		continue;
 	}
 
-	$astravita_elementor = class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->documents->get( get_the_ID() ) && \Elementor\Plugin::$instance->documents->get( get_the_ID() )->is_built_with_elementor();
+	$astravita_elementor = astravita_is_elementor( get_the_ID() );
+	astravita_frame_open( $astravita_elementor );
 
 	if ( ! $astravita_elementor ) {
 		get_template_part( 'template-parts/page-hero', null, array( 'title' => astravita_screen_title( get_the_ID() ), 'trail' => astravita_trail( get_the_ID() ) ) );
@@ -36,6 +39,7 @@ while ( have_posts() ) :
 	if ( comments_open() || get_comments_number() ) {
 		comments_template();
 	}
+	astravita_frame_close();
 endwhile;
 
 get_footer();
