@@ -49,7 +49,7 @@ body.buddypress .frame .bp-title{margin:0 0 14px;font-size:clamp(1.5rem,2.2vw,2r
 
 /* Two columns inside the page only when the page itself has room for them */
 @container frame (max-width:1239px){
-	.frame :is(.avv-lay,.avpr-both),.frame .avpr.avpr-page-res,.frame .avpr.avpr-page-res.is-one{grid-template-columns:minmax(0,1fr)}
+	.frame:not(.frame--wide) :is(.avv-lay,.avpr-both),.frame:not(.frame--wide) .avpr.avpr-page-res,.frame:not(.frame--wide) .avpr.avpr-page-res.is-one{grid-template-columns:minmax(0,1fr)}
 }
 
 /* The look button stands in the left side, not on the text */
