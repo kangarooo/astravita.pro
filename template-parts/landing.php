@@ -83,7 +83,7 @@ $astravita_signup   = isset( $args['signup'] ) ? $args['signup'] : '';
 		<div class="intro-grid">
 			<div class="reveal">
 				<span class="kicker"><?php esc_html_e( 'What is Astra Vita', 'astravita' ); ?></span>
-				<h2 class="h-lg" style="margin-top:.6em"><?php esc_html_e( 'Connected projects, shared capabilities', 'astravita' ); ?></h2>
+				<h2 class="h-lg"><?php esc_html_e( 'Connected projects, shared capabilities', 'astravita' ); ?></h2>
 			</div>
 			<p class="scrub" data-scrub data-highlight="<?php echo esc_attr( __( 'open,ecosystem,Latvia,purpose', 'astravita' ) ); ?>"><?php echo esc_html( astravita_opt( 'astravita_intro' ) ); ?></p>
 		</div>
@@ -150,7 +150,7 @@ $astravita_signup   = isset( $args['signup'] ) ? $args['signup'] : '';
 	<div class="wrap principles-grid">
 		<div class="sticky reveal">
 			<span class="kicker"><?php esc_html_e( 'Principles', 'astravita' ); ?></span>
-			<h2 class="h-lg" style="margin-top:.6em"><?php esc_html_e( 'Non-negotiable operating principles', 'astravita' ); ?></h2>
+			<h2 class="h-lg"><?php esc_html_e( 'Non-negotiable operating principles', 'astravita' ); ?></h2>
 			<p class="lead"><?php esc_html_e( 'AI supports human judgment. It never replaces it.', 'astravita' ); ?></p>
 		</div>
 		<div>
@@ -175,8 +175,8 @@ $astravita_signup   = isset( $args['signup'] ) ? $args['signup'] : '';
 				<g class="o1"><circle cx="200" cy="200" r="190"/><circle cx="390" cy="200" r="5" fill="#f0c06a" stroke="none"/></g>
 				<g class="o2"><circle cx="200" cy="200" r="135"/><circle cx="200" cy="65" r="6" fill="#41d99a" stroke="none"/></g>
 				<g class="o3"><circle cx="200" cy="200" r="80"/><circle cx="120" cy="200" r="4" fill="#5cc8ff" stroke="none"/></g>
-				<path d="M200 168 l9.4 19.2 21.2 3.1-15.3 14.9 3.6 21.1L200 216.3l-18.9 10 3.6-21.1-15.3-14.9 21.2-3.1z" fill="#ff3348" style="filter:drop-shadow(0 0 18px #ff3348)"/>
 			</svg>
+			<div class="cta-star" aria-hidden="true"><i></i></div>
 			<div class="cta-content">
 				<span class="kicker"><?php esc_html_e( 'Get involved', 'astravita' ); ?></span>
 				<h2 class="h-xl" style="margin:.4em 0 .3em"><?php esc_html_e( 'Volunteer, partner or follow along', 'astravita' ); ?></h2>

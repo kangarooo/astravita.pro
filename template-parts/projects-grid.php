@@ -22,15 +22,13 @@ $astravita_projects = astravita_projects();
 			<div class="project-grid">
 				<?php foreach ( $astravita_projects as $astravita_i => $astravita_p ) : ?>
 					<a class="card project tilt reveal" style="--d:<?php echo esc_attr( ( $astravita_i % 3 ) * 0.1 ); ?>s" href="<?php echo esc_url( $astravita_p['url'] ); ?>">
-						<span class="star-node" aria-hidden="true"></span>
 						<span class="project-top">
+							<span class="project-star p-<?php echo esc_attr( $astravita_p['icon'] ); ?>" aria-hidden="true"><i></i><?php echo astravita_icon( $astravita_p['icon'] ); // phpcs:ignore ?><span class="star-node"></span></span>
 							<span class="badge badge--<?php echo esc_attr( $astravita_p['status'] ); ?>"><?php echo esc_html( astravita_status_label( $astravita_p['status'] ) ); ?></span>
 						</span>
-						<span class="num"><?php echo esc_html( sprintf( '%02d', $astravita_i + 1 ) ); ?></span>
 						<h3><?php echo esc_html( $astravita_p['title'] ); ?></h3>
 						<p><?php echo esc_html( $astravita_p['text'] ); ?></p>
 						<span class="go"><?php esc_html_e( 'Explore project', 'astravita' ); ?> <?php echo astravita_icon( 'arrow' ); // phpcs:ignore ?></span>
-						<span class="glyph"><?php echo astravita_icon( $astravita_p['icon'] ); // phpcs:ignore ?></span>
 					</a>
 				<?php endforeach; ?>
 			</div>

@@ -1,0 +1,118 @@
+/* The finish, loaded last: type, project cards, the Auseklis by "Get involved", the old Hostinger AI pages and motion.
+   It works in every look: colours come from the look's own variables; what differs says so. */
+
+:root{
+	--star8:polygon(32.5% 0,50% 17.5%,67.5% 0,67.5% 32.5%,100% 32.5%,82.5% 50%,100% 67.5%,67.5% 67.5%,67.5% 100%,50% 82.5%,32.5% 100%,32.5% 67.5%,0 67.5%,17.5% 50%,0 32.5%,32.5% 32.5%);
+	--spring:cubic-bezier(.34,1.36,.64,1);
+}
+html{min-height:100%} /* on a short page the background would end, and start again, where the page ends */
+
+/* ---------- Type ---------- */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+:is(h1,h2,h3,.h-xl,.h-lg){word-spacing:.06em}
+h3{line-height:1.22;letter-spacing:-.012em}
+.h-xl{font-size:clamp(2.1rem,4.7vw,4rem)}
+.section{padding-block:clamp(72px,9.5vw,132px)}
+.kicker:not(.hero-kicker){margin-bottom:1.5em}
+.section-head{align-items:end}
+.footer-grid h4{margin-bottom:1.3em}
+.footer-grid ul{gap:.7em}
+
+/* the line on the bright horizon gets its own ground */
+html body .kicker.hero-kicker{padding:.7em 1.3em;border-radius:99px;background-color:rgba(6,9,21,.66)!important}
+html:is([data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero]) body .kicker.hero-kicker{background-color:var(--ink-2)!important}
+html[data-look=woven] body .kicker.hero-kicker{border-radius:3px}
+html[data-look=access] body .kicker.hero-kicker{padding:0;background-color:transparent!important}
+html[data-look=paper] body .kicker.hero-kicker{padding:.15em .6em;background-color:transparent!important}
+
+/* ---------- Space: far stars behind the whole page, drawn once ---------- */
+html:is(:not([data-look]),[data-look=space]) body{
+	background-image:
+		radial-gradient(1.2px 1.2px at 70px 90px,rgba(255,255,255,.7),transparent),
+		radial-gradient(1px 1px at 210px 330px,rgba(190,215,255,.6),transparent),
+		radial-gradient(1.5px 1.5px at 390px 180px,rgba(255,225,170,.6),transparent),
+		radial-gradient(1px 1px at 520px 470px,rgba(255,255,255,.5),transparent),
+		radial-gradient(1.2px 1.2px at 610px 60px,rgba(190,215,255,.55),transparent),
+		radial-gradient(1px 1px at 130px 560px,rgba(255,255,255,.45),transparent),
+		radial-gradient(1px 1px at 460px 620px,rgba(255,190,190,.5),transparent);
+	background-size:680px 680px;
+}
+
+/* ---------- Cards ---------- */
+.card{transition:transform .35s var(--ease),border-color .25s,opacity .5s var(--ease) var(--d,0s),translate .5s var(--ease) var(--d,0s)}
+.project{min-height:0;padding:28px 28px 26px}
+.project-top{align-items:flex-start}
+.project h3{margin:1.15em 0 .4em;padding-top:0}
+.project .go{margin-top:auto;padding-top:1.5em}
+.p-target{--p:#ff707b;--pl:#b3202b}.p-leaf{--p:#41d99a;--pl:#1a7040}.p-terminal{--p:#5cc8ff;--pl:#1f5fae}
+.p-people{--p:#f0c06a;--pl:#855200}.p-shield{--p:#b0a4ff;--pl:#5746bd}.p-signal{--p:#ffa468;--pl:#a53c0c}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) .project-star{--p:var(--pl)}
+.project-star{position:relative;display:grid;place-items:center;flex:none;width:92px;height:92px;margin:-4px 0 0 -4px}
+html body .project-star.project-star>i{position:absolute;inset:0;clip-path:var(--star8);background:linear-gradient(145deg,var(--p),color-mix(in srgb,var(--p) 45%,transparent))!important;opacity:.26;transition:transform .7s var(--spring),opacity .25s}
+html body .project-star.project-star>svg{position:relative;width:34px;height:34px;fill:none;stroke:var(--p);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.project .project-star .star-node{top:13px;right:13px;width:7px;height:7px}
+@media (hover:hover){.project:hover .project-star>i{transform:rotate(90deg);opacity:.42}}
+html[data-look=minimal] .project-star{width:60px;height:60px;margin:0}
+html[data-look=minimal] body .project-star.project-star>i{opacity:0}
+html[data-look=minimal] body .project-star.project-star>svg{margin-right:auto;stroke:var(--text)}
+html[data-look=access] body .project-star.project-star>i{opacity:.16}
+
+/* ---------- The Auseklis by "Get involved" (a plain five-point star before) ---------- */
+.cta-star{position:absolute;z-index:-1;right:clamp(28px,6vw,96px);top:50%;width:clamp(190px,23vw,310px);aspect-ratio:1;translate:0 -50%}
+html body .cta .cta-star.cta-star>i{position:absolute;inset:0;background:url(../img/mark-star.svg) center/318% auto no-repeat!important;filter:drop-shadow(0 0 34px rgba(255,51,72,.45))}
+html:is([data-look=flowers],[data-look=amber],[data-look=aero]) body .cta .cta-star.cta-star>i{filter:drop-shadow(0 18px 20px rgba(60,20,10,.28))}
+html:is([data-look=paper],[data-look=woven],[data-look=minimal],[data-look=access]) body .cta .cta-star.cta-star>i{background:var(--red)!important;clip-path:var(--star8);filter:none}
+html:is([data-look=minimal],[data-look=access]) body .cta .cta-star.cta-star>i{background:#c41f2d!important}
+html[data-look=paper] body .cta .cta-star.cta-star>i{background:repeating-linear-gradient(48deg,var(--red) 0 2.5px,transparent 2.5px 9px)!important}
+html[data-look=woven] body .cta .cta-star.cta-star>i{background:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.14) 0 2px,transparent 2px 6px),var(--red)!important}
+.cta .orbits{right:calc(clamp(28px,6vw,96px) + clamp(190px,23vw,310px)/2 - min(620px,70vw)/2)}
+@media (max-width:1100px){.cta-star{display:none}.cta .orbits{right:-12%}}
+
+/* ---------- Seasons: straight edges, and the steps to come can be read ---------- */
+html:not([data-look=paper]) body .season-step.on{transform:none}
+@media (prefers-reduced-motion:no-preference){html:is(:not([data-look]),[data-look=space]) .season-step:not(.on){opacity:.78}}
+
+/* ---------- Pages made by Hostinger AI (About, Projects, Contact): the theme's type and colours.
+   Only their own elements, whose names start with "hai"; pages built by hand in Elementor stay as they were made. ---------- */
+html:not([data-look=paper]) body [class*=elementor-element-hai]{font-family:var(--font-body)}
+html:not([data-look=paper]) body [class*=elementor-element-hai] :is(p,li,a,span,.elementor-widget-container){font-family:var(--font-body)!important}
+html:not([data-look=paper]) body [class*=elementor-element-hai] :is(h1,h2,h3,h4).elementor-heading-title{font-family:var(--font-display)!important;font-weight:600!important;line-height:1.1!important;letter-spacing:-.02em!important}
+html:is([data-look=aero],[data-look=minimal]) body [class*=elementor-element-hai] :is(h1,h2,h3,h4).elementor-heading-title{font-weight:400!important}
+html:not([data-look=paper],[data-a-size]) body [class*=elementor-element-hai] h1.elementor-heading-title{font-size:clamp(2.1rem,4.3vw,3.7rem)!important}
+html:not([data-look=paper],[data-a-size]) body [class*=elementor-element-hai] h2.elementor-heading-title{font-size:clamp(1.7rem,3.1vw,2.6rem)!important}
+html:not([data-look=paper]) body [class*=elementor-element-hai] p.elementor-heading-title{font-family:var(--font-display)!important;font-weight:500!important}
+html:is(:not([data-look]),[data-look=space]) body [class*=elementor-element-hai].e-con{background-color:transparent!important}
+html:is(:not([data-look]),[data-look=space]) body [class*=elementor-element-hai] :is(h1,h2,h3,h4).elementor-heading-title{color:var(--text)!important}
+html:is(:not([data-look]),[data-look=space]) body [class*=elementor-element-hai] p.elementor-heading-title{color:var(--gold)!important}
+html:is(:not([data-look]),[data-look=space]) body [class*=elementor-element-hai].elementor-widget-text-editor :is(p,li){color:var(--muted)!important}
+html:is(:not([data-look]),[data-look=space]) body [class*=elementor-element-hai].elementor-widget-text-editor a{color:var(--sky)!important}
+html:is(:not([data-look]),[data-look=space]) body .elementor>[class*=elementor-element-hai].e-parent:first-child{background-image:radial-gradient(ellipse 60% 90% at 88% 0,rgba(44,92,190,.34),transparent 70%),radial-gradient(ellipse 45% 70% at 0 100%,rgba(190,32,60,.16),transparent 70%)!important}
+html:is(:not([data-look]),[data-look=space]) body .elementor>[class*=elementor-element-hai].e-parent+.e-parent{border-top:1px solid var(--line)}
+html:is(:not([data-look]),[data-look=space]) body [class*=elementor-element-hai] .elementor-button{border-radius:99px!important;background-color:transparent!important;border:1px solid var(--line-2)!important;color:var(--text)!important}
+html:is(:not([data-look]),[data-look=space]) body .elementor>.e-parent:first-child [class*=elementor-element-hai] .elementor-button{background-color:var(--gold)!important;border-color:var(--gold)!important;color:var(--ink)!important}
+html:not([data-look=paper]) body [class*=elementor-element-hai] .elementor-button{padding:1em 1.6em!important;font-weight:700!important}
+html:not([data-look=paper]) body [class*=elementor-element-hai] img{border-radius:var(--radius)}
+html body .elementor>[class*=elementor-element-hai].e-parent{padding-block:clamp(48px,6.5vw,92px)!important}
+
+/* ---------- Motion: short and close (the scale of transitions.dev) ---------- */
+.reveal{translate:0 14px;transition:opacity .5s var(--ease) var(--d,0s),translate .5s var(--ease) var(--d,0s)}
+.reveal-blur{filter:blur(3px)}
+.reveal-blur.is-in{transition:opacity .5s var(--ease) var(--d,0s),translate .5s var(--ease) var(--d,0s),filter .5s var(--ease) var(--d,0s)}
+.btn{transition:transform .35s var(--ease),box-shadow .25s var(--ease),background-color .2s,scale .15s var(--ease)}
+.btn:active{scale:.97;transition-duration:.35s,.25s,.2s,.08s}
+.btn .arrow,.project .go svg{transition:transform .25s var(--ease)}
+@media (max-width:900px){.site-footer{padding-bottom:96px}} /* room for the palette button */
+@media (prefers-reduced-motion:reduce){.btn:active{scale:none}.project-star>i{transition:none!important;transform:none!important}}
+html[data-a-still] .project-star>i{transition:none!important;transform:none!important}
+
+/* ---------- Elementor's kit sets its own fonts on everything: what is not an Elementor element keeps the theme's ---------- */
+html:not([data-look=paper]) body[class*=elementor-kit-]{font-family:var(--font-body)}
+html:not([data-look=paper]) body[class*=elementor-kit-] .site-main :is(h1,h2,h3,h4):not(.elementor-heading-title,:where(.own-look *,.frame-box *)){font-family:var(--font-display)}
+html:not([data-look=paper]) body[class*=elementor-kit-] .site-main :is(.card,.section-head,.lead,.avpr,.avp) :is(p,a,span,li){font-family:inherit}
+html:is([data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero]) body [class*=elementor-element-hai] p.elementor-heading-title{color:var(--red)!important}
+html body[class*=elementor-kit-] .section.projects .wrap{width:min(100% - var(--gutter)*2,1120px);margin-inline:auto}
+
+/* ---------- Easier to read ---------- */
+html:is(:not([data-look]),[data-look=space]) .btn:not(.btn--ghost,.btn--gold){--bg:#d5203a} /* white on the brighter red was too weak */
+html body .hostinger-ai-contact-field *{opacity:1!important}
