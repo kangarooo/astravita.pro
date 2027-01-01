@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.39.0' );
+define( 'ASTRAVITA_VERSION', '1.40.0' );
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/data.php';
@@ -20,6 +20,7 @@ require get_template_directory() . '/inc/login.php';
 require get_template_directory() . '/inc/looks.php';
 require get_template_directory() . '/inc/looks-count.php';
 require get_template_directory() . '/inc/access.php';
+require get_template_directory() . '/inc/ajax.php';
 require get_template_directory() . '/inc/trail.php';
 require get_template_directory() . '/inc/embeds.php';
 require get_template_directory() . '/inc/wall.php';

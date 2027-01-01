@@ -99,3 +99,7 @@ Places on the left (the AstraVita bar plugin draws them), the page in the middle
 
 ## Floating bubbles on the front page (1.36.0)
 A bubble has a picture of what it is, the words and a button (Me too, Vote, Open), so people see that it can be pressed. It comes up from below, rises slowly and melts away higher up; under the mouse it stops and lights up. On phones it never lies on the log-in form: then it goes up, under the menu. The same words never float twice at once.
+
+## Pages without a reload
+
+`assets/js/pages.js` (settings in `inc/ajax.php`) fetches the next page and changes only the content. It does so only when every script of that page is in its `KNOWN` list; any other page, the main page, log in, sign up and payments load in the usual way. A theme script that works on page content listens to `astravita:page` on `window`. After every change raise the version: open tabs then take it in by themselves at a quiet moment.

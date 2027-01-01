@@ -7,6 +7,9 @@
 	const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 	const $ = (s, c = document) => c.querySelector(s);
 	const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+	// Pages open without a reload (pages.js). What one page listens to on window or document ends with that page.
+	let life = new AbortController(), scrolled = () => {};
+	const on = (target, name, fn) => target.addEventListener(name, fn, { signal: life.signal });
 
 	/* ---------- Quality: full, light or still (assets/css/fx.css) ---------- */
 	// Everything is shown first. Measuring starts when the presentation is over (the logo has drawn itself and
@@ -59,10 +62,7 @@
 			header.classList.toggle('is-hidden', y > 400 && y > lastY);
 		}
 		lastY = y;
-		scrubText();
-		stepsProgress();
-		seasonsProgress();
-		beltDrift();
+		scrolled();
 		ticking = false;
 	};
 	window.addEventListener('scroll', () => {
@@ -253,8 +253,8 @@
 			skies.push(this);
 			this.resize();
 			if (canvas.hasAttribute('data-interactive')) this.interactive();
-			window.addEventListener('resize', () => this.resize());
-			window.addEventListener('astravita:fx', () => { this.resize(); if (this.running) { this.stop(); this.start(); } });
+			on(window, 'resize', () => this.resize());
+			on(window, 'astravita:fx', () => { this.resize(); if (this.running) { this.stop(); this.start(); } });
 			canvas.parentElement.addEventListener('pointermove', e => {
 				const r = this.c.getBoundingClientRect();
 				this.mouse.x = e.clientX - r.left; this.mouse.y = e.clientY - r.top;
@@ -262,7 +262,7 @@
 			canvas.parentElement.addEventListener('pointerleave', () => { this.mouse.x = this.mouse.y = -9999; });
 			if (reduce) { this.draw(0); return; }
 			new IntersectionObserver(([en]) => { this.seen = en.isIntersecting; this.seen ? this.start() : this.stop(); }).observe(canvas);
-			document.addEventListener('visibilitychange', () => document.hidden || !this.seen ? this.stop() : this.start());
+			on(document, 'visibilitychange', () => document.hidden || !this.seen ? this.stop() : this.start());
 		}
 		interactive() {
 			const host = this.c.parentElement;
@@ -1189,21 +1189,6 @@
 			}
 		}
 	}
-	$$('canvas[data-constellation]').forEach(c => new Sky(c));
-
-	/* ---------- Warp speed jump (links with data-warp) ---------- */
-	$$('[data-warp]').forEach(a => a.addEventListener('click', e => {
-		const target = $(a.getAttribute('href'));
-		if (!target || reduce) return;
-		e.preventDefault();
-		skies.forEach(s => { s.warp = 1; });
-		document.body.classList.add('warping');
-		setTimeout(() => {
-			document.body.classList.remove('warping');
-			target.scrollIntoView({ behavior: 'smooth' });
-		}, 650);
-	}));
-
 	/* ---------- Stardust cursor trail ---------- */
 	if (finePointer && !reduce) {
 		const dust = document.createElement('canvas');
@@ -1230,6 +1215,24 @@
 			if (parts.length) requestAnimationFrame(tick); else { active = false; dust.style.display = ''; }
 		}
 	}
+
+	/* ---------- Everything that belongs to the page itself: runs again for every page that is opened ---------- */
+	const openPage = () => {
+	skies.length = 0;
+	$$('canvas[data-constellation]').forEach(c => new Sky(c));
+
+	/* ---------- Warp speed jump (links with data-warp) ---------- */
+	$$('[data-warp]').forEach(a => a.addEventListener('click', e => {
+		const target = $(a.getAttribute('href'));
+		if (!target || reduce) return;
+		e.preventDefault();
+		skies.forEach(s => { s.warp = 1; });
+		document.body.classList.add('warping');
+		setTimeout(() => {
+			document.body.classList.remove('warping');
+			target.scrollIntoView({ behavior: 'smooth' });
+		}, 650);
+	}));
 
 	/* ---------- Scroll reveal ---------- */
 	const revealIO = new IntersectionObserver(entries => {
@@ -1312,7 +1315,8 @@
 			};
 			tick();
 		};
-		setInterval(() => { idx = (idx + 1) % words.length; scrambleTo(words[idx]); }, 2600);
+		const turn = setInterval(() => { idx = (idx + 1) % words.length; scrambleTo(words[idx]); }, 2600);
+		life.signal.addEventListener('abort', () => clearInterval(turn));
 	});
 
 	/* ---------- Scrub text: lights up word by word while scrolling ---------- */
@@ -1366,8 +1370,8 @@
 		svg.innerHTML = pairs.filter(([a, b]) => nodes[a] && nodes[b])
 			.map(([a, b]) => `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}"/>`).join('');
 	}
-	window.addEventListener('load', linkProjects);
-	window.addEventListener('resize', linkProjects);
+	on(window, 'load', linkProjects);
+	on(window, 'resize', linkProjects);
 	if (cons && 'ResizeObserver' in window) new ResizeObserver(linkProjects).observe(cons);
 
 	/* ---------- Footer word spotlight ---------- */
@@ -1395,7 +1399,7 @@
 			fs = w < 700 ? 11 : 14;
 			cols = Array.from({ length: Math.ceil(w / (fs * 1.6)) }, () => ({ y: Math.random() * -h, v: 0.6 + Math.random() * 1.4 }));
 		};
-		size(); window.addEventListener('resize', size);
+		size(); on(window, 'resize', size);
 		const frame = t => {
 			if (!run || fx() !== 'full') { going = false; return; }
 			requestAnimationFrame(frame);
@@ -1492,7 +1496,7 @@
 				else if (turn === -90 || turn === 270) aim(-db / 18, dg / 18);
 				else aim(dg / 18, db / 18);
 			};
-			const start = () => window.addEventListener('deviceorientation', onTilt);
+			const start = () => on(window, 'deviceorientation', onTilt);
 			if (typeof DeviceOrientationEvent.requestPermission === 'function') {
 				// iPhone asks once, on the first tap in the hero
 				heroL.addEventListener('click', () => {
@@ -1536,7 +1540,11 @@
 		if (ctaBelt) ctaBelt.style.setProperty('--jy', (y * 0.2).toFixed(1));
 	}
 
+	scrolled = () => { scrubText(); stepsProgress(); seasonsProgress(); beltDrift(); };
 	onScroll();
+	};
+	openPage();
+	window.addEventListener('astravita:page', () => { life.abort(); life = new AbortController(); lastY = window.scrollY; openPage(); });
 })();
 
 /* Networks tell how tall their post is. Only the frame that sent the message changes. */

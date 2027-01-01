@@ -287,10 +287,22 @@
 		});
 		turnWheel(look);
 	}
-	// every name keeps its place; the chosen one comes forward and the others bend away from it (looks.css)
+	// every name is on the wheel: the chosen one in the middle of the card, the others bend away above and below it (looks.css)
 	function turnWheel(look) {
-		const at = picks.findIndex(b => b.dataset.lookTo === look);
-		picks.forEach((b, i) => { b.style.setProperty('--k', i - at); b.style.setProperty('--far', Math.abs(i - at)); });
+		const n = picks.length, at = picks.findIndex(b => b.dataset.lookTo === look);
+		picks.forEach((b, i) => {
+			let k = (i - at + n) % n;
+			if (k > n / 2) k -= n;
+			const jump = Math.abs(k - (+b.style.getPropertyValue('--k') || 0)) > n / 2;   // goes round behind the wheel, from one end to the other
+			if (jump) b.style.transition = 'none';
+			b.style.setProperty('--k', k);
+			b.dataset.far = Math.abs(k);
+			if (jump) {
+				b.style.opacity = 0;
+				b.getBoundingClientRect();
+				b.style.transition = b.style.opacity = '';
+			}
+		});
 	}
 	/* ---------- Which looks people try, and which one they stay with. Only numbers, nothing about the person. ---------- */
 	const tried = new Set();
@@ -468,6 +480,11 @@
 		box.addEventListener('focusout', e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) fold(false); });
 	}
 	dress();
+	// another page without a reload (pages.js): its parts get what this look adds
+	window.addEventListener('astravita:page', () => {
+		marked.forEach(el => { if (!el.isConnected) { marked.delete(el); if (sizes) sizes.unobserve(el); } });
+		dress();
+	});
 
 	if (root.dataset.lookDemo) {
 		if (!picks.length) done();

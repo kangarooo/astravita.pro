@@ -126,6 +126,7 @@
 			next();
 		});
 		window.addEventListener('pagehide', stop);
+		window.addEventListener('astravita:page', stop);
 	}
 	new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ['data-look'] });
 })();
