@@ -287,19 +287,10 @@
 		});
 		turnWheel(look);
 	}
-	// each name has a place on the wheel: 0 in front, 1 and 2 below, -1 and -2 above
+	// every name keeps its place; the chosen one comes forward and the others bend away from it (looks.css)
 	function turnWheel(look) {
-		const n = picks.length, at = picks.findIndex(b => b.dataset.lookTo === look);
-		picks.forEach((b, i) => {
-			let k = (i - at + n) % n;
-			if (k >= n / 2) k -= n;
-			const jump = Math.abs(k - (+b.style.getPropertyValue('--k') || 0)) > 3;   // goes round behind the wheel: not seen
-			if (jump) b.style.transition = 'none';
-			b.style.setProperty('--k', k);
-			b.dataset.far = Math.min(4, Math.abs(k));
-			b.tabIndex = Math.abs(k) < 2 ? 0 : -1;
-			if (jump) { b.getBoundingClientRect(); b.style.transition = ''; }
-		});
+		const at = picks.findIndex(b => b.dataset.lookTo === look);
+		picks.forEach((b, i) => { b.style.setProperty('--k', i - at); b.style.setProperty('--far', Math.abs(i - at)); });
 	}
 	/* ---------- Which looks people try, and which one they stay with. Only numbers, nothing about the person. ---------- */
 	const tried = new Set();
@@ -405,13 +396,9 @@
 	if (box) {
 		box.querySelectorAll('[data-look-step]').forEach(b => b.addEventListener('click', () => step(+b.dataset.lookStep)));
 		const wheel = box.querySelector('.look-wheel');
-		if (wheel) {   // the wheel of the mouse, or a finger
-			let last = 0, from = null, moved = false;
+		if (wheel) {
+			let last = 0;
 			wheel.addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) > 3 && e.timeStamp - last > 160) { last = e.timeStamp; step(e.deltaY > 0 ? 1 : -1); } }, { passive: false });
-			wheel.addEventListener('pointerdown', e => { moved = false; from = e.pointerType === 'mouse' ? null : e.clientY; });
-			wheel.addEventListener('pointermove', e => { if (from !== null && Math.abs(e.clientY - from) > 36) { step(e.clientY < from ? 1 : -1); from = e.clientY; moved = true; } });
-			['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { from = null; }));
-			wheel.addEventListener('click', e => { if (moved) { e.stopPropagation(); moved = false; } }, true);
 		}
 		document.addEventListener('keydown', e => {   // the arrow keys change the look while the menu is open
 			if (box.classList.contains('is-open') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest('input,textarea,select,[contenteditable]') && /^Arrow(Left|Right|Up|Down)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); step(/Left|Up/.test(e.key) ? -1 : 1); }
@@ -472,7 +459,7 @@
 		document.addEventListener('click', e => {
 			if (box.contains(e.target)) return;
 			if (e.target === root && e.detail) {   // while a look opens like a circle the browser hides what was clicked
-				const hit = [...box.querySelectorAll('button')].find(b => { const r = b.getBoundingClientRect(); return r.width && b.dataset.far !== '4' && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+				const hit = [...box.querySelectorAll('button')].find(b => { const r = b.getBoundingClientRect(); return r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
 				if (hit) { hit.click(); return; }
 			}
 			fold(false);

@@ -136,7 +136,7 @@ add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
 add_action( 'login_enqueue_scripts', 'astravita_look_assets', 30 );
 
 /**
- * The site's menu in the bottom corner: the logo. It opens the wheel of looks, full screen and the accessibility options.
+ * The site's menu in the bottom corner: a palette. It opens the list of looks, full screen and the accessibility options.
  * Printed early in the page, so the keyboard reaches it soon. Without the looks (Customizer) the other two stay.
  */
 function astravita_look_switch() {
@@ -158,7 +158,7 @@ function astravita_look_switch() {
 	data-title="<?php esc_attr_e( 'Change the look here', 'astravita' ); ?>"
 	data-end="<?php esc_attr_e( 'Pick the one you like, any time.', 'astravita' ); ?>"
 	data-skip="<?php esc_attr_e( 'Skip', 'astravita' ); ?>">
-	<button type="button" data-look-open aria-expanded="false" aria-controls="look-menu" aria-label="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>" title="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/mark-simple.svg' ); ?>" alt="" width="44" height="44"></button>
+	<button type="button" data-look-open aria-expanded="false" aria-controls="look-menu" aria-label="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>" title="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.800a9.200 9.200 0 1 0 0 18.400c1.700 0 2.300-1.200 1.900-2.500-.5-1.500.4-2.900 2-2.900h2.300c1.700 0 3-1.400 3-3.200 0-5.500-4.100-9.800-9.200-9.800z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/><circle cx="6.900" cy="12.600" r="1.700" fill="#d8323c"/><circle cx="8.700" cy="8" r="1.700" fill="#e0a01e"/><circle cx="13.300" cy="6.500" r="1.700" fill="#2f9a4c"/><circle cx="17.300" cy="9.600" r="1.700" fill="#2f86d8"/></svg></button>
 	<div class="look-menu" id="look-menu">
 		<?php if ( astravita_look_switch_on() ) : ?>
 		<div class="look-arrows">
@@ -177,7 +177,7 @@ function astravita_look_switch() {
 			<button type="button" data-a-open aria-expanded="false" aria-controls="a-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.500" r="1.700"/><path d="M4.500 8.500 12 10l7.500-1.500M12 10v4.500M8.500 21l3.500-6.500 3.500 6.500"/></svg><span><?php esc_html_e( 'Accessibility', 'astravita' ); ?></span></button>
 		</div>
 	</div>
-	<p class="look-note" role="status" data-text="<?php esc_attr_e( 'Press Esc or this logo to bring the menus back', 'astravita' ); ?>"></p>
+	<p class="look-note" role="status" data-text="<?php esc_attr_e( 'Press Esc or this button to bring the menus back', 'astravita' ); ?>"></p>
 </div>
 	<?php
 }
@@ -221,7 +221,7 @@ function astravita_look_customize( $wp_customize ) {
 			'section'  => 'astravita',
 			'type'     => 'checkbox',
 			'priority' => 2,
-			'label'    => __( 'Visitors can switch the look (the logo in the corner)', 'astravita' ),
+			'label'    => __( 'Visitors can switch the look (the palette in the corner)', 'astravita' ),
 		)
 	);
 	$wp_customize->add_setting(

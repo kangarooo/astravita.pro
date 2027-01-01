@@ -52,7 +52,7 @@ Appearance → Customize → **Astra Vita**:
 - **Social posts** (`inc/embeds.php`): a link alone on its line becomes the post, in articles, pages, votes and BuddyPress posts. YouTube, X, Facebook, Instagram, Threads, TikTok, Bluesky, Reddit, LinkedIn, Telegram, Vimeo, Spotify, and public posts of this site's own feed. Plugins call `astravita_embed()` or `astravita_embed_find()`.
 - **Design for plugins**: `assets/css/kit.css` holds the colours, corners and surfaces of each look as `--av-…` values. A plugin writes `background:var(--av-sheet,#fff)` and has no look of its own. Add the class `own-look` to its outer element, so that Paper and Flowers leave its surfaces alone.
 - **Look**: Space, Paper sketch, Flowers, Woven belt, Amber sea, Frutiger Aero, Minimal or Accessible for new visitors, whether visitors get the switch buttons, and whether a first visit shows all looks once (`inc/looks.php`, `assets/js/looks.js`, `assets/css/looks.css`, `paper.css`, `flowers.css`, `woven.css`, `amber.css`, `aero.css`, `minimal.css`, `access.css`; from `woven.css` on they share `skin.css`, the last two also `plain.css`). `?look=flowers` in the address also switches, `?look-demo` plays the first-visit demo again. The first-visit presentation of the AstraVita bar's search menu waits until the demo ends. Handwriting font: Patrick Hand, SIL Open Font License.
-- **Accessibility options** (`inc/access.php`, `assets/js/access.js`, `assets/css/access.css`): text size, colours, letters, spacing, outlines, reading line, pointer, pictures, grey, no movement, reading aloud and sounds for clicks. They open from the logo in the corner and work in every look. Choices stay in the browser.
+- **Accessibility options** (`inc/access.php`, `assets/js/access.js`, `assets/css/access.css`): text size, colours, letters, spacing, outlines, reading line, pointer, pictures, grey, no movement, reading aloud and sounds for clicks. They open from the palette in the corner and work in every look. Choices stay in the browser.
 - **Quality levels** (automatic, no setting): `full`, `light` and `still` (`assets/css/fx.css`, start of `assets/js/main.js`). The main page always opens with all effects. Ten seconds after it has loaded, and after the demo of the looks, the page watches its own frame rate; only after five slow seconds in a row it steps down. Other pages remember the level for a day. `?fx=full`, `?fx=light` or `?fx=still` in the address fixes a level in that browser, `?fx=auto` ends that.
 - **Maintenance page** (`maintenance.php`): shown while WordPress updates, in the visitor's look. Appearance > Themes has a button that copies it to `wp-content/maintenance.php`; another maintenance page there is never replaced. Preview: open the theme's `maintenance.php` in a browser, with `?look=paper`, `flowers`, `woven`, `amber`, `aero`, `minimal` or `access`.
 - **Front page shows**:
@@ -85,10 +85,10 @@ The hero's layers move by different amounts as the mouse moves (the space photo 
 - The look is kept for the whole domain (cookie `astravita_look`, 400 days).
 - **Appearance → Looks people like:** how often each look was tried, and how often somebody stayed with it. Only numbers.
 
-## The logo in the corner (1.34.0)
+## The palette in the corner (1.34.0, list since 1.39.0)
 One menu in every look (`inc/looks.php`, `assets/css/looks.css`, `assets/js/looks.js`):
-- **Wheel of designs:** click a name, ▲ ▼, arrow keys, mouse wheel or a finger. Its colours are the `--m-…` variables; a new look needs a line there.
-- **Full screen:** class `is-full` on `<html>` hides every menu and popup, only the logo stays. Esc, the logo, Ctrl+K or Alt+M bring them back. It also ends the menu plugin's own hidden mode (`data-avtp-focus`).
+- **List of designs:** all names at once; click one, or ▲ ▼, arrow keys, mouse wheel. Its colours are the `--m-…` variables; a new look needs a line there.
+- **Full screen:** class `is-full` on `<html>` hides every menu and popup, only the palette stays. Esc, the palette, Ctrl+K or Alt+M bring them back. It also ends the menu plugin's own hidden mode (`data-avtp-focus`).
 - **Accessibility:** the options work in every look (attributes `data-a-…` on `<html>`). Only the three strong colour choices change to the Accessible look; "As in the design" goes back.
 
 ## One frame for every inner page
