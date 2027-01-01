@@ -6,9 +6,10 @@
 	var KEY = 'astravitaNow', WAIT = 120000;
 	function section(url) { try { return new URL(url, location.href).pathname.split('/')[1] || ''; } catch (e) { return ''; } }
 	function show(items) {
-		var here = section(location.href), kinds = {}, list = box.querySelector('ul');
+		var here = section(location.href), kinds = {}, words = {}, list = box.querySelector('ul');
 		items.filter(function (i) {
-			if (i.example || i.kind === 'job' || !/^https?:/.test(i.url) || section(i.url) === here || (kinds[i.kind] || 0) > 1) { return false; }
+			if (i.example || i.kind === 'job' || !/^https?:/.test(i.url) || section(i.url) === here || (kinds[i.kind] || 0) > 1 || words[i.title]) { return false; }
+			words[i.title] = true;
 			kinds[i.kind] = (kinds[i.kind] || 0) + 1;
 			return true;
 		}).slice(0, 4).forEach(function (i) {

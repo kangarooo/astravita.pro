@@ -1,11 +1,34 @@
 /* The front page wall (inc/wall.php). Colours come from kit.css, so every look dresses the cards by itself. */
 .wall{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.wall-card{position:absolute;box-sizing:border-box;width:var(--w,208px);padding:13px 15px 14px;border:1px solid var(--av-line);border-radius:var(--av-corner);background:var(--av-sheet);box-shadow:var(--av-sheet-shadow);color:var(--av-ink);text-align:left;font:500 .92rem/1.38 var(--font-body);letter-spacing:0;pointer-events:auto;cursor:pointer;opacity:0;transform:translateY(26px) scale(.94);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
-.wall-card.is-in{opacity:1;transform:none}
-.wall-card.is-out{opacity:0;transform:translateY(-22px) scale(.96)}
-.wall-card.is-in>.wall-body{animation:wallFloat 7s ease-in-out infinite alternate;animation-delay:var(--lag,0s)}
-.wall-card:is(:hover,:focus-within)>.wall-body{animation-play-state:paused}
-@keyframes wallFloat{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+/* A bubble: comes up from below, rises slowly while it lives, and melts away higher up. Mouse over: it stops and its button lights up. */
+.wall{--wall-r:22px}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=minimal],[data-look=access]) .wall{--wall-r:var(--av-corner)}
+.wall-card{position:absolute;box-sizing:border-box;width:var(--w,208px);text-align:left;font:500 .92rem/1.38 var(--font-body);letter-spacing:0;color:var(--av-ink);pointer-events:auto;cursor:pointer;opacity:0;transform:translateY(46px) scale(.7);transform-origin:20% 100%;filter:blur(3px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,1.25,.4,1),filter .6s}
+.wall-card.is-right{transform-origin:80% 100%}
+.wall-card.is-in{opacity:1;transform:none;filter:none}
+.wall-card.is-out{opacity:0;transform:translateY(-64px) scale(1.07);filter:blur(7px);pointer-events:none;transition:opacity 1.3s ease-in,transform 1.5s ease-in,filter 1.4s ease-in}
+.wall-card.is-in{animation:wallRise var(--life,10s) linear both}
+.wall-card.is-out{animation:wallRise var(--life,10s) linear forwards paused}
+@keyframes wallRise{from{translate:0 16px}to{translate:0 -30px}}
+.wall-body{position:relative;box-sizing:border-box;padding:16px 16px 14px;border:1.5px solid var(--av-edge);border-radius:var(--wall-r);background:var(--av-sheet);box-shadow:var(--av-sheet-shadow),0 16px 34px -16px rgba(0,0,0,.55);transition:border-color .2s,box-shadow .2s,scale .35s cubic-bezier(.2,1.4,.4,1)}
+/* two small ones below it, as if it had just let go of them */
+.wall-body::before,.wall-body::after{content:"";position:absolute;left:30px;bottom:-15px;width:13px;height:13px;box-sizing:border-box;border:1.5px solid var(--av-edge);border-radius:50%;background:var(--av-field);transition:border-color .2s}
+.wall-body::after{left:22px;bottom:-26px;width:7px;height:7px}
+.is-right>.wall-body::before{left:auto;right:30px}
+.is-right>.wall-body::after{left:auto;right:22px}
+.wall-card.is-in>.wall-body{animation:wallFloat 5s ease-in-out infinite alternate;animation-delay:var(--lag,0s)}
+.wall-card:is(:hover,:focus-within),.wall-card:is(:hover,:focus-within)>.wall-body{animation-play-state:paused}
+@keyframes wallFloat{from{transform:translateX(-4px) rotate(-.5deg)}to{transform:translateX(4px) rotate(.5deg)}}
+.wall-card:is(:hover,:focus-within)>.wall-body{scale:1.045;border-color:var(--av-accent);box-shadow:var(--av-sheet-shadow),0 0 0 4px color-mix(in srgb,var(--av-accent) 28%,transparent),0 22px 44px -16px rgba(0,0,0,.65)}
+.wall-card:is(:hover,:focus-within)>.wall-body:is(::before,::after){border-color:var(--av-accent)}
+.wall-card:active>.wall-body{scale:.98}
+.wall-icon{float:left;display:grid;place-items:center;width:34px;height:34px;margin:0 10px 4px 0;border-radius:50%;background:var(--av-accent);color:var(--av-on-accent)}
+.wall-go{position:relative;display:flex;align-items:center;justify-content:center;gap:.5em;clear:both;min-height:36px;margin-top:.75em;padding:0 1em;border-radius:min(var(--wall-r),99px);background:var(--av-accent);color:var(--av-on-accent);font-weight:700;font-size:.95rem;transition:gap .2s}
+.wall-go::after{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.wall-card:is(:hover,:focus-within) .wall-go{gap:.95em}
+.wall-card.is-first.is-in .wall-go::before{content:"";position:absolute;inset:0;border:2px solid var(--av-accent);border-radius:inherit;animation:wallWave 1.5s ease-out 1.1s 3 both}
+@keyframes wallWave{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.18,1.75)}}
+.wall-card .wall-kind{min-height:34px;margin:0;align-content:center}
 .wall-kind{display:flex;flex-wrap:wrap;gap:.3em .6em;align-items:center;margin:0 0 .35em;color:var(--av-dim);font-size:.76rem;line-height:1.3}
 .wall-kind i{padding:.1em .55em;border:1px solid currentColor;border-radius:99px;font-style:normal}
 .wall-words{display:block;margin:0;padding:0;border:0;background:none;color:inherit;font:700 1rem/1.32 var(--font-body);letter-spacing:0;text-align:left;text-transform:none;overflow-wrap:anywhere;cursor:pointer}
@@ -36,16 +59,25 @@
 
 /* Phones and narrow windows (wall.js measures): one card above the bottom edge, beside the button of the looks */
 .wall:not(.is-wide){position:fixed;inset:auto var(--avtp-right,0px) var(--avtp-bottom,0px) var(--avtp-left,0px);height:0;overflow:visible;z-index:40}
-.wall:not(.is-wide) .wall-card{--w:auto;left:76px;right:58px;bottom:14px;max-width:420px;padding:10px 14px 11px}
+.wall:not(.is-wide) .wall-card{--w:auto;left:82px;right:58px;bottom:16px;max-width:420px;animation:none}
+.wall:not(.is-wide) .wall-body{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:9px 9px 9px 10px}
+.wall:not(.is-wide) .wall-body:is(::before,::after){display:none}
+.wall:not(.is-wide) .wall-body>*{grid-column:2}
+.wall:not(.is-wide) .wall-icon{float:none;grid-area:1/1/3/2;margin:0}
+.wall:not(.is-wide) .wall-go{grid-area:1/3/3/4;min-height:40px;margin:0;padding:0 .85em}
+.wall:not(.is-wide) .wall-crowd{display:none}
+.wall:not(.is-wide).is-up{bottom:auto;top:calc(var(--wall-top,64px) + 8px)}
+.wall:not(.is-wide).is-up .wall-card{left:12px;right:58px;bottom:auto;top:0;max-width:none}
+.wall:not(.is-wide).is-up .wall-hide.wall-hide{top:6px;bottom:auto}
 .wall:not(.is-wide) .wall-words{-webkit-line-clamp:2;font-size:.95rem}
-.wall:not(.is-wide) .wall-kind{margin-bottom:.15em}
+.wall:not(.is-wide) .wall-card .wall-kind{min-height:0;align-self:end}
 .wall:not(.is-wide) .wall-by{display:none}
 .wall:not(.is-wide) .wall-hide.wall-hide{right:8px;bottom:22px;width:44px;padding:0;font-size:0}
 .wall:not(.is-wide) .wall-hide::before{content:"×";font:400 1.5rem/1 system-ui,sans-serif}
 .wall:not(.is-wide).is-off .wall-hide::before{content:"✦";font-size:1.1rem}
 .wall:not(.is-wide):is(.is-away,.is-quiet){visibility:hidden}
-@media (prefers-reduced-motion:reduce){.wall-card,.wall-card.is-out{transition:none;transform:none}.wall-card.is-in>.wall-body{animation:none}}
-html[data-fx=still] .wall-card.is-in>.wall-body{animation:none}
+@media (prefers-reduced-motion:reduce){.wall-card,.wall-card.is-out{transition:none;transform:none;filter:none;animation:none!important}.wall-card.is-in>.wall-body,.wall-card .wall-go::before{animation:none!important}.wall-card.is-first .wall-go::before{display:none}}
+html[data-fx=still] .wall-card.is-in,html[data-fx=still] .wall-card.is-in>.wall-body,html[data-fx=still] .wall-card .wall-go::before{animation:none}
 @media print{.wall{display:none}}
 .wall-crowd{display:flex;align-items:center;margin:.6em 0 0;padding-left:6px;color:var(--av-dim);font-size:.84rem}
 .wall-crowd :is(img,b){display:grid;place-items:center;flex:none;width:28px;height:28px;margin-left:-6px;border:2px solid var(--av-sheet,#10142b);border-radius:50%;object-fit:cover;background:var(--av-accent);color:var(--av-on-accent);font-size:.8rem;line-height:1}
@@ -54,3 +86,6 @@ html[data-fx=still] .wall-card.is-in>.wall-body{animation:none}
 /* For me, or for a friend: two buttons under one field */
 .wall-open form{display:flex;flex-wrap:wrap}
 .wall-open form input{flex:1 1 100%}
+@media (max-width:782px){body.admin-bar .wall{--wall-top:110px}}
+.wall.is-wide .wall-card :is(.wall-words,.wall-by){clear:left}
+.wall:not(.is-wide) .wall-card .wall-kind{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

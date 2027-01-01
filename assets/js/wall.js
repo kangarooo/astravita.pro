@@ -47,6 +47,18 @@
 
 	/* ---------- One item ---------- */
 	const words = i => el('p', { className: 'wall-kind' }, i.example && el('i', {}, t.example), i.kind === 'resolution' ? (i.by ? t.has.replace('%1$s', () => i.by) : t.some) : i.label);
+	/** What it is, as a small picture, and what you can do with it: so that a bubble looks like something to press. */
+	const ICONS = {
+		resolution: '<circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8 5.400-5.500"/>',
+		vote: '<path d="M4 11h16v9H4z"/><path d="M8 11l3-7 5 2-2 5"/>',
+		event: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>',
+		need: '<path d="M12 20s-8-4.900-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.100 12 20 12 20z"/>',
+		project: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+		job: '<path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/>',
+		post: '<path d="M4 5h16v11H9l-5 4z"/>',
+	};
+	const icon = i => { const s = el('span', { className: 'wall-icon', 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[i.kind] || ICONS.post}</svg>`; return s; };
+	const todo = i => el('span', { className: 'wall-go', 'aria-hidden': 'true' }, i.do && i.do.type === 'resolution' ? t.metoo : i.do && i.do.type === 'poll' ? t.vote : t.open);
 	const by = i => { const s = [i.text, i.kind !== 'resolution' && i.by].filter(Boolean).join(' · '); return s && el('p', { className: 'wall-by' }, s); };
 
 	/** Who does it: small pictures, or first letters, and how many. */
@@ -133,8 +145,8 @@
 
 	/* ---------- Floating ---------- */
 	const wall = el('section', { className: 'wall own-look', 'aria-label': t.wall });
-	const SPOTS = [['left', 7], ['right', 9], ['left', 40], ['right', 44], ['left', 70], ['right', 74]];   // side, percent from the top
-	let items = [], at = 0, off = !!store(OFF), seen = true;
+	const SPOTS = [['left', 7], ['right', 9], ['left', 40], ['right', 44], ['right', 74]];   // side, percent from the top; the button of the looks has the corner at the left
+	let items = [], at = 0, shown = 0, off = !!store(OFF), seen = true;
 	const live = new Map();   // spot -> { card, until, item }
 
 	/** Free width beside the logo and the login card. Too little: one card at the bottom, as on a phone. */
@@ -156,18 +168,27 @@
 		}
 		return false;
 	};
+	/** On a phone the bubble stands at the bottom, but never on the form where people log in: then it goes up, under the menu. */
+	const place = () => {
+		if (room) return;
+		const form = hero.querySelector('.hero-signup'), r = form && form.getBoundingClientRect(), low1 = innerHeight - low() - 120;
+		wall.classList.toggle('is-up', !!r && r.width > 0 && r.top < innerHeight - low() && r.bottom > low1);
+	};
 	const held = c => c.matches(':hover') || c.contains(document.activeElement);
-	const leave = (spot, now) => { const s = live.get(spot); if (!s) return; live.delete(spot); s.card.classList.replace('is-in', 'is-out'); setTimeout(() => s.card.remove(), now || calm ? 0 : 950); };
+	const leave = (spot, now) => { const s = live.get(spot); if (!s) return; live.delete(spot); s.card.classList.replace('is-in', 'is-out'); setTimeout(() => s.card.remove(), now || calm ? 0 : 1500); };
 	const enter = spot => {
-		const busy = new Set([...live.values()].map(s => s.item.id));
+		const busy = new Set([...live.values()].map(s => s.item.title));
 		let item = null;
-		for (let n = 0; n < items.length && !item; n++) { const i = items[at++ % items.length]; if (!busy.has(i.id)) item = i; }
+		for (let n = 0; n < items.length && !item; n++) { const i = items[at++ % items.length]; if (!busy.has(i.title)) item = i; }
 		if (!item) return;
+		place();
 		const card = el('article', { className: 'wall-card wall-float', onclick: () => zoom(item, card) },
-			el('div', { className: 'wall-body' }, words(item), el('button', { type: 'button', className: 'wall-words', 'aria-haspopup': 'dialog' }, item.title), by(item), crowd(item)));
+			el('div', { className: 'wall-body' }, icon(item), words(item), el('button', { type: 'button', className: 'wall-words', 'aria-haspopup': 'dialog' }, item.title), by(item), crowd(item), todo(item)));
+		if (!shown++) card.classList.add('is-first');   // one wave on the very first button
 		if (room) {
 			const [side, top] = SPOTS[spot];
-			card.style.cssText = `--w:${room}px;--lag:${-spot * 1.3}s;${side}:${14 + (spot % 3) * 4}px;top:${top}%`;
+			card.style.cssText = `--w:${room}px;--lag:${-spot * 1.3}s;--life:${STAY + spot * 500 + STEP}ms;${side}:${14 + (spot % 3) * 4}px;top:${top}%`;
+			card.classList.add('is-' + side);
 		}
 		wall.append(card);
 		live.set(spot, { card, item, until: Date.now() + STAY + spot * 500 });
@@ -195,6 +216,7 @@
 		new IntersectionObserver(([e]) => { seen = e.isIntersecting; wall.classList.toggle('is-away', !seen); }, { threshold: .12 }).observe(hero);
 		measure();
 		addEventListener('resize', measure);
+		addEventListener('scroll', place, { passive: true });
 		tick();
 		setInterval(tick, STEP);
 	};

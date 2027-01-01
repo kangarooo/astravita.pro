@@ -96,3 +96,6 @@ Places on the left (the AstraVita bar plugin draws them), the page in the middle
 - `astravita_next`: which places go well with a section. `astravita_next_places`: add a place.
 - The path above the title is shown only when there is a step between the front page and this page.
 - The addresses are kept in one option for a day; "Happening now" is read by the browser from the cached list of the front page wall.
+
+## Floating bubbles on the front page (1.36.0)
+A bubble has a picture of what it is, the words and a button (Me too, Vote, Open), so people see that it can be pressed. It comes up from below, rises slowly and melts away higher up; under the mouse it stops and lights up. On phones it never lies on the log-in form: then it goes up, under the menu. The same words never float twice at once.
