@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.37.0' );
+define( 'ASTRAVITA_VERSION', '1.38.0' );
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/data.php';
@@ -24,6 +24,7 @@ require get_template_directory() . '/inc/trail.php';
 require get_template_directory() . '/inc/embeds.php';
 require get_template_directory() . '/inc/wall.php';
 require get_template_directory() . '/inc/frame.php';
+require get_template_directory() . '/inc/social.php';
 require get_template_directory() . '/inc/maintenance.php';
 
 /**
@@ -127,6 +128,7 @@ function astravita_buddypress_assets() {
 	if ( function_exists( 'is_buddypress' ) && is_buddypress() ) {
 		$deps = wp_style_is( 'bp-nouveau', 'registered' ) ? array( 'astravita', 'bp-nouveau' ) : array( 'astravita' );
 		wp_enqueue_style( 'astravita-buddypress', get_template_directory_uri() . '/assets/css/buddypress.css', $deps, ASTRAVITA_VERSION );
+		wp_enqueue_style( 'astravita-social', get_template_directory_uri() . '/assets/css/social.css', array( 'astravita-buddypress' ), ASTRAVITA_VERSION );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'astravita_buddypress_assets', 20 );
@@ -240,6 +242,15 @@ function astravita_use_designed_home() {
  * (use this for BuddyPress/BuddyBoss pages, which need their own address).
  */
 function astravita_member_redirect() {
+	if ( is_front_page() && is_user_logged_in() && 'page' !== astravita_front_mode() && ! astravita_opt( 'astravita_member_page' ) && 'feed' === astravita_opt( 'astravita_member_start' ) && ! isset( $_GET['welcome'] ) && ! is_customize_preview() && 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- only looks. Members know the landing already: their home is the feed. /?welcome shows it.
+		$feed = function_exists( 'bp_is_active' ) && bp_is_active( 'activity' ) && function_exists( 'bp_get_activity_directory_permalink' ) ? bp_get_activity_directory_permalink() : '';
+		$feed = (string) apply_filters( 'astravita_member_home', $feed );
+		if ( $feed && untrailingslashit( $feed ) !== untrailingslashit( home_url() ) ) {
+			nocache_headers();
+			wp_safe_redirect( $feed, 302 );
+			exit;
+		}
+	}
 	if ( ! is_front_page() || 'member' !== astravita_front_view() || ! astravita_opt( 'astravita_member_redirect' ) ) {
 		return;
 	}

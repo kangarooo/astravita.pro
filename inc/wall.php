@@ -14,7 +14,20 @@
  * @return string
  */
 function astravita_wall_feed() {
-	return astravita_use_designed_home() && ! is_customize_preview() ? (string) apply_filters( 'astravita_wall_feed', '' ) : '';
+	if ( is_customize_preview() || ( ! astravita_use_designed_home() && ! astravita_wall_idle() ) ) {
+		return '';
+	}
+	return (string) apply_filters( 'astravita_wall_feed', '' );
+}
+
+/**
+ * After how many quiet seconds the bubbles come on this page; 0: never. Not while somebody pays, writes or edits.
+ *
+ * @return int
+ */
+function astravita_wall_idle() {
+	$busy = is_404() || ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) || ( function_exists( 'bp_is_user' ) && ( bp_is_user_messages() || bp_is_user_settings() || bp_is_register_page() || bp_is_activation_page() ) );
+	return astravita_framed() && ! $busy ? (int) apply_filters( 'astravita_wall_idle', 40 ) : 0;
 }
 
 /**
@@ -34,6 +47,7 @@ function astravita_wall_assets() {
 		'window.astravitaWall=' . wp_json_encode(
 			array(
 				'feed'  => esc_url_raw( $feed ),
+				'idle'  => astravita_use_designed_home() ? 0 : astravita_wall_idle(),
 				'nonce' => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
 				't'     => array(
 					'wall'    => __( 'Happening on Astra Vita', 'astravita' ),

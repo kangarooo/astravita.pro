@@ -1,0 +1,194 @@
+/*
+ * The social pages: feed, profiles, groups, people. One quiet column as people know it from other networks:
+ * posts parted by a line, a face on the left, the words under the name, small actions in a row.
+ * Loaded after buddypress.css. Colours only from the look's own variables, so it fits every look.
+ */
+body.buddypress .frame .bp-main{max-width:none;margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap :is(.activity-inner>p,.acomment-content>p,.who-about){max-width:88ch}
+/* One cover for a profile, a group and a page */
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #header-cover-image{display:block;position:static;width:100%;height:auto;min-height:0;max-height:300px;aspect-ratio:3/1;margin:0;border-radius:0;background:var(--cover);background-position:center;background-size:cover}
+body.buddypress .bp-content #buddypress.buddypress-wrap{--soft:color-mix(in srgb,var(--text) 7%,transparent);--edge:color-mix(in srgb,var(--text) 16%,transparent);--quiet:color-mix(in srgb,var(--text) 68%,transparent);color:var(--text)}
+body.buddypress .bp-content #buddypress.buddypress-wrap :is(.count,.comment-count):empty{display:none!important}
+
+/* ---- tabs: one row, the whole width ---- */
+body.buddypress .bp-content #buddypress.buddypress-wrap .main-navs ul{display:flex;flex-wrap:nowrap;gap:0;width:100%;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--edge)}
+body.buddypress .bp-content #buddypress.buddypress-wrap .main-navs ul::-webkit-scrollbar{display:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .main-navs li{flex:1 0 auto}
+body.buddypress .bp-content #buddypress.buddypress-wrap .main-navs li a{display:flex;justify-content:center;width:100%;min-height:52px;padding:0 16px;color:var(--quiet);font-size:.97rem;font-weight:600;white-space:nowrap}
+body.buddypress .bp-content #buddypress.buddypress-wrap .main-navs li a:hover{border-bottom-color:transparent;background:var(--soft);color:var(--text)}
+body.buddypress .bp-content #buddypress.buddypress-wrap .main-navs li:is(.selected,.current) a{color:var(--text);font-weight:800}
+body.buddypress .bp-content #buddypress.buddypress-wrap .main-navs{margin:0 0 8px}
+body.buddypress .bp-content #buddypress.buddypress-wrap .bp-subnavs ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .bp-subnavs li{flex:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .bp-subnavs li a{min-height:40px;color:var(--text)}
+body.buddypress .bp-content #buddypress.buddypress-wrap .bp-subnavs{margin:6px 0 4px}
+
+/* ---- search and filter ---- */
+body.buddypress .bp-content #buddypress.buddypress-wrap .subnav-filters{display:flex;flex-flow:row wrap;justify-content:space-between;gap:10px;margin:6px 0 10px}
+body.buddypress .bp-content #buddypress.buddypress-wrap .subnav-filters::before,body.buddypress .bp-content #buddypress.buddypress-wrap .subnav-filters::after{content:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .subnav-search{display:flex;flex:1 1 240px;width:auto;margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .subnav-search :is(.dir-search,.bp-search){flex:1;width:auto;margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .feed{display:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .component-filters{flex:none;width:auto;margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .select-wrap{border:0;background:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .select-wrap select{min-height:44px;color:var(--quiet)}
+/* The feed: the search at the top of the site finds posts too */
+body.buddypress.activity .bp-content #buddypress.buddypress-wrap .subnav-search{display:none}
+body.buddypress.activity .bp-content #buddypress.buddypress-wrap .subnav-filters{justify-content:flex-end;min-height:0;margin:0}
+
+/* ---- write a post ---- */
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-update-form{margin:0;padding:16px 4px 12px;border:0;border-bottom:1px solid var(--edge);border-radius:0;background:none;box-shadow:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 12px;margin:0;padding:0;border:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-avatar{width:48px;margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-avatar img{width:48px;height:48px;box-shadow:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-content{width:auto;margin:0;padding:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new{min-height:48px;padding:11px 0;border:0;border-radius:0;background:none;color:var(--text);font-size:1.18rem;line-height:1.4;resize:none;box-shadow:none;field-sizing:content}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new::placeholder{color:var(--quiet);opacity:1}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-options{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;padding:10px 0 0;border-top:1px solid var(--edge)}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-submit{display:flex;flex-direction:row-reverse;gap:8px;margin:0 0 0 auto}
+
+/* ---- posts ---- */
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-list>li.activity-item{position:relative;display:block;margin:0;padding:16px 4px 8px;border:0;border-bottom:1px solid var(--edge);border-radius:0;background:none;box-shadow:none;transform:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-avatar{position:absolute;left:4px;top:16px;float:none;width:48px;margin:0;padding:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-avatar img{display:block;width:48px;height:48px;max-width:none;object-fit:cover;box-shadow:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-content{width:auto;margin:0;padding:0 0 0 60px;text-align:left}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-header{margin:0;padding:0;color:var(--quiet);font-size:.98rem;line-height:1.35;text-align:left}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-header p{margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-header a{color:var(--text);font-weight:750}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-header a:hover{text-decoration:underline}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-header a.activity-time-since,body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-header .time-since{color:var(--quiet);font-size:.92rem;font-weight:500}
+/* A plain post: the name and the time are enough. The words stay for screen readers. */
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity_update:not(.groups) .activity-header p{font-size:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity_update:not(.groups) .activity-header a{font-size:1rem}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity_update:not(.groups) .activity-header a.activity-time-since{margin-left:8px;font-size:.92rem}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-inner{margin:3px 0 0;padding:0;border:0;background:none;color:var(--text);font-size:1.04rem;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-inner p{margin:0 0 .5em}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-inner p:last-child{margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-inner p>a:not(.button){color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .activity-inner :is(img,video,iframe){max-width:100%;border:1px solid var(--edge);border-radius:16px}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item :is(.bp-group-activity-preview,.bp-member-activity-preview){margin-top:10px;border:1px solid var(--edge);border-radius:16px;background:none;overflow:hidden}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item :is(.bp-group-short-description,.bp-member-short-description){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;text-align:left}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .bp-group-activity-preview :is(.bp-group-short-description-title,.bp-profile-button){margin:0;font-weight:700}
+
+/* small things in a row under a post */
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-content>[class*="-meta"].action{display:flex;align-items:center;gap:4px;max-width:none;margin:6px 0 0 -12px;padding:0;border:0;background:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-content>[class*="-meta"].action>*{flex:1;margin:0;text-align:left}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-content>[class*="-meta"].action .button{min-width:44px;min-height:40px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--quiet);font-size:.92rem;font-weight:600;box-shadow:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-content>[class*="-meta"].action .button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-content>[class*="-meta"].action .button::before{display:inline-block;width:20px;height:20px;margin-right:4px;font:400 20px/1 dashicons;text-align:center}
+body.buddypress .bp-content #buddypress.buddypress-wrap [class*="-meta"].action .acomment-reply.button::before{content:"\f125"}
+body.buddypress .bp-content #buddypress.buddypress-wrap [class*="-meta"].action .delete-activity::before{content:"\f182"}
+body.buddypress .bp-content #buddypress.buddypress-wrap [class*="-meta"].action .fav::before{content:"\f487"}
+body.buddypress .bp-content #buddypress.buddypress-wrap [class*="-meta"].action .unfav{color:var(--red)!important}
+body.buddypress .bp-content #buddypress.buddypress-wrap [class*="-meta"].action .unfav::before{content:"\f487";color:var(--red)}
+
+/* what happened, not what was said: smaller */
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-list>li.activity-item.mini{padding-block:12px 6px}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item.mini>.activity-avatar{top:12px;left:12px;width:32px}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item.mini>.activity-avatar img{width:32px;height:32px}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item.mini>.activity-content{display:block}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item.mini .activity-header{padding-top:5px}
+
+/* answers: a thread, each with the line to the one above */
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-comments{margin:0 0 0 60px;padding:0;border:0;background:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments ul{margin:0;padding:0;border:0;background:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments li.comment-item{position:relative;margin:0;padding:10px 0 0 46px;border:0;background:none;box-shadow:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments li .acomment-avatar{position:absolute;left:0;top:10px;float:none;margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments li .acomment-avatar img{display:block;width:34px;height:34px;max-width:none;margin:0;box-shadow:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments li:has(>ul)::before{content:"";position:absolute;left:16px;top:50px;bottom:26px;width:2px;border-radius:2px;background:var(--edge)}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments li ul li.comment-item{margin-left:-46px}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments .acomment-meta{padding:0;color:transparent;font-size:0;line-height:1.3;border:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments .acomment-meta a{color:var(--text);font-size:.96rem;font-weight:750}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments .acomment-meta a.activity-time-since{margin-left:8px;color:var(--quiet);font-size:.88rem;font-weight:500}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments .acomment-content{margin:0;padding:1px 0 0;border:0;background:none;color:var(--text);font-size:.98rem}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments .acomment-content p{margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments li [class*="-meta"].action{display:flex;gap:4px;margin:0 0 0 -8px;padding:0;border:0;background:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments li [class*="-meta"].action a{display:inline-flex;align-items:center;min-height:36px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--quiet);font-size:.88rem;font-weight:700}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments li [class*="-meta"].action a:hover{color:var(--gold)}
+body.buddypress .bp-content #buddypress.buddypress-wrap .ac-form{margin:10px 0;padding:0;border:0;background:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .ac-form .ac-reply-avatar img{width:34px;height:34px;box-shadow:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .ac-form .ac-reply-content{margin:0 0 0 46px;padding:0;border:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .ac-form .ac-textarea{margin:0 0 8px;padding:0;border:0;background:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap :is(.load-more,.load-newest){margin:14px 0;padding:0;border:0;background:none;list-style:none}
+
+/* ---- what is happening, above the feed: a row to slide through ---- */
+.feed-now{margin:0 0 6px}
+.feed-now[hidden]{display:none}
+.feed-now ul{display:flex;gap:10px;margin:0;padding:2px 0 12px;overflow-x:auto;list-style:none;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text) 22%,transparent) transparent}
+.feed-now li{flex:0 0 min(186px,46vw);margin:0;padding:0;scroll-snap-align:start}
+.feed-now a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:132px;padding:14px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c,#5b9bff) 62%,#0b1030),color-mix(in srgb,var(--c,#5b9bff) 22%,#0b1030));color:#fff!important;text-decoration:none!important;overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.feed-now a:is(:hover,:focus-visible){transform:translateY(-3px)}
+.feed-now b{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;color:#fff;font-size:1rem;font-weight:750;line-height:1.25;overflow-wrap:anywhere}
+.feed-now small{order:-1;margin-bottom:auto;color:rgba(255,255,255,.86);font-size:.8rem;font-weight:600;line-height:1.3}
+.feed-now [data-kind=vote]{--c:#f0a93a}.feed-now [data-kind=resolution]{--c:#e0455c}.feed-now [data-kind=event]{--c:#35c48a}.feed-now [data-kind=post]{--c:#5b9bff}.feed-now [data-kind=need]{--c:#c98bff}
+
+/* ---- the header of a member and of a group ---- */
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header{display:block;margin:0 0 4px;padding:0;border:1px solid var(--edge);border-radius:20px;background:var(--soft);box-shadow:none;overflow:hidden}
+body.buddypress .bp-content #buddypress.buddypress-wrap #cover-image-container{margin:0;padding:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-cover-image{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;width:auto;min-height:0;margin:0;padding:0 24px 18px}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-cover-image:not(:has(#item-header-avatar)){grid-template-columns:minmax(0,1fr)}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-avatar{display:block;float:none;width:140px;margin:-44px 0 0;padding:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-avatar img{display:block;width:140px;height:140px;max-width:none;margin:0;border:4px solid var(--ink);border-radius:50%;background:var(--ink);box-shadow:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who--group#cover-image-container #item-header-avatar img{border-radius:28px}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-content{float:none;width:auto;min-height:0;margin:0;padding:14px 0 0;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px;text-align:left}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-name{flex:1 1 220px;min-width:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-name h1{margin:0;color:var(--text);font:800 clamp(1.35rem,3.4vw,1.8rem)/1.2 var(--font-body);letter-spacing:-.01em;overflow-wrap:anywhere}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-at{margin:2px 0 0;color:var(--quiet);font-size:1rem}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-about{flex:1 0 100%;margin:0;color:var(--text);font-size:1rem;line-height:1.5}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-about p{margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header .action{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header .action>*{float:none;margin:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header .action :is(button,a.button,.generic-button a){min-height:42px;padding:0 18px;border-color:var(--edge);color:var(--text);font-weight:700}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header .action :is(.add,.join-group,.request-membership){border:0;background:var(--gold);color:var(--on-gold,var(--ink))}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-facts{display:flex;flex:1 0 100%;flex-wrap:wrap;gap:4px 18px;margin:0;color:var(--quiet);font-size:.98rem}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-facts a{color:var(--quiet)}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-facts a:hover{text-decoration:underline}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-facts b{color:var(--text)}
+body.buddypress .bp-content #buddypress.buddypress-wrap #item-header .item-meta{margin:0;color:var(--quiet);font-size:.94rem}
+body.buddypress .bp-content #buddypress.buddypress-wrap :is(.screen-heading.activity-screen,h2.bp-screen-title.warn){display:none}
+body.buddypress:is(.activity.bp-user,.group-home,.single-item.groups) .bp-content #buddypress.buddypress-wrap h2:is(.bp-screen-title,.bp-screen-title.activity){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---- people and groups: cards side by side ---- */
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul:is(.members-list,.groups-list)::before,body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul:is(.members-list,.groups-list)::after{content:none}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul:is(.members-list,.groups-list){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul.groups-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul:is(.members-list,.groups-list)>li{display:flex;width:auto;margin:0;padding:0;border:1px solid var(--edge);border-radius:18px;background:linear-gradient(color-mix(in srgb,var(--h,#5b9bff) 34%,transparent) 0 66px,var(--soft) 66px);box-shadow:none;overflow:hidden}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul>li:nth-child(4n+2){--h:#c98bff}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul>li:nth-child(4n+3){--h:#35c48a}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul>li:nth-child(4n){--h:#f0a93a}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap{display:flex;flex:1;flex-direction:column;align-items:center;gap:8px;width:100%;padding:22px 14px 14px;text-align:center}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap .item-avatar{float:none;width:88px;margin:0}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap .item-avatar img{width:88px;height:88px;border:4px solid var(--ink);background:var(--ink);box-shadow:none}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap :is(.item,.item-block){display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;width:100%;margin:0;padding:0;float:none}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap .list-title{width:auto;margin:0;font:750 1.05rem/1.3 var(--font-body);letter-spacing:0;text-align:center;overflow-wrap:anywhere}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap .list-title a{color:var(--text)}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap :is(.item-meta,.last-activity){width:auto;margin:0;color:var(--quiet);font-size:.9rem;text-align:center}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap .group-desc{width:auto;margin:4px 0 0;color:var(--text);font-size:.95rem;text-align:center}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap .group-desc p{margin:0}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap ul.action{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin:auto 0 0;padding:8px 0 0;border:0;list-style:none}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap ul.action li{flex:1;margin:0}
+body.directory.buddypress .bp-content #buddypress.buddypress-wrap .list-wrap ul.action :is(button,a){width:100%;min-height:42px;font-weight:700}
+body.directory.buddypress.groups .bp-content #buddypress.buddypress-wrap .list-wrap:not(:has(.item-avatar)){padding-top:80px}
+
+@media (max-width:700px){
+	body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form{grid-template-columns:42px minmax(0,1fr);gap:0 10px}
+	body.buddypress .bp-content #buddypress.buddypress-wrap :is(#whats-new-avatar,#whats-new-avatar img,.activity-item:not(.mini)>.activity-avatar,.activity-item:not(.mini)>.activity-avatar img){width:42px;height:42px}
+	body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-content{padding-left:52px}
+	body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item>.activity-comments{margin-left:52px}
+	body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new{font-size:1.08rem}
+	body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-cover-image{grid-template-columns:minmax(0,1fr);padding:0 14px 14px}
+	body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-avatar img{width:96px;height:96px}
+	body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-avatar{width:96px;margin-top:-52px}
+	body.buddypress .bp-content #buddypress.buddypress-wrap #item-header #item-header-content{padding-top:6px}
+	body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul.members-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (prefers-reduced-motion:reduce){.feed-now a{transition:none}}
+body.buddypress .bp-content #buddypress.buddypress-wrap .activity-comments .acomment-meta .time-since{font-size:.88rem}
+body.buddypress .bp-content #buddypress.buddypress-wrap .subnav-filters:has(.activity-search) .activity-search{display:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .subnav-filters:has(.activity-search){justify-content:flex-end;min-height:0;margin:0}
+html[data-look] body.buddypress .bp-content #buddypress.buddypress-wrap :is(#object-nav,.dir-navs,.activity-type-navs) li:is(.selected,.current)>a{box-shadow:inset 0 -3px 0 var(--gold)!important}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who{position:relative}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-cover{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(6,9,26,.72);color:#fff!important;font-size:.9rem;font-weight:650;text-decoration:none}
+body.buddypress .bp-content #buddypress.buddypress-wrap .who-cover:is(:hover,:focus-visible){background:#06091a}
+/* A mouse cannot push tabs aside: all of them are shown */
+@media (min-width:900px) and (pointer:fine){body.buddypress .bp-content #buddypress.buddypress-wrap .main-navs ul{flex-wrap:wrap;overflow:visible}}

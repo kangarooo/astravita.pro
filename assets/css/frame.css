@@ -13,7 +13,7 @@ body:not(.has-network-bar) .frame{padding-top:104px}
 .frame .entry{padding:0}
 .frame .entry-content{max-width:none}
 .frame .entry-content>.alignfull{width:100%;max-width:none;margin-inline:0}
-body.single-post .frame :is(.page-hero,.entry,.frame-main>.wrap){max-width:780px;margin-inline:auto}
+body.single-post .frame .entry-content>:is(p,ul,ol,blockquote,h2,h3,h4){max-width:88ch;margin-inline:0}
 
 /* Right column */
 .frame-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
@@ -44,7 +44,6 @@ body.single-post .frame :is(.page-hero,.entry,.frame-main>.wrap){max-width:780px
 .frame--wide .frame-side{width:min(100% - var(--gutter)*2,var(--page-wrap,1600px));margin:0 auto}
 
 /* Feed, members, groups: cards in a readable width, as people know it */
-body.buddypress .frame .bp-main{max-width:820px;margin-inline:auto}
 body.buddypress .frame .bp-title{margin:0 0 14px;font-size:clamp(1.5rem,2.2vw,2rem)}
 
 /* Two columns inside the page only when the page itself has room for them */
@@ -56,3 +55,14 @@ body.buddypress .frame .bp-title{margin:0 0 14px;font-size:clamp(1.5rem,2.2vw,2r
 @media (min-width:1101px){
 	html[data-avtp-sides]:not([data-avtp-focus]) .look-switch{z-index:99999;left:3px;bottom:9px}
 }
+
+/* No empty band beside the menu: the page begins at it and takes the room there is. Only the lines of words end where they are good to read. */
+@media (min-width:1101px){html[data-avtp-sides] .frame:not(.frame--wide){--gutter:20px;padding-top:16px;width:calc(100% - 40px)}html[data-avtp-sides] .frame:not(.frame--wide) .frame-in{gap:20px}}
+/* A cover of a profile, a group or a page (inc/social.php, social.css) */
+html{--cover:radial-gradient(90% 140% at 12% 0,rgba(124,108,255,.55),transparent 60%),radial-gradient(80% 120% at 90% 100%,rgba(255,51,72,.42),transparent 60%),color-mix(in srgb,var(--gold) 30%,#1b2460)}
+html[data-look=paper]{--cover:repeating-linear-gradient(-52deg,transparent 0 9px,color-mix(in srgb,var(--text) 32%,transparent) 9px 10.5px),color-mix(in srgb,var(--gold) 10%,transparent)}
+html:is([data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero]){--cover:radial-gradient(80% 130% at 88% 100%,color-mix(in srgb,var(--red) 38%,transparent),transparent 62%),radial-gradient(90% 140% at 10% 0,color-mix(in srgb,var(--gold) 62%,transparent),transparent 66%),color-mix(in srgb,var(--gold) 24%,var(--ink,#fff))}
+html[data-look=minimal]{--cover:color-mix(in srgb,var(--text) 9%,transparent)}
+html[data-look=access]{--cover:color-mix(in srgb,var(--text) 82%,#0033a0)}
+.cover{display:block;position:static;width:100%;height:auto;min-height:0;max-height:300px;aspect-ratio:3/1;margin:0;border-radius:0;background:var(--cover);background-position:center;background-size:cover}
+.cover{margin-bottom:16px;border:1px solid color-mix(in srgb,var(--text) 16%,transparent);border-radius:20px}

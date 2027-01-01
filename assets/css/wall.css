@@ -89,3 +89,8 @@ html[data-fx=still] .wall-card.is-in,html[data-fx=still] .wall-card.is-in>.wall-
 @media (max-width:782px){body.admin-bar .wall{--wall-top:110px}}
 .wall.is-wide .wall-card :is(.wall-words,.wall-by){clear:left}
 .wall:not(.is-wide) .wall-card .wall-kind{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* On other pages, when nobody moves: over the page, under the menus. Nothing of the page moves. */
+.wall.is-wide.is-idle{position:fixed;inset:calc(64px + var(--avtp-top,0px)) var(--avtp-right,0px) var(--avtp-bottom,0px) var(--avtp-left,0px);z-index:90}
+.wall.is-idle.is-away{visibility:hidden}
+.wall.is-idle:not(.is-wide){z-index:90}

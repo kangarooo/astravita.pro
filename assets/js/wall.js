@@ -1,5 +1,5 @@
 /**
- * The front page wall (inc/wall.php).
+ * The front page wall (inc/wall.php), and the same bubbles on other pages when nobody has moved for a while.
  *
  * Starts when the opening of the page, the presentation of the looks (looks.js) and the menu's own
  * introduction (AstraVita bar) have all ended. A card stays while the mouse or the keyboard is on it.
@@ -8,7 +8,7 @@
 (() => {
 	'use strict';
 	const W = window.astravitaWall, hero = document.querySelector('.hero');
-	if (!W || !hero) return;
+	if (!W || (!hero && !W.idle)) return;   // Without the hero this is another page: bubbles come when nothing moves for a while.
 	const t = W.t, root = document.documentElement, DRAFT = 'avpr_draft', OFF = 'astravita-wall-off';
 	const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const STAY = 8000, STEP = 1700;
@@ -145,13 +145,14 @@
 
 	/* ---------- Floating ---------- */
 	const wall = el('section', { className: 'wall own-look', 'aria-label': t.wall });
-	const SPOTS = [['left', 7], ['right', 9], ['left', 40], ['right', 44], ['right', 74]];   // side, percent from the top; the button of the looks has the corner at the left
+	const SPOTS = !hero ? [['right', 62], ['left', 62], ['right', 30]] : [['left', 7], ['right', 9], ['left', 40], ['right', 44], ['right', 74]];   // side, percent from the top; the button of the looks has the corner at the left
 	let items = [], at = 0, shown = 0, off = !!store(OFF), seen = true;
 	const live = new Map();   // spot -> { card, until, item }
 
 	/** Free width beside the logo and the login card. Too little: one card at the bottom, as on a phone. */
 	let room = 0;
 	const measure = () => {
+		if (!hero) { const was = room; room = innerWidth > 900 ? 230 : 0; wall.classList.toggle('is-wide', !!room); if (!!was !== !!room) clear(); return; }
 		const h = hero.getBoundingClientRect(), all = [...hero.querySelectorAll('.hero-logo,.hero-signup')].map(e => e.getBoundingClientRect()).filter(r => r.width);
 		const free = all.length ? Math.min(...all.map(r => r.left - h.left), ...all.map(r => h.right - r.right)) : 0, was = room;
 		room = innerWidth > 900 && free >= 186 ? Math.min(236, free - 34) : 0;
@@ -170,7 +171,7 @@
 	};
 	/** On a phone the bubble stands at the bottom, but never on the form where people log in: then it goes up, under the menu. */
 	const place = () => {
-		if (room) return;
+		if (room || !hero) return;
 		const form = hero.querySelector('.hero-signup'), r = form && form.getBoundingClientRect(), low1 = innerHeight - low() - 120;
 		wall.classList.toggle('is-up', !!r && r.width > 0 && r.top < innerHeight - low() && r.bottom > low1);
 	};
@@ -195,7 +196,7 @@
 		card.offsetWidth;   // the start of the movement is painted first
 		card.classList.add('is-in');
 	};
-	const spots = () => room ? Math.min(SPOTS.length, Math.max(1, Math.ceil(items.length * .7))) : 1;   // some always wait, so that the cards change
+	const spots = () => !hero && room ? Math.min(SPOTS.length, items.length) : room ? Math.min(SPOTS.length, Math.max(1, Math.ceil(items.length * .7))) : 1;   // some always wait, so that the cards change
 	const tick = () => {
 		wall.classList.toggle('is-quiet', !room && (typing() || covered()));   // on a phone the keyboard needs the place
 		if (wall.classList.contains('is-quiet')) { live.forEach(s => { s.until += STEP; }); return; }
@@ -209,7 +210,21 @@
 	const hide = el('button', { type: 'button', className: 'wall-hide', onclick: () => { off = !off; store(OFF, off ? '1' : null); mark(); off ? clear() : tick(); } });
 	const mark = () => { hide.textContent = off ? t.show : t.hide; hide.setAttribute('aria-label', hide.textContent); wall.classList.toggle('is-off', off); };
 
+	/** Other pages: they come after W.idle quiet seconds, and as soon as somebody does something no new ones follow. Those on the screen can still be pressed. */
+	const quiet = () => {
+		let last = Date.now(), on = false, x = 0, y = 0;
+		const busy = e => { if (e.type === 'pointermove') { if (Math.hypot(e.clientX - x, e.clientY - y) < 6) return; x = e.clientX; y = e.clientY; } last = Date.now(); if (on && !wall.contains(e.target)) on = false; };
+		['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'].forEach(n => addEventListener(n, busy, { passive: true, capture: true }));
+		mark(); wall.append(hide); wall.classList.add('is-idle', 'is-away'); document.body.append(wall); measure(); addEventListener('resize', measure);
+		const plays = () => [...document.querySelectorAll('video,audio')].some(v => !v.paused);
+		setInterval(() => {
+			if (!on && Date.now() - last > W.idle * 1000 && !typing() && !plays() && !document.hidden && !root.hasAttribute('data-avtp-deep')) on = true;
+			wall.classList.toggle('is-away', !live.size && !on);
+			if (on) tick(); else live.forEach((s, n) => { if (Date.now() > s.until && !held(s.card) && !opened) leave(n); });
+		}, STEP);
+	};
 	const begin = () => {
+		if (!hero) { quiet(); return; }
 		mark();
 		wall.append(hide);
 		hero.append(wall);
@@ -222,7 +237,13 @@
 	};
 	const list = fetch(W.feed, { credentials: 'omit' }).then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }));
 	const demo = looks();
-	loaded().then(opening).then(() => demo).then(menu).then(() => list).then(d => {
+	if (!hero) loaded().then(() => list).then(d => {
+		const here = location.pathname, words = new Set();
+		items = d.items.filter(i => { try { const ok = i && i.title && new URL(i.url).pathname !== here && !words.has(i.title); if (ok) words.add(i.title); return ok; } catch { return false; } });
+		for (let n = items.length - 1; n > 0; n--) { const m = Math.floor(Math.random() * (n + 1)); [items[n], items[m]] = [items[m], items[n]]; }
+		items.sort((a, b) => !!a.example - !!b.example);
+		if (items.length) begin();
+	}); else loaded().then(opening).then(() => demo).then(menu).then(() => list).then(d => {
 		items = d.items.filter(i => i && i.title && i.url);
 		for (let n = items.length - 1; n > 0; n--) { const m = Math.floor(Math.random() * (n + 1)); [items[n], items[m]] = [items[m], items[n]]; }
 		items.sort((a, b) => !!a.example - !!b.example);   // real ones first

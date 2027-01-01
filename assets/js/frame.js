@@ -12,9 +12,10 @@
 			words[i.title] = true;
 			kinds[i.kind] = (kinds[i.kind] || 0) + 1;
 			return true;
-		}).slice(0, 4).forEach(function (i) {
+		}).slice(0, +box.dataset.max || 4).forEach(function (i) {
 			var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
 			a.href = i.url;
+			a.dataset.kind = i.kind;
 			b.textContent = i.title;
 			s.textContent = i.by ? box.dataset.by.replace('%1$s', i.label).replace('%2$s', i.by) : i.label;
 			a.append(b, s); li.append(a); list.append(li);

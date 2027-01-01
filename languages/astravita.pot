@@ -1,0 +1,1363 @@
+# Copyright (C) 2027 ASTRA VITA
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2027-01-01T12:05:59+00:00\n"
+"Project-Id-Version: Astra Vita 1.38.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/astravita.pro\n"
+"X-Domain: astravita\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+#: inc/customizer.php:62
+#: inc/login.php:58
+msgid "Astra Vita"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css:3
+#: style.css:5
+msgid "https://astravita.pro"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "A night-sky constellation theme for the ASTRA VITA open ecosystem. Interactive starfield hero, constellation project map, scroll-drawn timeline, tilt and spotlight cards, magnetic buttons and scroll reveals. Fonts are bundled locally (no third-party requests). Respects reduced-motion settings. Works with Elementor and the block editor."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "ASTRA VITA"
+msgstr ""
+
+#: 404.php:15
+msgid "This star is not on our map"
+msgstr ""
+
+#: 404.php:16
+msgid "The page may have moved. Head home or search the site."
+msgstr ""
+
+#: 404.php:18
+msgid "Back home"
+msgstr ""
+
+#: buddypress/groups/single/cover-image-header.php:30
+msgid "member"
+msgid_plural "members"
+msgstr[0] ""
+msgstr[1] ""
+
+#: buddypress/members/single/cover-image-header.php:14
+msgid "friend"
+msgid_plural "friends"
+msgstr[0] ""
+msgstr[1] ""
+
+#: buddypress/members/single/cover-image-header.php:18
+msgid "group"
+msgid_plural "groups"
+msgstr[0] ""
+msgstr[1] ""
+
+#: buddypress/members/single/cover-image-header.php:24
+msgid "Change cover"
+msgstr ""
+
+#. translators: %d: comment count.
+#: comments.php:14
+#, php-format
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: front-page.php:34
+#: inc/login.php:50
+msgid "Log in to Astra Vita"
+msgstr ""
+
+#: functions.php:82
+msgid "Primary menu"
+msgstr ""
+
+#: functions.php:83
+msgid "Footer menu"
+msgstr ""
+
+#: functions.php:97
+msgid "Newsletter"
+msgstr ""
+
+#: functions.php:99
+msgid "Shown under \"Get involved\" on the home page. Put your subscription form block here."
+msgstr ""
+
+#: functions.php:309
+msgid "Home"
+msgstr ""
+
+#: functions.php:310
+#: inc/frame.php:98
+msgid "Projects"
+msgstr ""
+
+#: functions.php:311
+#: inc/frame.php:111
+msgid "About"
+msgstr ""
+
+#: functions.php:312
+#: inc/frame.php:112
+#: template-parts/site-bottom.php:46
+msgid "Contact"
+msgstr ""
+
+#: inc/access.php:17
+msgid "Text size"
+msgstr ""
+
+#: inc/access.php:17
+msgid "Normal"
+msgstr ""
+
+#: inc/access.php:18
+msgid "Colours"
+msgstr ""
+
+#: inc/access.php:18
+msgid "As in the design"
+msgstr ""
+
+#: inc/access.php:18
+msgid "Black on white"
+msgstr ""
+
+#: inc/access.php:18
+msgid "White on black"
+msgstr ""
+
+#: inc/access.php:18
+msgid "Yellow on black"
+msgstr ""
+
+#: inc/access.php:19
+msgid "Sounds for clicks"
+msgstr ""
+
+#: inc/access.php:19
+msgid "Off"
+msgstr ""
+
+#: inc/access.php:19
+msgid "Quiet"
+msgstr ""
+
+#: inc/access.php:19
+msgid "Loud"
+msgstr ""
+
+#: inc/access.php:25
+msgid "Stop everything that moves"
+msgstr ""
+
+#: inc/access.php:26
+msgid "Letters that are easier to tell apart (dyslexia)"
+msgstr ""
+
+#: inc/access.php:27
+msgid "More space between letters and lines"
+msgstr ""
+
+#: inc/access.php:28
+msgid "Outline every link and button"
+msgstr ""
+
+#: inc/access.php:29
+msgid "Reading line that follows the mouse"
+msgstr ""
+
+#: inc/access.php:30
+msgid "Large mouse pointer"
+msgstr ""
+
+#: inc/access.php:31
+msgid "Hide pictures"
+msgstr ""
+
+#: inc/access.php:32
+msgid "No colours, only grey"
+msgstr ""
+
+#: inc/access.php:36
+msgid "Accessibility options"
+msgstr ""
+
+#: inc/access.php:36
+#: inc/wall.php:76
+msgid "Close"
+msgstr ""
+
+#: inc/access.php:38
+msgid "Stop reading"
+msgstr ""
+
+#: inc/access.php:38
+msgid "Read this page aloud"
+msgstr ""
+
+#: inc/access.php:48
+msgid "These three use the Accessible design."
+msgstr ""
+
+#: inc/access.php:53
+msgid "Reading and pointing"
+msgstr ""
+
+#: inc/access.php:58
+msgid "Back to normal"
+msgstr ""
+
+#: inc/customizer.php:24
+msgid "Open ecosystem · Love starts between stars"
+msgstr ""
+
+#: inc/customizer.php:26
+#: template-parts/site-bottom.php:28
+msgid "One ecosystem for a better life."
+msgstr ""
+
+#: inc/customizer.php:27
+msgid "Connected civic, tech, health and creative projects that share one identity while each keeps its own purpose."
+msgstr ""
+
+#: inc/customizer.php:28
+msgid "Life, Knowledge, Freedom"
+msgstr ""
+
+#: inc/customizer.php:29
+msgid "Astra Vita is an umbrella brand and open ecosystem from Latvia. Projects share identity, teams, events, commerce, safety and AI, while each keeps its own purpose and site."
+msgstr ""
+
+#: inc/customizer.php:79
+msgid "Front page shows"
+msgstr ""
+
+#: inc/customizer.php:80
+msgid "To show the landing on another page, edit that page and pick the template \"Astra Vita landing\"."
+msgstr ""
+
+#: inc/customizer.php:82
+msgid "Astra Vita landing, for everyone"
+msgstr ""
+
+#: inc/customizer.php:83
+msgid "Landing for logged-out visitors, member page for logged-in users"
+msgstr ""
+
+#: inc/customizer.php:84
+msgid "Normal front page (Settings → Reading)"
+msgstr ""
+
+#: inc/customizer.php:101
+msgid "Member page (for logged-in users)"
+msgstr ""
+
+#: inc/customizer.php:102
+msgid "For example your social network or activity page. Empty: logged-in users see the normal front page."
+msgstr ""
+
+#: inc/customizer.php:119
+msgid "Logged-in members start at"
+msgstr ""
+
+#: inc/customizer.php:120
+msgid "When no member page is chosen. The landing is always at /?welcome."
+msgstr ""
+
+#: inc/customizer.php:122
+msgid "The feed: what people write and what is happening"
+msgstr ""
+
+#: inc/customizer.php:123
+msgid "The same page as visitors"
+msgstr ""
+
+#: inc/customizer.php:140
+msgid "Send logged-in users to the member page address"
+msgstr ""
+
+#: inc/customizer.php:141
+msgid "Turn on for BuddyPress or BuddyBoss pages. Off: the member page is shown at the site address."
+msgstr ""
+
+#: inc/customizer.php:158
+msgid "Login card on the front page"
+msgstr ""
+
+#: inc/customizer.php:159
+msgid "Logged-out visitors see the login card next to the logo, with every login option of the AstraVita ID plugin. It sends them to wp-login.php, which looks the same."
+msgstr ""
+
+#: inc/customizer.php:164
+msgid "Hero: small line above the title"
+msgstr ""
+
+#: inc/customizer.php:165
+msgid "Hero: title"
+msgstr ""
+
+#: inc/customizer.php:166
+msgid "Hero: tagline"
+msgstr ""
+
+#: inc/customizer.php:167
+msgid "Hero: text"
+msgstr ""
+
+#: inc/customizer.php:168
+msgid "Hero: rotating words (comma separated)"
+msgstr ""
+
+#: inc/customizer.php:169
+msgid "Intro paragraph (lights up word by word)"
+msgstr ""
+
+#: inc/customizer.php:170
+msgid "Contact e-mail"
+msgstr ""
+
+#: inc/customizer.php:171
+msgid "Contact phone (empty hides it)"
+msgstr ""
+
+#: inc/customizer.php:192
+msgid "Volunteer link"
+msgstr ""
+
+#: inc/customizer.php:193
+msgid "Partner link"
+msgstr ""
+
+#: inc/data.php:20
+msgid "Life Game & ProjectSphere"
+msgstr ""
+
+#: inc/data.php:21
+msgid "Turn ideas into goals, projects and teams."
+msgstr ""
+
+#: inc/data.php:27
+msgid "Smart Food"
+msgstr ""
+
+#: inc/data.php:28
+msgid "Meal planning, nutrition and local food."
+msgstr ""
+
+#: inc/data.php:34
+msgid "Astra Vita Linux"
+msgstr ""
+
+#: inc/data.php:35
+msgid "An easy, repairable Linux desktop."
+msgstr ""
+
+#: inc/data.php:41
+msgid "Civic & NGOs"
+msgstr ""
+
+#: inc/data.php:42
+msgid "From problems to projects to results."
+msgstr ""
+
+#: inc/data.php:48
+msgid "Anti-Scam"
+msgstr ""
+
+#: inc/data.php:49
+msgid "Scam reports and education. Visit virusstop.org."
+msgstr ""
+
+#: inc/data.php:55
+msgid "News & Media"
+msgstr ""
+
+#: inc/data.php:56
+msgid "Live reporting, fact-checking and events."
+msgstr ""
+
+#: inc/data.php:73
+msgid "Live"
+msgstr ""
+
+#: inc/data.php:74
+msgid "Prototype"
+msgstr ""
+
+#: inc/data.php:75
+msgid "Planned"
+msgstr ""
+
+#: inc/data.php:91
+msgid "Connected projects"
+msgstr ""
+
+#: inc/data.php:92
+msgid "Independent initiatives linked by shared teams, events and safety, each with its own purpose."
+msgstr ""
+
+#: inc/data.php:96
+msgid "People and privacy first"
+msgstr ""
+
+#: inc/data.php:97
+msgid "Privacy by design and human judgment guide every project, from data to AI-assisted tools."
+msgstr ""
+
+#: inc/data.php:101
+msgid "Open source, no lock-in"
+msgstr ""
+
+#: inc/data.php:102
+msgid "Open code and portable data, so people can take their work elsewhere at any time."
+msgstr ""
+
+#: inc/data.php:117
+msgid "Idea"
+msgstr ""
+
+#: inc/data.php:117
+msgid "A problem or question is shared openly."
+msgstr ""
+
+#: inc/data.php:118
+msgid "Project"
+msgstr ""
+
+#: inc/data.php:118
+msgid "The idea becomes a defined project with goals."
+msgstr ""
+
+#: inc/data.php:119
+msgid "Team"
+msgstr ""
+
+#: inc/data.php:119
+msgid "Volunteers and partners join the work."
+msgstr ""
+
+#: inc/data.php:120
+msgid "Real result"
+msgstr ""
+
+#: inc/data.php:120
+msgid "The team delivers a practical outcome."
+msgstr ""
+
+#: inc/data.php:134
+msgid "Privacy by design"
+msgstr ""
+
+#: inc/data.php:134
+msgid "Data minimised from the start."
+msgstr ""
+
+#: inc/data.php:135
+msgid "Human review for AI"
+msgstr ""
+
+#: inc/data.php:135
+msgid "People make the final judgment."
+msgstr ""
+
+#: inc/data.php:136
+msgid "Transparent sources"
+msgstr ""
+
+#: inc/data.php:136
+msgid "Every claim traces back to its origin."
+msgstr ""
+
+#: inc/data.php:150
+msgid "Civic"
+msgstr ""
+
+#: inc/data.php:151
+msgid "Health"
+msgstr ""
+
+#: inc/data.php:152
+msgid "Technology"
+msgstr ""
+
+#: inc/data.php:153
+msgid "Digital safety"
+msgstr ""
+
+#: inc/data.php:154
+msgid "Local food"
+msgstr ""
+
+#: inc/data.php:155
+msgid "Media"
+msgstr ""
+
+#: inc/data.php:156
+msgid "Open source"
+msgstr ""
+
+#: inc/embeds.php:148
+msgid "Open the post"
+msgstr ""
+
+#. translators: %s: name of a social network
+#: inc/embeds.php:169
+#, php-format
+msgid "Post on %s"
+msgstr ""
+
+#. translators: %s: name of a social network
+#: inc/embeds.php:173
+#, php-format
+msgid "Open on %s"
+msgstr ""
+
+#: inc/frame.php:89
+msgid "Activity"
+msgstr ""
+
+#: inc/frame.php:89
+msgid "What members are writing now"
+msgstr ""
+
+#: inc/frame.php:90
+msgid "Members"
+msgstr ""
+
+#: inc/frame.php:90
+msgid "Find people you know"
+msgstr ""
+
+#: inc/frame.php:91
+msgid "Groups"
+msgstr ""
+
+#: inc/frame.php:91
+msgid "People with the same interest"
+msgstr ""
+
+#: inc/frame.php:92
+msgid "Pages"
+msgstr ""
+
+#: inc/frame.php:92
+msgid "Projects, parties, NGOs and businesses"
+msgstr ""
+
+#: inc/frame.php:93
+msgid "Create your page"
+msgstr ""
+
+#: inc/frame.php:93
+msgid "For yourself, a group or a business"
+msgstr ""
+
+#: inc/frame.php:94
+msgid "Link pages"
+msgstr ""
+
+#: inc/frame.php:94
+msgid "All your links under one address"
+msgstr ""
+
+#: inc/frame.php:95
+msgid "Websites"
+msgstr ""
+
+#: inc/frame.php:95
+msgid "Your own name.astravita.pro"
+msgstr ""
+
+#: inc/frame.php:96
+msgid "Talents"
+msgstr ""
+
+#: inc/frame.php:96
+msgid "People for films, photos and stage"
+msgstr ""
+
+#: inc/frame.php:97
+msgid "Meetzy"
+msgstr ""
+
+#: inc/frame.php:97
+msgid "Get to know somebody through a game"
+msgstr ""
+
+#: inc/frame.php:98
+msgid "Turn an idea into steps"
+msgstr ""
+
+#: inc/frame.php:99
+msgid "Later"
+msgstr ""
+
+#: inc/frame.php:99
+msgid "Empty your head, then do one small thing"
+msgstr ""
+
+#: inc/frame.php:100
+msgid "New Year resolutions"
+msgstr ""
+
+#: inc/frame.php:100
+msgid "Decide something, alone or with friends"
+msgstr ""
+
+#: inc/frame.php:101
+msgid "Medals"
+msgstr ""
+
+#: inc/frame.php:101
+msgid "Quests, and what they bring"
+msgstr ""
+
+#: inc/frame.php:102
+msgid "Have your say"
+msgstr ""
+
+#: inc/frame.php:102
+msgid "Votes, polls and nominations"
+msgstr ""
+
+#: inc/frame.php:103
+msgid "Contests"
+msgstr ""
+
+#: inc/frame.php:103
+msgid "Enter one, or choose a winner"
+msgstr ""
+
+#: inc/frame.php:104
+msgid "Events"
+msgstr ""
+
+#: inc/frame.php:104
+msgid "Where to go this week"
+msgstr ""
+
+#: inc/frame.php:105
+msgid "Theatre"
+msgstr ""
+
+#: inc/frame.php:105
+msgid "Life in short plays"
+msgstr ""
+
+#: inc/frame.php:106
+msgid "Market"
+msgstr ""
+
+#: inc/frame.php:106
+msgid "Buy, sell, rent and find"
+msgstr ""
+
+#: inc/frame.php:107
+msgid "Needs"
+msgstr ""
+
+#: inc/frame.php:107
+msgid "Ask for help, or give it"
+msgstr ""
+
+#: inc/frame.php:108
+msgid "Ask people"
+msgstr ""
+
+#: inc/frame.php:108
+msgid "Talk to strangers with a poll in hand"
+msgstr ""
+
+#: inc/frame.php:109
+msgid "Is this really AstraVita?"
+msgstr ""
+
+#: inc/frame.php:109
+msgid "Check an address before you trust it"
+msgstr ""
+
+#: inc/frame.php:110
+msgid "Invite"
+msgstr ""
+
+#: inc/frame.php:110
+msgid "Your code for friends"
+msgstr ""
+
+#: inc/frame.php:227
+msgid "Privacy"
+msgstr ""
+
+#: inc/login.php:53
+#: inc/signup.php:29
+msgid "Join Astra Vita"
+msgstr ""
+
+#: inc/login.php:160
+msgid "Username or Email Address"
+msgstr ""
+
+#: inc/login.php:164
+msgid "Password"
+msgstr ""
+
+#: inc/login.php:170
+msgid "Remember Me"
+msgstr ""
+
+#: inc/login.php:172
+msgid "Log In"
+msgstr ""
+
+#: inc/login.php:183
+msgid "Lost your password?"
+msgstr ""
+
+#: inc/looks-count.php:71
+#: inc/looks-count.php:77
+msgid "Looks people like"
+msgstr ""
+
+#: inc/looks-count.php:77
+msgid "Tried: somebody changed to this look. Stayed: it was the last one, and they kept it for at least 20 seconds or until they left the page. Only numbers are saved, nothing about the person."
+msgstr ""
+
+#: inc/looks-count.php:78
+msgid "This month"
+msgstr ""
+
+#: inc/looks-count.php:78
+msgid "All time"
+msgstr ""
+
+#: inc/looks-count.php:79
+#: inc/looks.php:206
+msgid "Look"
+msgstr ""
+
+#: inc/looks-count.php:79
+msgid "Tried"
+msgstr ""
+
+#: inc/looks-count.php:79
+msgid "Stayed"
+msgstr ""
+
+#: inc/looks-count.php:79
+msgid "Stayed after trying"
+msgstr ""
+
+#: inc/looks.php:22
+msgid "Space"
+msgstr ""
+
+#: inc/looks.php:23
+msgid "Paper sketch"
+msgstr ""
+
+#: inc/looks.php:24
+msgid "Flowers"
+msgstr ""
+
+#: inc/looks.php:25
+msgid "Woven belt"
+msgstr ""
+
+#: inc/looks.php:26
+msgid "Amber sea"
+msgstr ""
+
+#: inc/looks.php:27
+msgid "Frutiger Aero"
+msgstr ""
+
+#: inc/looks.php:28
+msgid "Minimal"
+msgstr ""
+
+#: inc/looks.php:29
+msgid "Accessible"
+msgstr ""
+
+#: inc/looks.php:157
+#: inc/looks.php:161
+msgid "Design, full screen and accessibility"
+msgstr ""
+
+#: inc/looks.php:158
+msgid "Change the look here"
+msgstr ""
+
+#: inc/looks.php:159
+msgid "Pick the one you like, any time."
+msgstr ""
+
+#: inc/looks.php:160
+msgid "Skip"
+msgstr ""
+
+#: inc/looks.php:165
+msgid "Previous look"
+msgstr ""
+
+#: inc/looks.php:166
+msgid "Next look"
+msgstr ""
+
+#: inc/looks.php:176
+msgid "Show menus"
+msgstr ""
+
+#: inc/looks.php:176
+msgid "Full screen"
+msgstr ""
+
+#: inc/looks.php:177
+msgid "Accessibility"
+msgstr ""
+
+#: inc/looks.php:180
+msgid "Press Esc or this logo to bring the menus back"
+msgstr ""
+
+#: inc/looks.php:207
+msgid "What visitors see until they pick a look themselves."
+msgstr ""
+
+#: inc/looks.php:224
+msgid "Visitors can switch the look (the logo in the corner)"
+msgstr ""
+
+#: inc/looks.php:240
+msgid "Show all looks once, on the first visit"
+msgstr ""
+
+#: inc/maintenance.php:58
+msgid "You cannot install the maintenance page."
+msgstr ""
+
+#: inc/maintenance.php:80
+msgid "See the page"
+msgstr ""
+
+#: inc/maintenance.php:82
+msgid "Astra Vita could not copy the maintenance page. Copy maintenance.php from the theme folder into wp-content yourself."
+msgstr ""
+
+#: inc/maintenance.php:84
+msgid "The Astra Vita maintenance page is installed. Visitors see it while WordPress updates."
+msgstr ""
+
+#: inc/maintenance.php:87
+msgid "Astra Vita has its own page for visitors to see while WordPress updates."
+msgstr ""
+
+#: inc/maintenance.php:87
+msgid "Install maintenance page"
+msgstr ""
+
+#: inc/pages.php:162
+msgid "You cannot create pages."
+msgstr ""
+
+#. translators: %s: page titles
+#: inc/pages.php:187
+#, php-format
+msgid "Astra Vita created these pages: %s. Permalinks were refreshed."
+msgstr ""
+
+#. translators: %s: page titles
+#: inc/pages.php:188
+msgid "Astra Vita: all theme pages already exist. Permalinks were refreshed."
+msgstr ""
+
+#. translators: %s: page titles
+#: inc/pages.php:195
+#, php-format
+msgid "Astra Vita links to pages this site does not have yet: %s."
+msgstr ""
+
+#. translators: %s: page titles
+#: inc/pages.php:196
+msgid "Create missing pages"
+msgstr ""
+
+#: inc/pages.php:204
+msgid "Astra Vita: these pages exist but are not published, so visitors cannot open them:"
+msgstr ""
+
+#: inc/signup.php:29
+msgid "Activate your account"
+msgstr ""
+
+#: inc/trail.php:98
+msgid "First link of the path above page titles"
+msgstr ""
+
+#: inc/trail.php:99
+msgid "It leads to the front page. Empty: AstraVita."
+msgstr ""
+
+#: inc/trail.php:110
+msgid "Width of inner pages, in pixels"
+msgstr ""
+
+#: inc/trail.php:111
+msgid "A bigger number leaves less empty space at the sides. The landing page keeps its own width."
+msgstr ""
+
+#: inc/wall.php:53
+msgid "Happening on Astra Vita"
+msgstr ""
+
+#: inc/wall.php:54
+msgid "Example"
+msgstr ""
+
+#. translators: 1: member's name, 2: resolution
+#: inc/wall.php:56
+#, php-format
+msgid "%1$s has a New Year resolution:"
+msgstr ""
+
+#: inc/wall.php:57
+msgid "New Year resolution:"
+msgstr ""
+
+#. translators: %s: number of people
+#: inc/wall.php:59
+#, php-format
+msgid "%s person does it"
+msgstr ""
+
+#. translators: %s: number of people
+#: inc/wall.php:61
+#, php-format
+msgid "%s people do it"
+msgstr ""
+
+#: inc/wall.php:62
+msgid "Me too"
+msgstr ""
+
+#: inc/wall.php:63
+msgid "or write your own…"
+msgstr ""
+
+#: inc/wall.php:64
+msgid "For me"
+msgstr ""
+
+#: inc/wall.php:65
+msgid "For a friend"
+msgstr ""
+
+#: inc/wall.php:66
+msgid "What does your friend want to do?"
+msgstr ""
+
+#: inc/wall.php:67
+msgid "Ask your friend, write it here, and press “For a friend” again. You get a QR code for them."
+msgstr ""
+
+#: inc/wall.php:68
+msgid "Saved. Write the next one…"
+msgstr ""
+
+#: inc/wall.php:69
+msgid "My resolutions"
+msgstr ""
+
+#: inc/wall.php:70
+msgid "It is in your resolutions now."
+msgstr ""
+
+#: inc/wall.php:71
+msgid "Kept in this browser. Log in or join to save it."
+msgstr ""
+
+#: inc/wall.php:72
+msgid "Save it"
+msgstr ""
+
+#: inc/wall.php:73
+msgid "Vote"
+msgstr ""
+
+#: inc/wall.php:74
+msgid "Open"
+msgstr ""
+
+#: inc/wall.php:75
+msgid "Share"
+msgstr ""
+
+#: inc/wall.php:77
+msgid "Hide the cards"
+msgstr ""
+
+#: inc/wall.php:78
+msgid "Show what is happening"
+msgstr ""
+
+#: inc/wall.php:79
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#. translators: %s: search query.
+#: index.php:12
+#, php-format
+msgid "Search: %s"
+msgstr ""
+
+#: index.php:18
+msgid "Latest news"
+msgstr ""
+
+#: index.php:45
+msgid "Nothing here yet. Try a search."
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/full-width.php:3
+msgid "Full width (no title)"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/landing.php:3
+msgid "Astra Vita landing"
+msgstr ""
+
+#: searchform.php:11
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:12
+msgid "Search…"
+msgstr ""
+
+#: searchform.php:13
+msgid "Search"
+msgstr ""
+
+#. translators: 1: kind of post, 2: name of a member
+#: template-parts/buddypress-page.php:20
+#: template-parts/frame-side.php:29
+#, php-format
+msgid "%1$s by %2$s"
+msgstr ""
+
+#. translators: 1: kind of post, 2: name of a member
+#: template-parts/buddypress-page.php:20
+#: template-parts/frame-side.php:30
+msgid "Happening now"
+msgstr ""
+
+#: template-parts/frame-side.php:16
+msgid "More on Astra Vita"
+msgstr ""
+
+#: template-parts/frame-side.php:19
+msgid "Goes well with this"
+msgstr ""
+
+#: template-parts/frame-side.php:37
+msgid "Recently here"
+msgstr ""
+
+#: template-parts/landing.php:22
+msgid "Click the sky to place a star"
+msgstr ""
+
+#: template-parts/landing.php:22
+msgid "Click to plant a flower"
+msgstr ""
+
+#: template-parts/landing.php:22
+msgid "Click to stitch a star"
+msgstr ""
+
+#: template-parts/landing.php:22
+msgid "Click to drop amber"
+msgstr ""
+
+#: template-parts/landing.php:22
+msgid "Click to blow a bubble"
+msgstr ""
+
+#: template-parts/landing.php:22
+msgid "Double-click for a heart"
+msgstr ""
+
+#: template-parts/landing.php:22
+msgid "Hover the logo to spin it"
+msgstr ""
+
+#: template-parts/landing.php:22
+msgid "Move the mouse to look around"
+msgstr ""
+
+#: template-parts/landing.php:23
+msgid "Tap the sky for a star"
+msgstr ""
+
+#: template-parts/landing.php:23
+msgid "Tap to plant a flower"
+msgstr ""
+
+#: template-parts/landing.php:23
+msgid "Tap to stitch a star"
+msgstr ""
+
+#: template-parts/landing.php:23
+msgid "Tap to drop amber"
+msgstr ""
+
+#: template-parts/landing.php:23
+msgid "Tap to blow a bubble"
+msgstr ""
+
+#: template-parts/landing.php:23
+msgid "Double-tap for a heart"
+msgstr ""
+
+#: template-parts/landing.php:23
+msgid "Tap the logo to spin it"
+msgstr ""
+
+#: template-parts/landing.php:23
+msgid "Tilt your phone"
+msgstr ""
+
+#: template-parts/landing.php:54
+msgid "Explore the ecosystem"
+msgstr ""
+
+#: template-parts/landing.php:55
+#: template-parts/landing.php:181
+#: template-parts/site-top.php:36
+msgid "Get involved"
+msgstr ""
+
+#: template-parts/landing.php:65
+msgid "Love starts between stars"
+msgstr ""
+
+#: template-parts/landing.php:66
+msgid "Scroll down"
+msgstr ""
+
+#: template-parts/landing.php:85
+msgid "What is Astra Vita"
+msgstr ""
+
+#: template-parts/landing.php:86
+msgid "Connected projects, shared capabilities"
+msgstr ""
+
+#: template-parts/landing.php:88
+msgid "open,ecosystem,Latvia,purpose"
+msgstr ""
+
+#: template-parts/landing.php:102
+msgid "projects in the network"
+msgstr ""
+
+#: template-parts/landing.php:103
+msgid "live today"
+msgstr ""
+
+#: template-parts/landing.php:104
+msgid "languages: English and Latvian"
+msgstr ""
+
+#: template-parts/landing.php:105
+msgid "lock-in: your data stays portable"
+msgstr ""
+
+#: template-parts/landing.php:118
+#: template-parts/landing.php:133
+msgid "Spring"
+msgstr ""
+
+#: template-parts/landing.php:119
+#: template-parts/landing.php:133
+msgid "Summer"
+msgstr ""
+
+#: template-parts/landing.php:120
+#: template-parts/landing.php:133
+msgid "Autumn"
+msgstr ""
+
+#: template-parts/landing.php:121
+#: template-parts/landing.php:133
+msgid "Winter"
+msgstr ""
+
+#: template-parts/landing.php:128
+msgid "How it connects"
+msgstr ""
+
+#: template-parts/landing.php:129
+msgid "From idea to real result"
+msgstr ""
+
+#: template-parts/landing.php:130
+msgid "Like the Great Dipper turning around the pole star through the year, every project moves through four seasons."
+msgstr ""
+
+#: template-parts/landing.php:152
+msgid "Principles"
+msgstr ""
+
+#: template-parts/landing.php:153
+msgid "Non-negotiable operating principles"
+msgstr ""
+
+#: template-parts/landing.php:154
+msgid "AI supports human judgment. It never replaces it."
+msgstr ""
+
+#: template-parts/landing.php:182
+msgid "Volunteer, partner or follow along"
+msgstr ""
+
+#: template-parts/landing.php:183
+msgid "Join as a volunteer, partner with a project, or get updates from the ecosystem. A real person reads every message."
+msgstr ""
+
+#: template-parts/landing.php:185
+msgid "Volunteer"
+msgstr ""
+
+#: template-parts/landing.php:186
+msgid "Partner with us"
+msgstr ""
+
+#: template-parts/landing.php:194
+msgid "Stay in the loop"
+msgstr ""
+
+#: template-parts/landing.php:195
+msgid "Write to us and ask to be added to project updates."
+msgstr ""
+
+#: template-parts/page-hero.php:19
+msgid "You are here"
+msgstr ""
+
+#: template-parts/projects-grid.php:14
+msgid "Ecosystem projects"
+msgstr ""
+
+#. translators: %d: number of projects.
+#: template-parts/projects-grid.php:15
+#, php-format
+msgid "%d project, one open network"
+msgid_plural "%d projects, one open network"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/projects-grid.php:17
+msgid "Each star is its own project with its own home. Together they form one constellation."
+msgstr ""
+
+#: template-parts/projects-grid.php:32
+msgid "Explore project"
+msgstr ""
+
+#: template-parts/site-bottom.php:32
+#: template-parts/site-top.php:39
+msgid "Menu"
+msgstr ""
+
+#: template-parts/site-bottom.php:62
+msgid "Made in Latvia"
+msgstr ""
+
+#: template-parts/site-bottom.php:63
+msgid "Back to the stars ↑"
+msgstr ""
+
+#: template-parts/site-top.php:9
+msgid "Skip to content"
+msgstr ""
+
+#: template-parts/site-top.php:22
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Night"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Deep sky"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Starlight"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Haze"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Star red"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Latvian carmine"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gold"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Life green"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Aurora violet"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Unbounded"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Manrope"
+msgstr ""

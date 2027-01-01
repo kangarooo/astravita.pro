@@ -26,4 +26,22 @@ with sync_playwright() as p:
     g.goto(U+'/wp-login.php'); ok('login page keeps its footer, no side', g.locator('.site-footer').count()==1 and g.locator('.avtp-rail').count()==0)
     g.goto(U+'/nothing-here/'); ok('404 works', g.locator('main h1').count()==1)
     g=who(w=390,h=800); g.goto(U+'/needs/'); g.wait_for_timeout(500); ok('phone: column under the page', g.locator('.frame-side').bounding_box()['y']>g.locator('.frame-main').bounding_box()['y']+100)
+    g=who('anna'); g.goto(U+'/'); ok('members begin at the feed', g.url.endswith('/activity/'), g.url); g.goto(U+'/?welcome'); ok('the landing page is still there', g.locator('.hero').count()==1)
+    H=lambda s: g.locator(s).bounding_box()
+    sizes=[]
+    for path in ('/peter/','/anna/','/groups/guitar-evenings/'):
+        g.goto(U+path); g.wait_for_timeout(300); c=H('#header-cover-image'); sizes.append((round(c['width']),round(c['height']))); ok(path+' name is under the cover', H('.who-name h1')['y']>=c['y']+c['height']-1); ok(path+' one h1', g.locator('main h1').count()==1)
+    ok('the same cover everywhere', len(set(sizes))==1, sizes)
+    for path in ('/activity/','/members/','/needs/'):
+        g.goto(U+path); m,r=H('.frame-main'),H('.avtp-rail--left'); ok(path+' no empty band at the menu', m['x']-64<=24, m)
+    g.goto(U+'/members/'); g.wait_for_selector('.members-list>li'); f,l=H('.members-list>li >> nth=0'),H('.members-list'); ok('first person in the first place', abs(f['x']-l['x'])<3, (f,l))
+    ok('faces are round', all(g.evaluate("[...document.querySelectorAll('.members-list img.avatar')].map(i=>Math.abs(i.offsetWidth-i.offsetHeight)<2)")))
+    FAST="let v;Object.defineProperty(window,'astravitaWall',{get(){return v},set(x){if(x.idle)x.idle=2;v=x}})"
+    for w,h,most in ((1440,900,3),(390,844,1)):
+        g=who('anna',w,h); g.add_init_script(FAST); g.goto(U+'/members/'); g.wait_for_timeout(700); ok(f'{w}: no bubbles at first', g.locator('.wall-float').count()==0 and not g.locator('.wall-hide').is_visible())
+        g.wait_for_timeout(8500); n=g.locator('.wall-float').count(); ok(f'{w}: bubbles when nobody moves', 1<=n<=most, n)
+        for c in g.locator('.wall-float').all(): bb=c.bounding_box(); ok(f'{w}: a bubble is on the screen', bb['y']>50 and bb['y']+bb['height']<=h and bb['x']>=0 and bb['x']+bb['width']<=w, bb)
+        g.mouse.move(w/2,200); g.mouse.move(w/2-60,160); g.keyboard.press('Shift'); g.wait_for_timeout(300)
+        g.locator('.wall-hide').click(); g.wait_for_timeout(300); ok(f'{w}: Hide the cards', g.locator('.wall-float.is-in').count()==0); g.reload(); g.wait_for_timeout(5000); ok(f'{w}: stays hidden', g.locator('.wall-float').count()==0)
+    g=who('anna'); g.add_init_script(FAST); g.goto(U+'/anna/messages/'); ok('no bubbles while writing messages', g.evaluate('!window.astravitaWall'))
 print('bad',bad)

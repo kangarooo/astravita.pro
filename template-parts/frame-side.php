@@ -25,7 +25,7 @@ if ( function_exists( 'is_buddypress' ) && is_buddypress() && ! bp_is_members_di
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $astravita_feed ) : ?>
+	<?php if ( $astravita_feed && ! ( function_exists( 'bp_is_activity_directory' ) && bp_is_activity_directory() ) ) : // There it stands above the feed. ?>
 		<section class="frame-box" data-frame-now="<?php echo esc_url( $astravita_feed ); ?>" data-by="<?php /* translators: 1: kind of post, 2: name of a member */ esc_attr_e( '%1$s by %2$s', 'astravita' ); ?>" hidden>
 			<h2><?php esc_html_e( 'Happening now', 'astravita' ); ?></h2>
 			<ul></ul>

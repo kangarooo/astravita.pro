@@ -10,6 +10,7 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	astravita_frame_open();
+	astravita_page_cover();
 	get_template_part(
 		'template-parts/page-hero',
 		null,

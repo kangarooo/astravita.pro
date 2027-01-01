@@ -18,6 +18,7 @@ function astravita_defaults() {
 	return array(
 		'astravita_front_mode'      => '',
 		'astravita_member_page'     => 0,
+		'astravita_member_start'    => 'feed',
 		'astravita_member_redirect' => false,
 		'astravita_front_login'     => true,
 		'astravita_hero_kicker'   => __( 'Open ecosystem · Love starts between stars', 'astravita' ),
@@ -100,6 +101,27 @@ function astravita_customize( $wp_customize ) {
 			'label'           => __( 'Member page (for logged-in users)', 'astravita' ),
 			'description'     => __( 'For example your social network or activity page. Empty: logged-in users see the normal front page.', 'astravita' ),
 			'active_callback' => fn( $control ) => 'guests' === $control->manager->get_setting( 'astravita_front_mode' )->value(),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'astravita_member_start',
+		array(
+			'default'           => 'feed',
+			'sanitize_callback' => static fn( $v ) => 'landing' === $v ? 'landing' : 'feed',
+		)
+	);
+	$wp_customize->add_control(
+		'astravita_member_start',
+		array(
+			'section'     => 'astravita',
+			'type'        => 'select',
+			'label'       => __( 'Logged-in members start at', 'astravita' ),
+			'description' => __( 'When no member page is chosen. The landing is always at /?welcome.', 'astravita' ),
+			'choices'     => array(
+				'feed'    => __( 'The feed: what people write and what is happening', 'astravita' ),
+				'landing' => __( 'The same page as visitors', 'astravita' ),
+			),
 		)
 	);
 
