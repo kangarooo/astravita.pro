@@ -287,8 +287,27 @@
 			if (on && nameOf) nameOf.textContent = b.title;
 		});
 	}
+	/* ---------- Which looks people try, and which one they stay with. Only numbers, nothing about the person. ---------- */
+	const tried = new Set();
+	let stay = 0;
+	function liked(look) {
+		tried.add(look);
+		clearTimeout(stay);
+		stay = setTimeout(count, 20000, look);   // 20 seconds without another change: this is the one
+	}
+	function count(look) {
+		if (!tried.size || !box || !box.dataset.count) return;
+		const body = JSON.stringify({ tried: [...tried], kept: look });
+		tried.clear();
+		fetch(box.dataset.count, { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body }).catch(() => {});
+	}
+	addEventListener('pagehide', () => { clearTimeout(stay); count(root.dataset.look); });
+
 	function wear(look, keep, quick) {
-		if (keep) try { localStorage.setItem('astravita-look', look); } catch (e) { /* private mode */ }
+		if (keep) {
+			try { localStorage.setItem('astravita-look', look); if (window.astravitaLookKeep) window.astravitaLookKeep(look); } catch (e) { /* private mode */ }
+			liked(look);
+		}
 		if (look === root.dataset.look) return;
 		const change = () => {
 			root.dataset.look = look;

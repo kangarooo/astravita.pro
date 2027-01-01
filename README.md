@@ -79,3 +79,8 @@ Avoid animating anything under a CSS `filter: blur()`, `mix-blend-mode` or `back
 
 ## Hero depth
 The hero's layers move by different amounts as the mouse moves (the space photo and stars against it, the logo, stars and title with it), and the logo tilts in 3D. On phones the same happens when the phone is tilted; iPhones ask for motion access on the first tap in the hero. It is off for visitors who prefer reduced motion.
+
+## 1.33.0
+- `assets/css/bar.css`: the AstraVita menu in every look, colours and form. Other sites of the network load it too, so its colours are written out. A new look needs a line there.
+- The look is kept for the whole domain (cookie `astravita_look`, 400 days).
+- **Appearance → Looks people like:** how often each look was tried, and how often somebody stayed with it. Only numbers.

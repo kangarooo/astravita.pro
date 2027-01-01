@@ -1,0 +1,77 @@
+/*
+ * The AstraVita bar in every look: colours and form.
+ *
+ * This file is also loaded by the bar's plugin on members' sites with another theme and on pages outside WordPress,
+ * so the menu wears the look the visitor has chosen everywhere on astravita.pro. That is why the colours are written
+ * out here, and why every rule starts with html[data-look=…]. New look: add its line here too.
+ */
+html[data-look=paper] #avtp-bar{--avtp-ink:rgb(251,250,243);--avtp-panel:rgb(255,254,249);--avtp-card:rgb(255,254,249);--avtp-text:rgb(34,48,95);--avtp-muted:rgb(76,88,135);--avtp-gold:rgb(163,74,18);--avtp-red:rgb(201,48,60);--avtp-line:rgba(43,58,120,0.3);--avtp-line-2:rgba(43,58,120,0.45);--avtp-fill:rgba(43,58,120,0.07);--avtp-fill-2:rgba(43,58,120,0.14);background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=flowers] #avtp-bar{--avtp-ink:rgb(255,255,255);--avtp-panel:rgb(255,255,255);--avtp-card:rgb(244,250,243);--avtp-text:rgb(23,56,42);--avtp-muted:rgb(66,96,79);--avtp-gold:rgb(163,39,31);--avtp-red:rgb(200,32,43);--avtp-line:rgba(23,56,42,0.2);--avtp-line-2:rgba(23,56,42,0.4);--avtp-fill:rgba(23,56,42,0.06);--avtp-fill-2:rgba(23,56,42,0.13);background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=woven] #avtp-bar{--avtp-ink:rgb(245,242,234);--avtp-panel:rgb(245,242,234);--avtp-card:rgb(251,249,244);--avtp-text:rgb(44,33,29);--avtp-muted:rgb(91,76,68);--avtp-gold:rgb(138,31,43);--avtp-red:rgb(156,20,39);--avtp-line:rgba(60,44,36,0.2);--avtp-line-2:rgba(60,44,36,0.38);--avtp-fill:rgba(60,44,36,0.1);--avtp-fill-2:rgba(60,44,36,0.2);background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=amber] #avtp-bar{--avtp-ink:rgb(255,248,232);--avtp-panel:rgb(255,248,232);--avtp-card:rgb(255,253,246);--avtp-text:rgb(58,28,8);--avtp-muted:rgb(107,67,34);--avtp-gold:rgb(143,58,0);--avtp-red:rgb(143,58,0);--avtp-line:rgba(92,46,8,0.2);--avtp-line-2:rgba(92,46,8,0.38);--avtp-fill:rgba(92,46,8,0.1);--avtp-fill-2:rgba(92,46,8,0.2);background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=aero] #avtp-bar{--avtp-ink:rgba(250,254,255,0.93);--avtp-panel:rgba(250,254,255,0.93);--avtp-card:rgb(255,255,255);--avtp-text:rgb(10,44,69);--avtp-muted:rgb(43,77,99);--avtp-gold:rgb(29,92,18);--avtp-red:rgb(8,79,134);--avtp-line:rgba(9,82,130,0.22);--avtp-line-2:rgba(9,82,130,0.42);--avtp-fill:rgba(9,82,130,0.1);--avtp-fill-2:rgba(9,82,130,0.22);background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=minimal] #avtp-bar{--avtp-ink:rgb(255,255,255);--avtp-panel:rgb(255,255,255);--avtp-card:rgb(255,255,255);--avtp-text:rgb(17,17,17);--avtp-muted:rgb(85,85,85);--avtp-gold:rgb(17,17,17);--avtp-red:rgb(17,17,17);--avtp-line:rgb(220,220,220);--avtp-line-2:#111;--avtp-fill:#f1f1f1;--avtp-fill-2:#e2e2e2;background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=access] #avtp-bar{--avtp-ink:rgb(255,255,255);--avtp-panel:rgb(255,255,255);--avtp-card:rgb(255,255,255);--avtp-text:rgb(17,17,17);--avtp-muted:rgb(46,46,46);--avtp-gold:rgb(11,58,148);--avtp-red:rgb(11,58,148);--avtp-line:rgb(90,90,90);--avtp-line-2:rgb(43,43,43);--avtp-fill:rgb(227,235,251);--avtp-fill-2:rgb(227,235,251);background:var(--avtp-ink);color:var(--avtp-text)}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar :is(.avtp-brand,h2,h3,.avs-hint),
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar :is(a,button,b,strong):not(.avtp-btn--gold,.avtp-btn--gold *,.avtp-badge,.avtp-star,.avtp-pin,.avtp-tick,.avtp-pill *){color:var(--avtp-text)}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar .avtp-nav a.is-active{color:var(--avtp-red)}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar .avtp-tip{background:var(--avtp-text);color:var(--avtp-panel)}
+
+/* The edge of the bar: what each look is made of */
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber]) #avtp-bar{border-bottom-color:transparent}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero]) #avtp-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;pointer-events:none;background-repeat:repeat-x;background-position:0 0}
+
+/* Paper: a pen line that is not straight, buttons drawn by hand */
+html[data-look=paper] #avtp-bar::after{top:calc(100% - 4px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='8'%3E%3Cpath d='M0 4C30 1 50 6 80 4s50-3 80 0 50 3 80 0M0 6c40-3 70 1 110-1s80 2 130 1' fill='none' stroke='%232b3a78' stroke-width='1.3'/%3E%3C/svg%3E")}
+html[data-look=paper] #avtp-bar :is(.avtp-round,.avtp-search,.avtp-btn:not(.avtp-btn--gold),.avtp-chip,.avtp-find,.avtp-all){border:1.5px solid var(--avtp-text);border-radius:58% 42% 52% 48%/46% 56% 44% 54%;background:var(--avtp-panel)}
+html[data-look=paper] #avtp-bar :is(.avtp-search,.avtp-btn,.avtp-chip,.avtp-find,.avtp-all){border-radius:225px 14px 200px 12px/14px 200px 12px 225px}
+html[data-look=paper] #avtp-bar :is(.avtp-round,.avtp-chip,.avtp-btn:not(.avtp-btn--gold)):hover{transform:rotate(-3deg);background:#fff1a8}
+html[data-look=paper] #avtp-bar :is(.avtp-place,.avtp-row,.avtp-sec,.avtp-menu,.avtp-panel){border-radius:12px 5px 14px 4px/5px 13px 4px 12px}
+html[data-look=paper] #avtp-bar .avtp-place[aria-current]{background:#ffe978}
+html[data-look=paper] #avtp-bar .avtp-part{border-top-style:dashed}
+
+/* Flowers: petals, and a garland under the bar */
+html[data-look=flowers] #avtp-bar::after{height:14px;background-size:56px 14px;background-image:radial-gradient(circle at 14px 7px,#f3c63b 1.6px,#d8323c 2px 5px,transparent 5.6px),radial-gradient(circle at 42px 8px,#f3c63b 1.4px,#5c79d8 1.8px 4.2px,transparent 4.8px),radial-gradient(ellipse 5px 2.4px at 28px 4px,#4c9a52 95%,transparent),linear-gradient(#4c9a52,#4c9a52);background-size:56px 14px,56px 14px,28px 14px,100% 2px}
+html[data-look=flowers] #avtp-bar .avtp-round{border-radius:62% 38% 62% 38%;transition:border-radius .3s,background .15s}
+html[data-look=flowers] #avtp-bar .avtp-round:hover{border-radius:38% 62% 38% 62%;background:#fbdfe0}
+html[data-look=flowers] #avtp-bar :is(.avtp-place,.avtp-chip,.avtp-row,.avtp-btn){border-radius:20px 6px 20px 6px}
+html[data-look=flowers] #avtp-bar .avtp-place[aria-current]{background:#fbdfe0}
+
+/* Woven belt: straight edges, and the belt itself */
+html[data-look=woven] #avtp-bar::after{height:9px;background-color:#9c1427;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23f5f2ea' d='M4 4h1v1H4zM3 3h1v1H3zM5 3h1v1H5zM3 5h1v1H3zM5 5h1v1H5zM2 2h1v1H2zM6 2h1v1H6zM2 6h1v1H2zM6 6h1v1H6zM16 1h1v1h-1zM15 2h3v1h-3zM14 3h5v1h-5zM13 4h7v1h-7zM14 5h5v1h-5zM15 6h3v1h-3zM16 7h1v1h-1zM28 4h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM26 4h1v1h-1zM30 4h1v1h-1zM28 2h1v1h-1zM28 6h1v1h-1z'/%3E%3Cpath fill='%239c1427' d='M16 4h1v1h-1z'/%3E%3C/svg%3E")}
+html[data-look=woven] #avtp-bar :is(.avtp-round,.avtp-search,.avtp-btn,.avtp-chip,.avtp-find,.avtp-place,.avtp-row,.avtp-sec,.avtp-menu,.avtp-panel,.avtp-all,.avtp-ico,.avtp-badge){border-radius:2px}
+html[data-look=woven] #avtp-bar .avtp-place[aria-current]{background:#9c1427}
+html[data-look=woven] #avtp-bar .avtp-place[aria-current] :is(svg,span){color:#fff}
+
+/* Amber sea: drops of amber, and a wave */
+html[data-look=amber] #avtp-bar::after{height:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='12'%3E%3Cpath d='M0 0h80v5c-14 0-14 5-27 5S40 5 27 5 13 10 0 10z' fill='%23fff8e8'/%3E%3Cpath d='M0 10c13 0 14-5 27-5s13 5 26 5 13-5 27-5' fill='none' stroke='%231c7f86' stroke-width='1.6'/%3E%3C/svg%3E")}
+html[data-look=amber] #avtp-bar .avtp-round{border-radius:50% 50% 50% 16%;background:linear-gradient(160deg,#ffe2a6,#f3b04a)}
+html[data-look=amber] #avtp-bar .avtp-round:hover{background:linear-gradient(160deg,#fff0cd,#ffc566)}
+html[data-look=amber] #avtp-bar :is(.avtp-place,.avtp-chip,.avtp-row){border-radius:18px 18px 18px 5px}
+html[data-look=amber] #avtp-bar .avtp-place[aria-current]{background:linear-gradient(160deg,#ffe2a6,#f3b04a)}
+
+/* Frutiger Aero: glass and gel */
+html[data-look=aero] #avtp-bar{background:linear-gradient(rgba(255,255,255,.98) 0 48%,rgba(214,238,250,.96) 52% 100%);border-bottom-color:#7fc0e4}
+html[data-look=aero] #avtp-bar::after{height:3px;background:linear-gradient(90deg,#3aa3dc,#7ed957,#3aa3dc)}
+html[data-look=aero] #avtp-bar .avtp-rail{background:linear-gradient(90deg,rgba(255,255,255,.98),rgba(222,242,252,.97))}
+html[data-look=aero] #avtp-bar .avtp-foot{background:linear-gradient(#fff,#d6eefa)}
+html[data-look=aero] #avtp-bar .avtp-round{background:radial-gradient(circle at 50% 12%,#fff 0 18%,transparent 52%),linear-gradient(#bfe6fa,#6cc0ec);box-shadow:inset 0 0 0 1px rgba(8,79,134,.35),inset 0 -6px 10px rgba(255,255,255,.55)}
+html[data-look=aero] #avtp-bar .avtp-round:hover{background:radial-gradient(circle at 50% 12%,#fff 0 18%,transparent 52%),linear-gradient(#d6f5b8,#8fd45a)}
+html[data-look=aero] #avtp-bar .avtp-place[aria-current]{background:linear-gradient(#e6f8d6,#b5e58a)}
+
+/* Minimal: lines, no surfaces */
+html[data-look=minimal] #avtp-bar{border-bottom-color:#dcdcdc}
+html[data-look=minimal] #avtp-bar :is(.avtp-round,.avtp-sec,.avtp-chip){background:none}
+html[data-look=minimal] #avtp-bar .avtp-chip{box-shadow:inset 0 0 0 1px #dcdcdc}
+html[data-look=minimal] #avtp-bar :is(.avtp-search,.avtp-find){border-radius:0;background:none;box-shadow:inset 0 -1px #111}
+html[data-look=minimal] #avtp-bar :is(.avtp-place,.avtp-row,.avtp-menu,.avtp-panel,.avtp-round,.avtp-sec){border-radius:0}
+html[data-look=minimal] #avtp-bar :is(.avtp-round,.avtp-place):hover{background:#f1f1f1}
+html[data-look=minimal] #avtp-bar .avtp-place[aria-current]{background:none;font-weight:800}
+html[data-look=minimal] #avtp-bar *{transition:none;animation:none}
+
+/* Accessible: strong lines, bigger words */
+html[data-look=access] #avtp-bar{border-bottom:3px solid var(--avtp-text)}
+html[data-look=access] #avtp-bar :is(.avtp-round,.avtp-search,.avtp-btn,.avtp-chip,.avtp-find){border:2px solid var(--avtp-text);border-radius:10px}
+html[data-look=access] #avtp-bar .avtp-place{font-size:17px}
+html[data-look=access] #avtp-bar .avtp-rail--right .avtp-place{font-size:13px}
+html[data-look=access] #avtp-bar .avtp-place[aria-current]{outline:3px solid var(--avtp-red);outline-offset:-3px}

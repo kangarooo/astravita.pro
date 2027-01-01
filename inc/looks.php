@@ -41,6 +41,16 @@ function astravita_default_look() {
 }
 
 /**
+ * Rest of the cookie line: the whole domain with its members' sites, and only https there.
+ *
+ * @return string
+ */
+function astravita_look_domain() {
+	$host = (string) preg_replace( '/^www\./', '', (string) wp_parse_url( network_home_url(), PHP_URL_HOST ) );
+	return ( str_contains( $host, '.' ) && ! filter_var( $host, FILTER_VALIDATE_IP ) ? ';domain=.' . $host : '' ) . ( is_ssl() ? ';secure' : '' );
+}
+
+/**
  * Whether visitors get the switch button.
  *
  * @return bool
@@ -66,8 +76,11 @@ function astravita_look_demo_on() {
 function astravita_look_head() {
 	// In the Customizer, and with the switch off, everyone sees the default.
 	$choice = astravita_look_switch_on() && ! is_customize_preview();
-	$js     = sprintf(
-		'(function(d,all,pick){var l=d.dataset.look=%s;if(!pick)return;try{var q=new URLSearchParams(location.search).get("look"),s=all.indexOf(q)>-1?q:localStorage.getItem("astravita-look");if(all.indexOf(s)>-1){l=s;localStorage.setItem("astravita-look",s)}}catch(e){}d.dataset.look=l})(document.documentElement,%s,%s);',
+	// The choice is also a cookie for the whole domain, so members' sites and the menu there wear the same look.
+	// astravita_look_from: the look of the friend whose link was opened. Only until the visitor chooses an own one.
+	$js     = 'window.astravitaLookKeep=function(l){document.cookie="astravita_look="+l+";path=/;max-age=34560000;samesite=lax' . esc_js( astravita_look_domain() ) . '"};';
+	$js    .= sprintf(
+		'(function(d,all,pick){var l=d.dataset.look=%s;if(!pick)return;try{var q=new URLSearchParams(location.search).get("look"),c=function(n){return(new RegExp("(?:^|; )"+n+"=([a-z]+)").exec(document.cookie)||[])[1]},o=localStorage.getItem("astravita-look"),k=c("astravita_look"),s=all.indexOf(q)>-1?q:all.indexOf(k)>-1?k:o;if(all.indexOf(s)>-1){l=s;localStorage.setItem("astravita-look",s);if(s!==k)window.astravitaLookKeep(s)}else if(all.indexOf(c("astravita_look_from"))>-1)l=c("astravita_look_from")}catch(e){}d.dataset.look=l})(document.documentElement,%s,%s);',
 		wp_json_encode( astravita_default_look() ),
 		wp_json_encode( array_keys( astravita_looks() ) ),
 		$choice ? 'true' : 'false'
@@ -116,6 +129,7 @@ function astravita_look_assets() {
 	wp_enqueue_style( 'astravita-access', $uri . '/assets/css/access.css', array( 'astravita-minimal' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers', 'astravita-woven', 'astravita-amber', 'astravita-aero', 'astravita-access' ), ASTRAVITA_VERSION );
 	wp_enqueue_script( 'astravita-access', $uri . '/assets/js/access.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_enqueue_style( 'astravita-bar', $uri . '/assets/css/bar.css', array( 'astravita-skin', 'astravita-paper', 'astravita-flowers' ), ASTRAVITA_VERSION ); // The menu in every look.
 	wp_enqueue_script( 'astravita-looks', $uri . '/assets/js/looks.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
@@ -139,7 +153,7 @@ function astravita_look_switch() {
 		'access'  => 'Aa',
 	);
 	?>
-<div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Look of the site', 'astravita' ); ?>" data-look-switch
+<div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Look of the site', 'astravita' ); ?>" data-look-switch data-count="<?php echo esc_url( rest_url( 'astravita/v1/look' ) ); ?>"
 	data-title="<?php esc_attr_e( 'Change the look here', 'astravita' ); ?>"
 	data-end="<?php esc_attr_e( 'Pick the one you like, any time.', 'astravita' ); ?>"
 	data-skip="<?php esc_attr_e( 'Skip', 'astravita' ); ?>">
