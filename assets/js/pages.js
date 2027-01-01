@@ -41,8 +41,10 @@
 	try { alone = JSON.parse(sessionStorage.getItem(OWN)) || []; } catch (e) { /* no storage */ }
 
 	/* ---------- Which links ---------- */
-	const NEVER = /^\/(wp-admin|wp-json|wp-content|wp-includes|cdn-cgi)(\/|$)|\.[a-z0-9]{2,5}$|\/(feed|cart|checkout|my-account|register|activate|logout|go)(\/|$)/i;
-	const ASKS = /[?&](_wpnonce|nonce|action|add-to-cart|look|look-demo|fx|preview|elementor-preview|customize_changeset_uuid|download|key)(=|&|$)/i;
+	const NEVER = /^\/(wp-admin|wp-json|wp-content|wp-includes|cdn-cgi)(\/|$)|\.[a-z0-9]{2,5}$|\/(feed|checkout|activate|logout|customer-logout|add-payment-method|payment-methods|go)(\/|$)/i;
+	const FORMS = /\/wp-(login|signup)\.php$/;   // logging in and joining
+	const LIVE = /\/(cart|my-account)(-\d+)?(\/|$)/;   // never from the small memory: a cart changes with every click
+	const ASKS = /[?&](_wpnonce|nonce|action|add-to-cart|look|look-demo|fx|preview|elementor-preview|customize_changeset_uuid|download|key|remove_item|undo_item|apply_coupon|order_again|interim-login|reauth|loggedout)(=|&|$)/i;
 	const SEEN = /\/(messages|notifications)(\/|$)/;   // opening these marks things as read: never in advance
 	const hereIsHome = () => document.body.classList.contains('av-home');
 	function wanted(a) {
@@ -52,7 +54,8 @@
 	function fits(href) {
 		let u;
 		try { u = new URL(href, location.href); } catch (e) { return null; }
-		if (u.origin !== location.origin || NEVER.test(u.pathname) || ASKS.test(u.search)) return null;
+		if (u.origin !== location.origin) return null;
+		if (FORMS.test(u.pathname)) { if (ASKS.test(u.search.replace(/([?&])action=(login|lostpassword|register)(?=&|$)/, '$1'))) return null; } else if (NEVER.test(u.pathname) || ASKS.test(u.search)) return null;
 		if (u.hash && u.pathname === location.pathname && u.search === location.search) return null;   // a place on this page
 		return u;
 	}
@@ -62,7 +65,7 @@
 	const key = u => u.pathname + u.search;
 	function get(u, fresh) {
 		const k = key(u), old = kept.get(k);
-		if (old && !fresh && Date.now() - old.at < KEEP) return old.page;
+		if (old && !fresh && !LIVE.test(u.pathname) && Date.now() - old.at < KEEP) return old.page;
 		const page = fetch(u.pathname + u.search, { credentials: 'same-origin', headers: { Accept: 'text/html' } }).then(async r => {
 			if (!r.ok || !/text\/html/.test(r.headers.get('content-type') || '') || new URL(r.url).origin !== location.origin) throw new Error('not a page');
 			return { url: new URL(r.url), html: await r.text() };
@@ -85,7 +88,7 @@
 	const thrifty = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
 	function ahead(a) {
 		const u = wanted(a);
-		if (!u || thrifty || SEEN.test(u.pathname) || key(u) === location.pathname + location.search) return;
+		if (!u || thrifty || SEEN.test(u.pathname) || LIVE.test(u.pathname) || key(u) === location.pathname + location.search) return;
 		get(u).then(p => { if (!judge(read(p))) prepare(u); }).catch(() => {});
 	}
 	let resting = 0;
@@ -105,7 +108,7 @@
 	function judge(d) {
 		const has = (x, c) => x.body.classList.contains(c);
 		const now = contentOf(document), next = contentOf(d);
-		if (!now || !next || themeOf(d) !== mine || api(d) !== api(document)) return false;   // another site, or a new version of the theme
+		if (!now || !next || themeOf(d) !== mine || (api(d) && api(document) && api(d) !== api(document))) return false;   // another site, or a new version of the theme
 		if (has(d, 'logged-in') !== has(document, 'logged-in')) return false;
 		if (!!d.getElementById('avtp-bar') !== !!document.getElementById('avtp-bar')) return false;
 		if (next.querySelector('.wp-editor-area,[data-turnstile],.cf-turnstile')) return false;   // the big editor and the check for robots
@@ -255,7 +258,7 @@
 	}
 	function body(d) {
 		const stay = [...document.body.classList].filter(c => /^(e--|woocommerce-js|js$)/.test(c));
-		document.body.className = d.body.className.replace(/\bwoocommerce-no-js\b/, '');
+		document.body.className = d.body.className.replace(/\bwoocommerce-no-js\b/, '').replace(/(^|\s)no-js(?=\s|$)/, '$1js');
 		document.body.classList.add(...stay);
 		const old = contentOf(document), next = document.importNode(contentOf(d), true);
 		document.querySelectorAll('body > .josta,body > .site-footer').forEach(e => e.remove());
@@ -279,15 +282,16 @@
 	}
 	const usual = (href, replace) => { leaving = true; busy(false); if (replace) location.reload(); else location.href = href; };
 
-	async function go(u, back) {
+	/** sent: the answer to a form, which cannot be asked for again. Says whether the page is open now. */
+	async function go(u, back, sent) {
 		const me = ++turn, href = u.href;
 		busy(true);
 		let d, page, apply;
 		try {
-			page = await get(u);
+			page = sent || await get(u);
 			if (me !== turn) return;
 			d = read(page);
-			if (!judge(d)) { usual(href, back); return; }
+			if (!judge(d)) { if (sent) { busy(false); return false; } usual(href, back); return; }
 			apply = await styles(d);
 		} catch (e) { if (me === turn) usual(href, back); return; }
 		if (me !== turn) return;
@@ -297,7 +301,7 @@
 		where.hash = u.hash;
 		if (!back) {
 			history.replaceState({ ...history.state, avY: scrollY }, '');
-			history.pushState({ avY: 0 }, '', where);
+			history[sent && where.pathname === location.pathname ? 'replaceState' : 'pushState']({ avY: 0 }, '', where);
 		}
 		history.scrollRestoration = 'manual';
 		shown = where.pathname + where.search;
@@ -323,6 +327,7 @@
 		elementor(main, wasElementor);
 		if (back) scrollTo({ top: back, behavior: 'instant' });   // what the scripts have added may have moved it
 		count(where);
+		return true;
 	}
 	// The visit is counted as with a reload
 	function count(where) {
@@ -351,6 +356,32 @@
 		if (!u) return;
 		e.preventDefault();
 		go(u);
+	});
+	// Logging in: a wrong password is told without a reload. Who is logged in gets one real load, because the menu and every plugin change then.
+	const LOGIN = '#loginform,#lostpasswordform,form.woocommerce-form-login';
+	async function send(f, by) {
+		const again = () => { leaving = true; HTMLFormElement.prototype.submit.call(f); };   // in the usual way
+		const data = new URLSearchParams([...new FormData(f, by)].filter(([, v]) => typeof v === 'string'));
+		const to = new URL(f.getAttribute('action') || location.href, location.href);
+		busy(true);
+		if (by) by.disabled = true;
+		try {
+			const r = await fetch(to, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'text/html' } });
+			const page = { url: new URL(r.url), html: await r.text() }, d = read(page);
+			kept.clear();
+			const form = d.querySelector(LOGIN) || (FORMS.test(page.url.pathname) && contentOf(d));
+			if (r.ok && (d.body.classList.contains('logged-in') || !form)) { usual(r.url); return; }
+			if (!r.ok || !await go(page.url, 0, page)) again();
+			else { const say = document.querySelector('#login_error,.woocommerce-error'); if (say) { say.setAttribute('role', 'alert'); const first = document.querySelector('#user_pass,#password,#user_login'); if (first) first.focus({ preventScroll: true }); } }
+		} catch (e) { again(); } finally { if (by) by.disabled = false; }
+	}
+	addEventListener('submit', e => {
+		const f = e.target;
+		if (e.defaultPrevented || update.ready || leaving || !f.matches(LOGIN) || (f.target && f.target !== '_self') || f.closest('[data-no-ajax]')) return;
+		const to = new URL(f.getAttribute('action') || location.href, location.href);
+		if (to.origin !== location.origin) return;
+		e.preventDefault();
+		send(f, e.submitter);
 	});
 	// Scripts that go to another page themselves, such as the search menu
 	if (window.navigation && window.navigation.addEventListener) window.navigation.addEventListener('navigate', e => {

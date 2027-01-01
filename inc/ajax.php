@@ -6,46 +6,63 @@
  */
 
 /**
- * Whether pages open without a reload here. Not on forms for logging in, joining and paying.
+ * Whether pages open without a reload here. Also on the pages for logging in, joining, the cart and the account;
+ * not where somebody pays, confirms an account or sets a new password.
  *
  * @return bool
  */
 function astravita_ajax_on() {
-	$form = astravita_is_signup() || astravita_is_login() || is_customize_preview() || is_preview()
-		|| ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) );
-	return (bool) apply_filters( 'astravita_ajax', get_theme_mod( 'astravita_ajax', true ) && ! $form );
+	if ( astravita_is_login() ) {
+		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification -- only which screen this is.
+		$own    = ! in_array( $action, array( 'login', 'lostpassword', 'retrievepassword', 'register' ), true );
+	} elseif ( astravita_is_signup() ) {
+		$own = 'wp-signup.php' !== $GLOBALS['pagenow'];
+	} else {
+		$own = is_customize_preview() || is_preview()
+			|| ( function_exists( 'is_checkout' ) && ( is_checkout() || ( function_exists( 'is_add_payment_method_page' ) && is_add_payment_method_page() ) ) );
+	}
+	return (bool) apply_filters( 'astravita_ajax', get_theme_mod( 'astravita_ajax', true ) && ! $own );
 }
 
-/* Before every other script: it has to see what they attach. */
-add_action(
-	'wp_head',
-	function () {
-		if ( astravita_ajax_on() ) {
-			wp_print_inline_script_tag( (string) file_get_contents( get_template_directory() . '/assets/js/keep.js' ), array( 'id' => 'astravita-keep' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- a file of the theme.
-		}
-	},
-	0
-);
+/**
+ * Before every other script: it has to see what they attach.
+ */
+function astravita_ajax_keep() {
+	if ( astravita_ajax_on() ) {
+		wp_print_inline_script_tag( (string) file_get_contents( get_template_directory() . '/assets/js/keep.js' ), array( 'id' => 'astravita-keep' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- a file of the theme.
+	}
+}
+add_action( 'wp_head', 'astravita_ajax_keep', 0 );
 
+/**
+ * The script that opens the pages.
+ */
+function astravita_ajax_assets() {
+	if ( ! astravita_ajax_on() ) {
+		return;
+	}
+	wp_add_inline_script( 'jquery-core', 'window.astravitaKeep&&astravitaKeep.jq();' );
+	wp_enqueue_script( 'astravita-pages', get_template_directory_uri() . '/assets/js/pages.js', array( 'astravita', 'astravita-looks' ), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_add_inline_script(
+		'astravita-pages',
+		'window.astravitaPages=' . wp_json_encode(
+			array(
+				'home'    => home_url( '/' ),
+				'version' => rest_url( 'astravita/v1/version' ),
+			),
+			JSON_HEX_TAG | JSON_HEX_AMP
+		) . ';',
+		'before'
+	);
+}
+add_action( 'wp_enqueue_scripts', 'astravita_ajax_assets', 40 );
+
+/* The login page has hooks of its own, and its scripts are printed before login_head: both at once there. */
 add_action(
-	'wp_enqueue_scripts',
+	'login_enqueue_scripts',
 	function () {
-		if ( ! astravita_ajax_on() ) {
-			return;
-		}
-		wp_add_inline_script( 'jquery-core', 'window.astravitaKeep&&astravitaKeep.jq();' );
-		wp_enqueue_script( 'astravita-pages', get_template_directory_uri() . '/assets/js/pages.js', array( 'astravita', 'astravita-looks' ), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
-		wp_add_inline_script(
-			'astravita-pages',
-			'window.astravitaPages=' . wp_json_encode(
-				array(
-					'home'    => home_url( '/' ),
-					'version' => rest_url( 'astravita/v1/version' ),
-				),
-				JSON_HEX_TAG | JSON_HEX_AMP
-			) . ';',
-			'before'
-		);
+		astravita_ajax_keep();
+		astravita_ajax_assets();
 	},
 	40
 );
