@@ -27,7 +27,7 @@ function astravita_wall_feed() {
  */
 function astravita_wall_idle() {
 	$busy = is_404() || ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) || ( function_exists( 'bp_is_user' ) && ( bp_is_user_messages() || bp_is_user_settings() || bp_is_register_page() || bp_is_activation_page() ) );
-	return astravita_framed() && ! $busy ? (int) apply_filters( 'astravita_wall_idle', 40 ) : 0;
+	return astravita_framed() && ! $busy ? (int) apply_filters( 'astravita_wall_idle', 30 ) : 0;
 }
 
 /**
