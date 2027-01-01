@@ -145,7 +145,7 @@
 
 	/* ---------- Floating ---------- */
 	const wall = el('section', { className: 'wall own-look', 'aria-label': t.wall });
-	const SPOTS = !hero ? [['right', 62], ['left', 62], ['right', 30]] : [['left', 7], ['right', 9], ['left', 40], ['right', 44], ['right', 74]];   // side, percent from the top; the button of the looks has the corner at the left
+	const SPOTS = !hero ? [['right', 62], ['right', 28]] : [['left', 7], ['right', 9], ['left', 40], ['right', 44], ['right', 74]];   // side, percent from the top; the button of the looks has the corner at the left
 	let items = [], at = 0, shown = 0, off = !!store(OFF), seen = true;
 	const live = new Map();   // spot -> { card, until, item }
 

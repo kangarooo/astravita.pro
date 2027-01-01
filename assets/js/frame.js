@@ -3,6 +3,8 @@
 	'use strict';
 	var box = document.querySelector('[data-frame-now]');
 	if (!box) { return; }
+	var tabs = box.classList.contains('feed-now') && document.querySelector('.activity-type-navs');
+	if (tabs && document.querySelector('#bp-nouveau-activity-form')) { tabs.before(box); } // Members write first.
 	var KEY = 'astravitaNow', WAIT = 120000;
 	function section(url) { try { return new URL(url, location.href).pathname.split('/')[1] || ''; } catch (e) { return ''; } }
 	function show(items) {
