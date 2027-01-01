@@ -238,3 +238,11 @@ body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .bp-membe
 @media (max-width:599px){body.buddypress .bp-content #buddypress.buddypress-wrap .activity-item .bp-member-activity-preview .bp-profile-button{display:none}} /* The name leads there too. */
 /* "Activity Share for BuddyPress": Share at the top of the page already shares a profile and a group. */
 body.buddypress .bp-content #buddypress.buddypress-wrap #item-header :is(.bpas-share-wrap,.bpas-share){display:none}
+
+/* Every part of the post field has its own place, so nothing that a plugin or the browser adds can push them aside. What is added goes below. */
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form::before,body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form::after{content:none!important;display:none!important}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form>*{grid-column:1/-1;grid-row:auto}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form>#whats-new-avatar{grid-area:1/1/2/2}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form>#whats-new-content{grid-area:1/2/2/3;min-width:0}
+body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form>#whats-new-options{grid-area:2/2/3/3}
+@media (max-width:640px){body.buddypress .bp-content #buddypress.buddypress-wrap #whats-new-form>#whats-new-options{grid-area:2/1/3/3}}
