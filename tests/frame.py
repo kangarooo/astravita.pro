@@ -36,6 +36,7 @@ with sync_playwright() as p:
         g.goto(U+path); m,r=H('.frame-main'),H('.avtp-rail--left'); ok(path+' no empty band at the menu', m['x']-64<=24, m)
     g.goto(U+'/members/'); g.wait_for_selector('.members-list>li'); f,l=H('.members-list>li >> nth=0'),H('.members-list'); ok('first person in the first place', abs(f['x']-l['x'])<3, (f,l))
     ok('faces are round', all(g.evaluate("[...document.querySelectorAll('.members-list img.avatar')].map(i=>Math.abs(i.offsetWidth-i.offsetHeight)<2)")))
+    g.goto(U+'/activity/'); g.wait_for_selector('#whats-new'); g.click('#whats-new'); g.wait_for_timeout(500); a,c=H('#whats-new'),H('#whats-new-post-in'); ok('post field: a border, room around the words, the row begins under it', g.evaluate("(e=>parseFloat(e.borderLeftWidth)>=1&&parseFloat(e.paddingLeft)>=16)(getComputedStyle(document.querySelector('#whats-new')))") and abs(a['x']-c['x'])<2, (a,c))
     FAST="let v;Object.defineProperty(window,'astravitaWall',{get(){return v},set(x){if(x.idle)x.idle=2;v=x}})"
     for w,h,most in ((1440,900,3),(390,844,1)):
         g=who('anna',w,h); g.add_init_script(FAST); g.goto(U+'/members/'); g.wait_for_timeout(700); ok(f'{w}: no bubbles at first', g.locator('.wall-float').count()==0 and not g.locator('.wall-hide').is_visible())
