@@ -283,8 +283,22 @@
 		picks.forEach(b => {
 			const on = b.dataset.lookTo === look;
 			b.setAttribute('aria-pressed', String(on));
-			if (on && opener) opener.firstElementChild.textContent = b.querySelector('i').textContent;
 			if (on && nameOf) nameOf.textContent = b.title;
+		});
+		turnWheel(look);
+	}
+	// each name has a place on the wheel: 0 in front, 1 and 2 below, -1 and -2 above
+	function turnWheel(look) {
+		const n = picks.length, at = picks.findIndex(b => b.dataset.lookTo === look);
+		picks.forEach((b, i) => {
+			let k = (i - at + n) % n;
+			if (k >= n / 2) k -= n;
+			const jump = Math.abs(k - (+b.style.getPropertyValue('--k') || 0)) > 3;   // goes round behind the wheel: not seen
+			if (jump) b.style.transition = 'none';
+			b.style.setProperty('--k', k);
+			b.dataset.far = Math.min(4, Math.abs(k));
+			b.tabIndex = Math.abs(k) < 2 ? 0 : -1;
+			if (jump) { b.getBoundingClientRect(); b.style.transition = ''; }
 		});
 	}
 	/* ---------- Which looks people try, and which one they stay with. Only numbers, nothing about the person. ---------- */
@@ -359,6 +373,7 @@
 		};
 		events.forEach(n => document.addEventListener(n, watch, true));
 		skip.addEventListener('click', e => { e.stopPropagation(); if (endDemo) endDemo(); });
+		opener.addEventListener('click', () => { if (endDemo) endDemo(); }, { once: true });
 		const next = i => {
 			if (!endDemo) return;
 			if (document.hidden) { timer = setTimeout(next, 500, i); return; }
@@ -377,37 +392,92 @@
 
 	picks.forEach(b => b.addEventListener('click', () => {
 		if (endDemo) endDemo(true);
-		wear(b.dataset.lookTo, true);   // the list stays open for trying the next one; a click elsewhere or Esc closes it
+		fold(true);
+		wear(b.dataset.lookTo, true, true);   // the menu stays open for trying the next one; a click elsewhere or Esc closes it
 	}));
 	// one look back or on: these buttons keep their place, so the mouse can stay where it is
 	const step = by => {
+		if (!picks.length) return;
+		if (endDemo) { endDemo(true); fold(true); }
 		const i = picks.findIndex(b => b.dataset.lookTo === root.dataset.look);
 		wear(picks[(i + by + picks.length) % picks.length].dataset.lookTo, true, true);   // at once, for quick stepping
 	};
 	if (box) {
 		box.querySelectorAll('[data-look-step]').forEach(b => b.addEventListener('click', () => step(+b.dataset.lookStep)));
-		document.addEventListener('keydown', e => {   // ← and → change the look while the list is open
-			if (box.classList.contains('is-open') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest('input,textarea,select,[contenteditable]') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); }
-		});
+		const wheel = box.querySelector('.look-wheel');
+		if (wheel) {   // the wheel of the mouse, or a finger
+			let last = 0, from = null, moved = false;
+			wheel.addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) > 3 && e.timeStamp - last > 160) { last = e.timeStamp; step(e.deltaY > 0 ? 1 : -1); } }, { passive: false });
+			wheel.addEventListener('pointerdown', e => { moved = false; from = e.pointerType === 'mouse' ? null : e.clientY; });
+			wheel.addEventListener('pointermove', e => { if (from !== null && Math.abs(e.clientY - from) > 36) { step(e.clientY < from ? 1 : -1); from = e.clientY; moved = true; } });
+			['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { from = null; }));
+			wheel.addEventListener('click', e => { if (moved) { e.stopPropagation(); moved = false; } }, true);
+		}
+		document.addEventListener('keydown', e => {   // the arrow keys change the look while the menu is open
+			if (box.classList.contains('is-open') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest('input,textarea,select,[contenteditable]') && /^Arrow(Left|Right|Up|Down)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); step(/Left|Up/.test(e.key) ? -1 : 1); }
+		}, true);
 	}
 	// one small button until it is asked for
 	function fold(open, focus) {
 		if (!opener) return;
 		box.classList.toggle('is-open', open);
 		opener.setAttribute('aria-expanded', String(open));
-		if (focus) (open ? picks.find(b => b.getAttribute('aria-pressed') === 'true') || picks[0] : opener).focus({ preventScroll: true });
+		if (open) say('');
+		if (focus) (open ? picks.find(b => b.getAttribute('aria-pressed') === 'true') || tool : opener).focus({ preventScroll: true });
+	}
+
+	/* ---------- Full screen: every menu goes away, only the logo stays ---------- */
+	const tool = box && box.querySelector('[data-look-full]'), note = box && box.querySelector('.look-note');
+	let saying = 0;
+	function say(text) {
+		clearTimeout(saying);
+		note.textContent = text;
+		if (text) saying = setTimeout(say, 5000, '');
+	}
+	const screenOf = () => document.fullscreenElement || document.webkitFullscreenElement;
+	function full(yes) {
+		const was = root.classList.contains('is-full');
+		root.classList.toggle('is-full', yes);
+		// the menu plugin has hidden its menus as well: its own key brings them back
+		if (!yes && root.hasAttribute('data-avtp-focus')) document.dispatchEvent(new KeyboardEvent('keydown', { altKey: true, code: 'KeyM', key: 'm', bubbles: true, cancelable: true }));
+		if (yes === was) return;
+		// where the browser cannot fill the screen (iPhone) the menus go away all the same
+		const ask = yes ? root.requestFullscreen || root.webkitRequestFullscreen : screenOf() && (document.exitFullscreen || document.webkitExitFullscreen);
+		if (ask) Promise.resolve(ask.call(yes ? root : document)).catch(() => {});
+		window.dispatchEvent(new Event('resize'));
+		say(yes ? note.dataset.text : '');
+	}
+	const hidden = () => root.classList.contains('is-full') || root.hasAttribute('data-avtp-focus');
+	if (tool) {
+		const word = tool.querySelector('span'), names = [word.textContent, word.dataset.off];
+		const label = () => { tool.setAttribute('aria-pressed', String(hidden())); word.textContent = names[+hidden()]; };
+		new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['class', 'data-avtp-focus'] });
+		label();
+		tool.addEventListener('click', () => {
+			if (endDemo) endDemo();
+			fold(false, true);
+			full(!hidden());
+		});
+		['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => { if (!screenOf()) full(false); }));
+		document.addEventListener('keydown', e => {
+			if (!root.classList.contains('is-full')) return;
+			const search = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';   // the search lives in the menu
+			const alt = e.altKey && e.code === 'KeyM';   // the key of the menu plugin for the same thing
+			if (alt) { e.preventDefault(); e.stopImmediatePropagation(); }
+			if (search || alt || (e.key === 'Escape' && !box.classList.contains('is-open') && !document.querySelector('.a-panel:not([hidden])'))) full(false);
+		}, true);
 	}
 	if (opener) {
-		opener.addEventListener('click', () => fold(true, true));
+		opener.addEventListener('click', () => { const open = !box.classList.contains('is-open'); fold(open, open); });
 		document.addEventListener('click', e => {
 			if (box.contains(e.target)) return;
 			if (e.target === root && e.detail) {   // while a look opens like a circle the browser hides what was clicked
-				const hit = [...box.querySelectorAll('button')].find(b => { const r = b.getBoundingClientRect(); return r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+				const hit = [...box.querySelectorAll('button')].find(b => { const r = b.getBoundingClientRect(); return r.width && b.dataset.far !== '4' && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
 				if (hit) { hit.click(); return; }
 			}
 			fold(false);
 		});
-		document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('is-open')) { e.stopPropagation(); fold(false, true); } });
+		document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('is-open')) { e.stopPropagation(); fold(false, true); } }, true);
 		box.addEventListener('focusout', e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) fold(false); });
 	}
 	dress();

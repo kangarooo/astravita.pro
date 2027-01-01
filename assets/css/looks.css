@@ -1,25 +1,57 @@
-/* Look switch (all looks), the first-visit demo and the change between looks. Script: assets/js/looks.js */
+/* The logo in the corner and its menu (all looks): a wheel of designs, full screen, accessibility. Also the first-visit
+   demo and the change between looks. Script: assets/js/looks.js */
 
-.look-switch{position:fixed;left:calc(16px + var(--avtp-left,0px));bottom:calc(16px + var(--avtp-bottom,0px));z-index:90;display:flex;gap:2px;padding:2px;border:1px solid rgba(232,185,98,.5);border-radius:999px;background:rgba(6,10,28,.9);color:#f4f1ea;font:600 .85rem/1.2 "Manrope",system-ui,sans-serif}
-.look-switch button:is([data-look-to],[data-look-open]){display:flex;align-items:center;justify-content:center;gap:.45em;min-width:40px;min-height:40px;margin:0;padding:0 .6em;border:0;border-radius:999px;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none;cursor:pointer;transition:background-color .2s}
-.look-switch button:is([data-look-to],[data-look-open]):hover{background:rgba(255,255,255,.12)}
-.look-switch button[data-look-to][aria-pressed=true]{background:#e8b962;color:#1a1204}
-.look-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.look-switch i{font-style:normal;font-size:1.15em;line-height:1}
-.look-list{display:none;gap:2px}
-.look-switch:is(.is-open,.is-demo) .look-list{display:flex}
-.look-switch:is(.is-open,.is-demo) [data-look-open]{display:none!important}
-.look-switch.is-demo button:not([aria-pressed=true]) span{display:none}
+/* Colours of the menu and of the accessibility panel. New look: add a line. --m-on is the chosen design */
+html{--m-bg:#0b1130;--m-fg:#f4f1ea;--m-on:#e8b962;--m-on-fg:#1a1204;--m-edge:#a88a52;--m-hov:#222c58;--m-focus:#ffd98a;--m-r:14px;--m-face:none}
+html[data-look=paper]{--m-bg:#fffef9;--m-fg:#22305f;--m-on:#ffe978;--m-on-fg:#22305f;--m-edge:#2b3a78;--m-hov:#ecedf6;--m-focus:#c9303c;--m-r:225px 14px 200px 12px/14px 200px 12px 225px}
+html[data-look=flowers]{--m-bg:#fff;--m-fg:#17382a;--m-on:#c0202b;--m-on-fg:#fff;--m-edge:#5f9a6c;--m-hov:#e6f3e6;--m-focus:#1f5fa8;--m-r:26px 8px 26px 8px}
+html[data-look=woven]{--m-bg:#f5f2ea;--m-fg:#2c211d;--m-on:#9c1427;--m-on-fg:#fff;--m-edge:#9c1427;--m-hov:#e6decd;--m-focus:#1f4f8a;--m-r:2px}
+html[data-look=amber]{--m-bg:#fff8e8;--m-fg:#3a1c08;--m-on:#8f3a00;--m-on-fg:#fff;--m-edge:#c97a1c;--m-hov:#fbe3b4;--m-focus:#1c6a70;--m-r:20px 20px 20px 6px;--m-face:linear-gradient(rgba(255,214,130,.35),transparent)}
+html[data-look=aero]{--m-bg:#eefaff;--m-fg:#0a2c45;--m-on:#1f6f14;--m-on-fg:#fff;--m-edge:#3f9fd2;--m-hov:#c9eafa;--m-focus:#0b4f86;--m-r:16px;--m-face:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.12) 50%,transparent 51%)}
+html[data-look=minimal]{--m-bg:#fff;--m-fg:#111;--m-on:#111;--m-on-fg:#fff;--m-edge:#111;--m-hov:#f0f0f0;--m-focus:#d3202f;--m-r:0px}
+html[data-look=access]{--m-bg:var(--box);--m-fg:var(--text);--m-on:var(--hot);--m-on-fg:var(--on-hot);--m-edge:var(--line-2);--m-hov:var(--ink-3);--m-focus:var(--focus);--m-r:8px}
+
+.look-switch{position:fixed;left:calc(16px + var(--avtp-left,0px));bottom:calc(16px + var(--avtp-bottom,0px));z-index:92;color:var(--m-fg);font:600 min(.95rem,20px)/1.2 "Manrope",system-ui,sans-serif}
+.look-switch button{box-sizing:border-box;margin:0;color:inherit;font:inherit;letter-spacing:0;text-transform:none;cursor:pointer}
+.look-switch button:focus-visible{outline:3px solid var(--m-focus)!important;outline-offset:2px!important}
+.look-switch [data-look-open]{display:grid;place-items:center;width:58px;height:58px;padding:0;border:2px solid var(--m-edge);border-radius:50%;background:var(--m-face),var(--m-bg);box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .25s}
+.look-switch [data-look-open]:hover{transform:scale(1.08)}
+.look-switch [data-look-open] img{display:block;width:46px;height:46px;object-fit:contain;visibility:visible!important}
 .nav-open .look-switch{display:none}
 @media print{.look-switch{display:none}}
 
+/* the menu: a flat card, and through it turns a wheel whose names bend away above and below the card */
+.look-menu{display:none;position:absolute;left:0;bottom:calc(100% + 60px);align-items:center;gap:8px;height:136px;padding:0 8px;box-sizing:border-box;border:2px solid var(--m-edge);border-radius:var(--m-r);background:var(--m-face),var(--m-bg);box-shadow:0 16px 44px rgba(0,0,0,.34)}
+.look-switch:is(.is-open,.is-demo) .look-menu{display:flex}
+.look-arrows{display:grid;gap:8px}
+.look-arrows button{width:48px;height:54px;padding:0;border:0;border-radius:10px;background:var(--m-hov);font-size:1.1em}
+.look-switch .look-arrows button:hover{background:var(--m-on);color:var(--m-on-fg)}
+.look-wheel{position:relative;width:10.6em;height:132px;perspective:700px;touch-action:none;user-select:none;-webkit-user-select:none}
+.look-wheel button{position:absolute;left:0;top:44px;display:flex;align-items:center;gap:.6em;width:100%;height:44px;padding:0 .7em;border:0;border-radius:6px;background:var(--m-bg);white-space:nowrap;backface-visibility:hidden;transform:translateZ(-125px) rotateX(calc(var(--k,0)*-20deg)) translateZ(125px);transition:transform .38s cubic-bezier(.3,1.3,.5,1),opacity .3s,background-color .2s}
+.look-wheel i{flex:none;width:1.4em;font-style:normal;text-align:center}
+.look-switch .look-wheel button:hover{background:var(--m-hov)}
+.look-switch .look-wheel button[data-far="0"]{background:var(--m-on);color:var(--m-on-fg);border-radius:10px;z-index:1}
+.look-wheel button[data-far="2"]{opacity:.85}
+.look-wheel button[data-far="3"]{opacity:.45}
+.look-wheel button[data-far="4"]{opacity:0;visibility:hidden}
+.look-tools{display:grid;gap:8px}
+.look-tools button{display:flex;align-items:center;gap:.6em;width:9.6em;height:54px;padding:0 .7em;border:0;border-radius:10px;background:var(--m-hov);line-height:1.15;text-align:left}
+.look-switch .look-tools button:hover{background:var(--m-on);color:var(--m-on-fg)}
+.look-tools svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* full screen: only the page and the logo */
+html.is-full{margin-top:0!important;--avtp-left:0px!important;--avtp-bottom:0px!important;--avtp-top:0px!important}
+html.is-full body{padding-bottom:0}
+html.is-full :is(#wpadminbar,#avtp-bar,.site-header,.progress),html:is(.is-full,[data-avtp-focus]) .site-header,html.is-full body>[style*="position: fixed"]{display:none!important}
+html.is-full body .seasons{--bar:0px}
+.look-note{position:absolute;left:72px;bottom:9px;width:max-content;max-width:min(330px,calc(100vw - 100px));margin:0;padding:.7em 1em;border:2px solid var(--m-edge);border-radius:10px;background:var(--m-bg);color:var(--m-fg);font-size:1em}
+.look-note:empty{display:none}
+
 /* first visit */
-.look-demo{position:absolute;left:0;bottom:calc(100% + 14px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 18px;width:min(330px,calc(100vw - 32px));padding:14px 14px 14px 18px;border-radius:16px;background:#e8b962;color:#1a1204;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:look-demo .45s cubic-bezier(.22,1,.36,1)}
-.look-demo::after{content:"";position:absolute;left:26px;top:100%;border:9px solid transparent;border-top-color:#e8b962;border-bottom:0}
+.look-demo{position:absolute;left:0;bottom:calc(100% + 256px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 18px;box-sizing:border-box;width:min(340px,calc(100vw - 32px));padding:12px 12px 12px 18px;border-radius:16px;background:#e8b962;color:#1a1204;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:look-demo .45s cubic-bezier(.22,1,.36,1)}
 .look-demo b{font-size:1rem}
 .look-demo span{grid-row:2;font-weight:500}
-.look-demo button{grid-column:2;grid-row:1/3;min-height:40px;padding:0 1.1em;border:0;border-radius:999px;background:#1a1204;color:#fff;font:inherit;cursor:pointer}
-.look-switch.is-demo{box-shadow:0 0 0 4px rgba(232,185,98,.55)}
+.look-demo button{grid-column:2;grid-row:1/3;min-height:44px;padding:0 1.1em;border:0;border-radius:999px;background:#1a1204;color:#fff!important}
 @keyframes look-demo{from{opacity:0;transform:translateY(10px)}}
 
 /* the new look opens like a circle from its button */
@@ -27,26 +59,29 @@
 .look-turn::view-transition-new(root){animation:look-open .9s cubic-bezier(.6,0,.2,1) both}
 @keyframes look-open{from{clip-path:circle(0 at var(--look-x) var(--look-y))}to{clip-path:circle(150vmax at var(--look-x) var(--look-y))}}
 /* no half-changed colours in the picture of the new look */
-.look-turn *,.look-turn *::before,.look-turn *::after{transition:none!important}
+.look-turn :not(.look-wheel *),.look-turn *::before,.look-turn *::after{transition:none!important}
+/* the menu stays on top, so its wheel is seen turning */
+.look-turn .look-switch{view-transition-name:look-menu}
+.look-turn::view-transition-old(look-menu){display:none}
+.look-turn::view-transition-new(look-menu){animation:none}
 
 .for-flowers,.for-woven,.for-amber,.for-aero,html:is([data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero]) .for-stars{display:none}
 html[data-look=flowers] .for-flowers,html[data-look=woven] .for-woven,html[data-look=amber] .for-amber,html[data-look=aero] .for-aero{display:inline}
 
 @media (max-width:700px){
-	.look-switch{left:8px;bottom:calc(8px + var(--avtp-bottom,0px))}
-	.look-switch button:is([data-look-to],[data-look-open]){min-width:44px;min-height:44px}
-	.look-switch button:not([aria-pressed=true]) span{display:none}
-	.look-switch:is(.is-open,.is-demo) .look-list{display:grid;grid-template-columns:repeat(4,1fr)}
+	.look-switch{left:8px;bottom:calc(8px + var(--avtp-bottom,0px));font-size:min(.9rem,17px)}
+	.look-menu{gap:6px;padding:0 6px;max-width:calc(100vw - 16px)}
+	.look-arrows button{width:44px}
+	.look-wheel{width:min(10em,calc(100vw - 222px))}
+	.look-tools button{width:130px;padding:0 8px;gap:6px;font-size:min(.92em,14px)}
 }
-.look-list{flex-wrap:wrap;max-width:calc(100vw - 24px)}
-.look-switch:is(.is-open,.is-demo){border-radius:26px}
-/* open: ‹ name › above the row of all looks. The name has a fixed place, so the arrows never move */
-.look-step{display:none}
-.look-switch.is-open{flex-direction:column;padding:5px}
-.look-switch.is-open .look-step{display:grid;grid-template-columns:48px minmax(120px,1fr) 48px;align-items:center;text-align:center}
-.look-step b{font-size:1.05em;line-height:1.2}
-.look-switch .look-step button{display:block;min-height:44px;margin:0;padding:0 0 .12em;border:0;border-radius:999px;background:rgba(127,127,127,.28);color:inherit;font:700 1.7em/1 system-ui,sans-serif;cursor:pointer}
-.look-switch .look-step button:hover{background:rgba(127,127,127,.5)}
-.look-switch .look-list span{display:none}
+html:is([data-look=minimal],[data-look=access],[data-fx=still]) .look-switch :is(button,img){transition:none}
+@media (prefers-reduced-motion:reduce){.look-demo{animation:none}.look-switch button{transition:none!important}}
 
-@media (prefers-reduced-motion:reduce){.look-demo{animation:none}}
+/* a phone held sideways: the menu opens beside the logo, not above it */
+@media (max-height:520px){
+	.look-menu{left:calc(100% + 12px);bottom:14px}
+	.look-demo{left:calc(100% + 12px);bottom:calc(100% + 130px)}
+	.look-switch .look-demo span{display:none}
+	.a-panel:not([hidden]){left:calc(80px + var(--avtp-left,0px));bottom:calc(8px + var(--avtp-bottom,0px));max-height:calc(100vh - 124px - var(--avtp-bottom,0px))}
+}

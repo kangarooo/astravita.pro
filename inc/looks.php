@@ -85,13 +85,13 @@ function astravita_look_head() {
 		wp_json_encode( array_keys( astravita_looks() ) ),
 		$choice ? 'true' : 'false'
 	);
-	// Choices of the accessible look (inc/access.php), before the page paints.
+	// Accessibility choices (inc/access.php), before the page paints. They work in every look.
 	$js .= '(function(d){try{var a=JSON.parse(localStorage.getItem("astravita-access")||"{}");for(var k in a)if(/^[a-z]+$/.test(k)&&/^[a-z0-9]+$/.test(a[k]))d.setAttribute("data-a-"+k,a[k])}catch(e){}})(document.documentElement);';
 	// Quality level (assets/css/fx.css). The main page always opens with all effects and is measured only after
 	// its presentation (assets/js/main.js). Other pages start with what this device managed there, for a day.
 	// ?fx=full, light or still in the address is the visitor's own choice and is kept; ?fx=auto ends it.
 	$opening = is_front_page() || in_array( $GLOBALS['pagenow'] ?? '', array( 'wp-login.php', 'wp-signup.php', 'wp-activate.php' ), true );
-	$js     .= '(function(d,n,opening){var all=["full","light","still"],l="full",k="astravita-fx2";try{var q=(/[?&]fx=(\\w+)/.exec(location.search)||[])[1];localStorage.removeItem("astravita-fx");if(q==="auto")localStorage.removeItem(k);else if(all.indexOf(q)>-1)localStorage.setItem(k,JSON.stringify({l:q,mine:1}));var s=JSON.parse(localStorage.getItem(k)||"null");if(s&&all.indexOf(s.l)>-1&&(s.mine||(!opening&&Date.now()-s.t<864e5))){l=s.l;if(s.mine)d.dataset.fxFixed="1"}else if(n.connection&&n.connection.saveData)l="light"}catch(e){}d.dataset.fx=l;if(opening)d.dataset.fxOpening="1"})(document.documentElement,navigator,' . ( $opening ? 'true' : 'false' ) . ');';
+	$js     .= '(function(d,n,opening){var all=["full","light","still"],l="full",k="astravita-fx2";try{var q=(/[?&]fx=(\\w+)/.exec(location.search)||[])[1];localStorage.removeItem("astravita-fx");if(q==="auto")localStorage.removeItem(k);else if(all.indexOf(q)>-1)localStorage.setItem(k,JSON.stringify({l:q,mine:1}));var s=JSON.parse(localStorage.getItem(k)||"null");if(s&&all.indexOf(s.l)>-1&&(s.mine||(!opening&&Date.now()-s.t<864e5))){l=s.l;if(s.mine)d.dataset.fxFixed="1"}else if(n.connection&&n.connection.saveData)l="light"}catch(e){}d.dataset.fx=l;if(opening)d.dataset.fxOpening="1";if(d.hasAttribute("data-a-calm")){d.dataset.fx="still";d.dataset.fxFixed="1"}})(document.documentElement,navigator,' . ( $opening ? 'true' : 'false' ) . ');';
 	if ( $choice && astravita_look_demo_on() ) {
 		// First visit: assets/js/looks.js shows all looks. The search menu of the AstraVita bar also
 		// presents itself on a first visit, so its start is held until the demo calls astravitaLooksDone().
@@ -136,10 +136,11 @@ add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
 add_action( 'login_enqueue_scripts', 'astravita_look_assets', 30 );
 
 /**
- * The switch, in the bottom corner of every page: one small button that opens the list of looks.
+ * The site's menu in the bottom corner: the logo. It opens the wheel of looks, full screen and the accessibility options.
+ * Printed early in the page, so the keyboard reaches it soon. Without the looks (Customizer) the other two stay.
  */
 function astravita_look_switch() {
-	if ( ! astravita_look_switch_on() || ( 'login_footer' === current_action() && ! astravita_is_login() ) ) {
+	if ( 'login_footer' === current_action() && ! astravita_is_login() ) {
 		return;
 	}
 	$astravita_icons = array(
@@ -153,26 +154,35 @@ function astravita_look_switch() {
 		'access'  => 'Aa',
 	);
 	?>
-<div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Look of the site', 'astravita' ); ?>" data-look-switch data-count="<?php echo esc_url( rest_url( 'astravita/v1/look' ) ); ?>"
+<div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>" data-look-switch data-count="<?php echo esc_url( rest_url( 'astravita/v1/look' ) ); ?>"
 	data-title="<?php esc_attr_e( 'Change the look here', 'astravita' ); ?>"
 	data-end="<?php esc_attr_e( 'Pick the one you like, any time.', 'astravita' ); ?>"
 	data-skip="<?php esc_attr_e( 'Skip', 'astravita' ); ?>">
-	<button type="button" data-look-open aria-expanded="false" aria-controls="look-list" aria-label="<?php esc_attr_e( 'Change the look', 'astravita' ); ?>" title="<?php esc_attr_e( 'Change the look', 'astravita' ); ?>"><i aria-hidden="true">✦</i></button>
-	<div class="look-step">
-		<button type="button" data-look-step="-1" aria-label="<?php esc_attr_e( 'Previous look', 'astravita' ); ?>">‹</button>
-		<b data-look-name aria-live="polite"></b>
-		<button type="button" data-look-step="1" aria-label="<?php esc_attr_e( 'Next look', 'astravita' ); ?>">›</button>
+	<button type="button" data-look-open aria-expanded="false" aria-controls="look-menu" aria-label="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>" title="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/mark-simple.svg' ); ?>" alt="" width="44" height="44"></button>
+	<div class="look-menu" id="look-menu">
+		<?php if ( astravita_look_switch_on() ) : ?>
+		<div class="look-arrows">
+			<button type="button" data-look-step="-1" aria-label="<?php esc_attr_e( 'Previous look', 'astravita' ); ?>">▲</button>
+			<button type="button" data-look-step="1" aria-label="<?php esc_attr_e( 'Next look', 'astravita' ); ?>">▼</button>
+		</div>
+		<div class="look-wheel">
+			<?php foreach ( astravita_looks() as $astravita_key => $astravita_name ) : ?>
+			<button type="button" data-look-to="<?php echo esc_attr( $astravita_key ); ?>" title="<?php echo esc_attr( $astravita_name ); ?>"><i aria-hidden="true"><?php echo esc_html( $astravita_icons[ $astravita_key ] ?? '●' ); ?></i><span><?php echo esc_html( $astravita_name ); ?></span></button>
+			<?php endforeach; ?>
+		</div>
+		<span class="screen-reader-text" data-look-name aria-live="polite"></span>
+		<?php endif; ?>
+		<div class="look-tools">
+			<button type="button" data-look-full aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-off="<?php esc_attr_e( 'Show menus', 'astravita' ); ?>"><?php esc_html_e( 'Full screen', 'astravita' ); ?></span></button>
+			<button type="button" data-a-open aria-expanded="false" aria-controls="a-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.500" r="1.700"/><path d="M4.500 8.500 12 10l7.500-1.500M12 10v4.500M8.500 21l3.500-6.500 3.500 6.500"/></svg><span><?php esc_html_e( 'Accessibility', 'astravita' ); ?></span></button>
+		</div>
 	</div>
-	<div class="look-list" id="look-list">
-	<?php foreach ( astravita_looks() as $astravita_key => $astravita_name ) : ?>
-	<button type="button" data-look-to="<?php echo esc_attr( $astravita_key ); ?>" title="<?php echo esc_attr( $astravita_name ); ?>"><i aria-hidden="true"><?php echo esc_html( $astravita_icons[ $astravita_key ] ?? '●' ); ?></i><span><?php echo esc_html( $astravita_name ); ?></span></button>
-	<?php endforeach; ?>
-	</div>
+	<p class="look-note" role="status" data-text="<?php esc_attr_e( 'Press Esc or this logo to bring the menus back', 'astravita' ); ?>"></p>
 </div>
 	<?php
 }
-add_action( 'wp_footer', 'astravita_look_switch' );
-add_action( 'login_footer', 'astravita_look_switch', 5 );
+add_action( 'wp_body_open', 'astravita_look_switch', 98 );
+add_action( 'login_footer', 'astravita_look_switch', 3 );
 
 /**
  * Customizer: default look and the switch.
@@ -211,7 +221,7 @@ function astravita_look_customize( $wp_customize ) {
 			'section'  => 'astravita',
 			'type'     => 'checkbox',
 			'priority' => 2,
-			'label'    => __( 'Visitors can switch the look (buttons in the corner)', 'astravita' ),
+			'label'    => __( 'Visitors can switch the look (the logo in the corner)', 'astravita' ),
 		)
 	);
 	$wp_customize->add_setting(

@@ -53,7 +53,6 @@ html[data-look=aero] body .season-bar i{background-image:linear-gradient(180deg,
 /* big letters stand on a mirror */
 html[data-look=aero] body .footer-word{-webkit-box-reflect:below -.12em linear-gradient(transparent 52%,rgba(255,255,255,.38));margin-bottom:120px}
 /* the button that opens the looks is a glass ball too */
-html[data-look=aero] .look-switch:not(.is-open,.is-demo){border-color:#fff;background:radial-gradient(ellipse 70% 40% at 50% 20%,rgba(255,255,255,.9),rgba(255,255,255,.1) 70%,transparent 72%),radial-gradient(circle at 50% 110%,#a8f4ff 0,#2084cf 45%,#0a4a90 100%);box-shadow:0 0 0 1px #063c64,0 0 16px rgba(120,220,255,.9)}
 html[data-look=aero] ::selection{background:#3399ff;color:#fff}
 html[data-look=aero] #avtp-bar{--avtp-gold:#1d5c12}
 

@@ -1,6 +1,7 @@
-/* "Accessible" look: large plain text, strong contrast, clear focus, nothing moves. The panel and its choices are in
-   assets/js/access.js and inc/access.php; a choice is an attribute on <html>: data-a-size, -contrast, -font, -space,
-   -links, -images, -grey, -cursor, -line, -sound. They work only in this look. Contrast is at least 7:1. */
+/* 1. "Accessible" look: large plain text, strong contrast (at least 7:1), clear focus, nothing moves.
+   2. The accessibility options (assets/js/access.js, inc/access.php), which work in every look. A choice is an attribute
+   on <html>: data-a-size, -font, -space, -links, -images, -grey, -cursor, -line, -calm, -sound. Only data-a-contrast
+   belongs to the "Accessible" look. The colours of the panel are those of the menu (looks.css). */
 
 html[data-look=access]{
 	--ink:#fff;--ink-2:#fff;--ink-3:#e3ebfb;
@@ -25,9 +26,9 @@ html[data-look=access]:is([data-a-contrast=dark],[data-a-contrast=yellow]) #avtp
 html[data-look=access] body .avid-btn.avid-primary,html[data-look=access] body .avid-btn.avid-primary *{color:var(--on-hot)!important}
 
 /* text */
-html[data-look=access][data-a-size="125"]{font-size:125%}
-html[data-look=access][data-a-size="150"]{font-size:150%}
-html[data-look=access][data-a-size="200"]{font-size:200%}
+html[data-look][data-a-size="125"]{font-size:125%}
+html[data-look][data-a-size="150"]{font-size:150%}
+html[data-look][data-a-size="200"]{font-size:200%}
 html[data-look=access] body{font-size:1.125rem;line-height:1.6}
 html[data-look=access] body :is(main,.site-main,.site-footer) :is(*,*::before):not(:where(.own-look *)){text-transform:none!important}
 html[data-look=access] body :is(main,.site-main,.site-footer) :is(h1,h2,h3,h4,p,li,a,span,label,button,b){letter-spacing:normal;overflow-wrap:break-word}
@@ -36,9 +37,9 @@ html[data-look=access] body :is(h1,h2,h3){font-weight:700;line-height:1.2}
 html[data-look=access] .hero--logo .hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5vw,3.6rem);padding-left:0;flex-wrap:wrap}
 html[data-look=access] .hero-signup-title{font-family:var(--font-display)}
 /* long words stay whole on phones */
-@media (max-width:700px){html[data-look=access] body :is(main,.site-main) :is(h1,h2,h3):not(:where(.own-look *)){font-size:min(2rem,8vw)}html[data-look=access][data-a-space=on] body :is(main,.site-main) :is(h1,h2,h3):not(:where(.own-look *)){font-size:min(2rem,7vw)}}
+@media (max-width:700px){html[data-look=access] body :is(main,.site-main) :is(h1,h2,h3):not(:where(.own-look *)){font-size:min(2rem,8vw)}html[data-look][data-a-space=on] body :is(main,.site-main) :is(h1,h2,h3):not(:where(.own-look *)){font-size:min(2rem,7vw)}}
 html[data-look=access] .btn-row{flex-wrap:wrap;max-width:100%}
-@media (max-width:700px){html[data-look=access]:is([data-a-size="150"],[data-a-size="200"]) body .btn{padding:.5em .7em;font-size:1rem;gap:.3em}html[data-look=access]:is([data-a-size="150"],[data-a-size="200"]) .btn .arrow{display:none}}
+@media (max-width:700px){html[data-look]:is([data-a-size="150"],[data-a-size="200"]) body .btn{padding:.5em .7em;font-size:1rem;gap:.3em}html[data-look]:is([data-a-size="150"],[data-a-size="200"]) .btn .arrow{display:none}}
 html[data-look=access] body .btn{max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;font-size:1.05rem;line-height:1.25}
 html[data-look=access] body :is(.entry-content,.bp-content,.hero-signup,.site-footer,.card) a:not(.btn,.button,.avid-btn,.elementor-button,.wp-element-button){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:.2em}
 
@@ -60,49 +61,47 @@ html[data-look=access] .seasons-grid{grid-template-columns:1fr}
 html[data-look=access] body .season-step,html[data-look=access] body .season-step.on{display:block;opacity:1;transform:none;background-color:var(--box)!important;border-color:var(--line)!important}
 html[data-look=access] body .season-step.on :is(*){color:var(--text)!important}
 html[data-look=access] .seasons-text .lead{display:block}
-html[data-look=access]:is([data-a-size="150"],[data-a-size="200"]) :is(.cards,.project-grid,.steps,.principles-grid,.principle,.stats,.footer-grid,.intro-grid,.season-steps,.post-list,.hero-top){grid-template-columns:minmax(0,1fr)!important}
-html[data-look=access]:is([data-a-size="150"],[data-a-size="200"]) .hero-top{display:grid}
-html[data-look=access]:is([data-a-size="150"],[data-a-size="200"]) .principles-grid .sticky{position:static}
-html[data-look=access]:is([data-a-size="150"],[data-a-size="200"]) .hero-signup{width:auto;max-width:none}
+html[data-look]:is([data-a-size="150"],[data-a-size="200"]) :is(.cards,.project-grid,.steps,.principles-grid,.principle,.stats,.footer-grid,.intro-grid,.season-steps,.post-list,.hero-top){grid-template-columns:minmax(0,1fr)!important}
+html[data-look]:is([data-a-size="150"],[data-a-size="200"]) .hero-top{display:grid}
+html[data-look]:is([data-a-size="150"],[data-a-size="200"]) .principles-grid .sticky{position:static}
+html[data-look]:is([data-a-size="150"],[data-a-size="200"]) .hero-signup{width:auto;max-width:none}
 
 /* choices */
-html[data-look=access][data-a-font=easy]{--font-display:"OpenDyslexic","Atkinson Hyperlegible","Comic Sans MS","Comic Neue",Verdana,sans-serif;--font-body:"OpenDyslexic","Atkinson Hyperlegible","Comic Sans MS","Comic Neue",Verdana,sans-serif}
-html[data-look=access][data-a-font=easy] body :is(main,.site-main,.site-footer,.a-panel) *{font-family:var(--font-body)!important}
-html[data-look=access][data-a-space=on] body :is(main,.site-main,.site-footer,.a-panel) :is(h1,h2,h3,h4,p,li,a,span,label,button,b,dt,dd,td){letter-spacing:.12em!important;word-spacing:.16em!important}
-html[data-look=access][data-a-space=on] body :is(main,.site-main) :is(p,li,dd,label){line-height:2!important}
-html[data-look=access][data-a-space=on] body main p{margin-bottom:2em}
-html[data-look=access][data-a-links=on] body :is(a,button,summary):not(.a-panel *,.look-switch *,#wpadminbar *,.screen-reader-text){outline:3px dashed var(--focus);outline-offset:2px}
-html[data-look=access][data-a-images=off] body :is(main,.site-main) :is(img,video,picture,svg):not(:where(.own-look *)){visibility:hidden}
-html[data-look=access][data-a-images=off] body .hero-logo{display:none}
-html[data-look=access][data-a-grey=on]{filter:grayscale(1)}
-html[data-look=access][data-a-cursor=big],html[data-look=access][data-a-cursor=big] *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 24 24'%3E%3Cpath d='M3 1.500v18l4.700-4.400 3 7 3.700-1.600-3-6.900h6.300z' fill='%23000' stroke='%23fff' stroke-width='1.500' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3,auto!important}
+html[data-look][data-a-font=easy]{--font-display:"OpenDyslexic","Atkinson Hyperlegible","Comic Sans MS","Comic Neue",Verdana,sans-serif;--font-body:"OpenDyslexic","Atkinson Hyperlegible","Comic Sans MS","Comic Neue",Verdana,sans-serif}
+html[data-look][data-a-font=easy] body :is(main,.site-main,.site-footer,.a-panel) *{font-family:var(--font-body)!important}
+html[data-look][data-a-space=on] body :is(main,.site-main,.site-footer,.a-panel) :is(h1,h2,h3,h4,p,li,a,span,label,button,b,dt,dd,td){letter-spacing:.12em!important;word-spacing:.16em!important}
+html[data-look][data-a-space=on] body :is(main,.site-main) :is(p,li,dd,label){line-height:2!important}
+html[data-look][data-a-space=on] body main p{margin-bottom:2em}
+html[data-look][data-a-links=on] body :is(a,button,summary):not(.a-panel *,.look-switch *,#wpadminbar *,.screen-reader-text){outline:3px dashed var(--m-focus);outline-offset:2px}
+html[data-look][data-a-images=off] body :is(main,.site-main) :is(img,video,picture,svg):not(:where(.own-look *)){visibility:hidden}
+html[data-look][data-a-images=off] body .hero-logo{display:none}
+html[data-look][data-a-images=off] body :is(canvas,.hero-photo){visibility:hidden}
+html[data-look][data-a-grey=on]{filter:grayscale(1)}
+html[data-look][data-a-cursor=big],html[data-look][data-a-cursor=big] *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 24 24'%3E%3Cpath d='M3 1.500v18l4.700-4.400 3 7 3.700-1.600-3-6.900h6.300z' fill='%23000' stroke='%23fff' stroke-width='1.500' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3,auto!important}
 
-.a-line{position:fixed;left:0;right:0;top:0;height:3.2rem;margin-top:-1.6rem;border:solid var(--focus);border-width:4px 0;z-index:80;pointer-events:none;display:none}
-html[data-look=access][data-a-line=on] .a-line{display:block}
-.a-reading{outline:4px solid var(--focus)!important;outline-offset:6px!important}
+.a-line{position:fixed;left:0;right:0;top:0;height:3.2rem;margin-top:-1.6rem;border:solid var(--m-focus);border-width:4px 0;z-index:80;pointer-events:none;display:none}
+html[data-look][data-a-line=on] .a-line{display:block}
+.a-reading{outline:4px solid var(--m-focus)!important;outline-offset:6px!important}
 
-/* the button and its panel */
-.a-open,.a-panel{display:none;position:fixed;left:calc(16px + var(--avtp-left,0px));z-index:91;box-sizing:border-box;font-family:var(--font-body);color:var(--text);background:var(--box);border:2px solid var(--line-2)}
-html[data-look=access] .a-open{display:flex;align-items:center;gap:.5em;left:calc(74px + var(--avtp-left,0px));bottom:calc(14px + var(--avtp-bottom,0px));min-height:48px;padding:.4em 1em;border-radius:8px;background:var(--hot);border-color:var(--on-hot);color:var(--on-hot);font-size:min(1rem,20px);font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer}
-html[data-look=access] .a-panel:not([hidden]){display:flex;flex-direction:column;bottom:calc(72px + var(--avtp-bottom,0px));width:min(27rem,calc(100vw - 32px));max-height:calc(100vh - 170px - var(--avtp-bottom,0px));border-radius:10px;font-size:1rem;line-height:1.45}
-.a-panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:2px solid var(--line-2)}
-.a-panel h2{margin:0;font:700 1.2rem/1.2 var(--font-body);color:var(--text)}
+/* the panel */
+.a-panel:not([hidden]){display:flex;flex-direction:column;position:fixed;left:calc(16px + var(--avtp-left,0px));bottom:calc(84px + var(--avtp-bottom,0px));z-index:91;box-sizing:border-box;width:min(27rem,calc(100vw - 32px));max-height:calc(100vh - 190px - var(--avtp-bottom,0px));max-height:calc(100dvh - 190px - var(--avtp-bottom,0px));border:2px solid var(--m-edge);border-radius:10px;background:var(--m-bg);color:var(--m-fg);font:400 1rem/1.45 system-ui,"Segoe UI",Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+html.is-full .a-panel{max-height:calc(100vh - 100px)}
+.a-panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--m-edge)}
+.a-panel h2{margin:0;font:700 1.2rem/1.2 system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--m-fg)}
 .a-body{overflow:auto;padding:12px 16px 16px;overscroll-behavior:contain}
-.a-panel fieldset{margin:0 0 14px;padding:0;border:0}
-.a-panel legend{padding:0;margin:0 0 4px;font-weight:700}
-.a-panel label{display:flex;align-items:center;gap:.7em;min-height:44px;cursor:pointer}
+.a-panel fieldset{min-width:0;margin:0 0 14px;padding:0;border:0}
+.a-panel legend{padding:0;margin:0 0 4px;font-weight:700;color:var(--m-fg)}
+.a-panel p{margin:0;font-size:.9rem;color:var(--m-fg)}
+.a-panel label{display:flex;align-items:center;gap:.7em;min-height:44px;margin:0;font:inherit;letter-spacing:0;text-transform:none;color:var(--m-fg);cursor:pointer}
 .a-row{display:flex;flex-wrap:wrap;gap:0 1.4em}
-.a-panel input{flex:none;width:1.4rem;height:1.4rem;margin:0;accent-color:var(--hot)}
-.a-panel button{min-height:44px;padding:.5em 1em;border:2px solid var(--line-2);border-radius:8px;background:var(--box);color:var(--text);font:700 1rem/1.2 var(--font-body);cursor:pointer}
-.a-panel button:hover{background:var(--ink-3)}
-.a-panel .a-read{width:100%;margin-bottom:16px;background:var(--hot);color:var(--on-hot);border-color:var(--hot)}
-.a-panel .a-read:hover{background:var(--hot-2)}
-html[data-look=access] .look-switch{font-size:min(.95rem,20px);background:var(--box);color:var(--text);border:2px solid var(--line-2)}
-html[data-look=access] .look-switch button:is([data-look-to],[data-look-open]):hover{background:var(--ink-3)}
-html[data-look=access] .look-switch button[data-look-to][aria-pressed=true]{background:var(--hot);color:var(--on-hot)}
-html[data-look=access]:has(.look-switch:is(.is-open,.is-demo)) .a-open{visibility:hidden}
-/* the two buttons never lie on the last lines, nor on what the keyboard has reached */
+.a-panel input{flex:none;width:1.4rem;height:1.4rem;margin:0;accent-color:var(--m-on)}
+.a-panel button{min-height:44px;padding:.5em 1em;border:2px solid var(--m-edge);border-radius:8px;background:var(--m-bg);color:var(--m-fg);font:700 1rem/1.2 system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.a-panel button:hover{background:var(--m-hov)}
+.a-panel .a-read,.a-panel .a-read:hover{width:100%;margin-bottom:16px;background:var(--m-on);color:var(--m-on-fg);border-color:var(--m-on)}
+.a-panel :focus-visible{outline:3px solid var(--m-focus);outline-offset:2px}
+.a-panel h2:focus{outline:none}
+/* the logo in the corner never lies on the last lines, nor on what the keyboard has reached */
 html[data-look=access]{scroll-padding:120px 0 calc(90px + var(--avtp-bottom,0px))}
 html[data-look=access] .site-footer{padding-bottom:90px}
-@media (max-width:700px){.a-panel{left:8px}html[data-look=access] .a-open{left:68px;bottom:calc(8px + var(--avtp-bottom,0px))}html[data-look=access] .a-panel:not([hidden]){width:calc(100vw - 16px)}}
-@media print{.a-open,.a-panel,.a-line{display:none!important}}
+@media (max-width:700px){.a-panel:not([hidden]){left:8px;bottom:calc(76px + var(--avtp-bottom,0px));width:calc(100vw - 16px)}}
+@media print{.a-panel,.a-line{display:none!important}}

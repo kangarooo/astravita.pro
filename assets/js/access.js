@@ -1,39 +1,57 @@
-/* Options of the "Accessible" look (inc/access.php, assets/css/access.css). Everything here rests in the other looks.
+/* Accessibility options (inc/access.php, assets/css/access.css). They work in every look.
    Sounds are made by the browser itself (no files), reading aloud uses the voice of the visitor's device. */
 (() => {
 	'use strict';
 	const root = document.documentElement, KEY = 'astravita-access';
 	const panel = document.getElementById('a-panel'), opener = document.querySelector('[data-a-open]');
 	if (!panel || !opener) return;
-	const on = () => root.dataset.look === 'access';
+	const logo = document.querySelector('[data-look-open]');
+	const plain = () => root.dataset.look === 'access';
 	const inputs = [...panel.querySelectorAll('[data-a]')];
 	const get = k => root.getAttribute('data-a-' + k) || '';
 
 	/* ---------- Choices ---------- */
-	const show = () => inputs.forEach(i => { i.checked = i.type === 'radio' ? i.value === get(i.dataset.a) : get(i.dataset.a) === i.value; });
+	// the colours belong to the "Accessible" look: in the others they rest
+	const now = k => k !== 'contrast' ? get(k) : plain() ? get(k) || 'light' : '';
+	const show = () => inputs.forEach(i => { i.checked = i.type === 'radio' ? i.value === now(i.dataset.a) : get(i.dataset.a) === i.value; });
+	const wear = look => { const b = document.querySelector('[data-look-to="' + look + '"]'); if (b) b.click(); };
+	let before = '';
+	function colours(value) {
+		if (value && !plain()) { before = root.dataset.look; wear('access'); }
+		if (!value && plain()) wear(before || 'space');
+	}
+	function calm(yes) {   // the stillest quality level (assets/css/fx.css)
+		root.dataset.fx = yes ? 'still' : 'full';
+		if (yes) root.dataset.fxLate = '1'; else delete root.dataset.fxLate;
+		window.dispatchEvent(new Event('astravita:fx'));
+	}
 	function set(key, value) {
 		if (value) root.setAttribute('data-a-' + key, value); else root.removeAttribute('data-a-' + key);
 		const all = {};
 		inputs.forEach(i => { if (get(i.dataset.a)) all[i.dataset.a] = get(i.dataset.a); });
 		try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) { /* private mode */ }
+		if (key === 'contrast') colours(value);
+		if (key === 'calm') calm(!!value);
+		if (key === 'size') window.dispatchEvent(new Event('resize'));   // drawn things measure themselves again
 	}
 	inputs.forEach(i => i.addEventListener('change', () => set(i.dataset.a, i.type === 'radio' || i.checked ? i.value : '')));
-	panel.querySelector('[data-a-reset]').addEventListener('click', () => { inputs.forEach(i => set(i.dataset.a, '')); show(); });
+	panel.querySelector('[data-a-reset]').addEventListener('click', () => { new Set(inputs.map(i => i.dataset.a)).forEach(k => { if (get(k)) set(k, ''); }); show(); });
 	show();
 
 	/* ---------- Panel ---------- */
 	function open(yes) {
 		panel.hidden = !yes;
 		opener.setAttribute('aria-expanded', String(yes));
-		(yes ? panel.querySelector('#a-title') : opener).focus({ preventScroll: true });
+		(yes ? panel.querySelector('#a-title') : logo).focus({ preventScroll: true });
 	}
-	opener.addEventListener('click', () => open(panel.hidden));
+	opener.addEventListener('click', () => open(true));   // the menu closes by itself: the focus has left it
+	logo.addEventListener('click', () => { panel.hidden = true; opener.setAttribute('aria-expanded', 'false'); });
 	panel.querySelector('[data-a-close]').addEventListener('click', () => open(false));
 	panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); open(false); } });
 
 	/* ---------- Reading line ---------- */
 	const line = document.querySelector('.a-line');
-	document.addEventListener('pointermove', e => { if (on() && get('line')) line.style.transform = `translateY(${e.clientY}px)`; }, { passive: true });
+	document.addEventListener('pointermove', e => { if (get('line')) line.style.transform = `translateY(${e.clientY}px)`; }, { passive: true });
 
 	/* ---------- Sounds for clicks ---------- */
 	let audio = null;
@@ -54,7 +72,7 @@
 		root.dispatchEvent(new CustomEvent('astravita:sound', { detail: kind }));
 	}
 	document.addEventListener('click', e => {
-		if (!on() || !get('sound') || !(e.target instanceof Element)) return;
+		if (!get('sound') || !e.isTrusted || !(e.target instanceof Element)) return;
 		const t = e.target.closest('a[href],button,summary,select,textarea,input,label,[role=button],[role=tab]');
 		if (!t) { play('page'); return; }
 		if (t.matches('label')) { if (!t.control) play('page'); return; }   // its field gets a click of its own
@@ -109,6 +127,5 @@
 		});
 		window.addEventListener('pagehide', stop);
 	}
-	// another look: silence, and the panel closes
-	new MutationObserver(() => { if (!on()) { stop(); panel.hidden = true; opener.setAttribute('aria-expanded', 'false'); } }).observe(root, { attributes: true, attributeFilter: ['data-look'] });
+	new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ['data-look'] });
 })();

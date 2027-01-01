@@ -1,13 +1,13 @@
 <?php
 /**
- * Options of the "Accessible" look: a button and a panel, shown only in that look (assets/css/access.css).
+ * Accessibility options: a panel that opens from the logo in the corner (inc/looks.php), in every look.
  * What they do is in assets/js/access.js. Choices are kept in the visitor's browser, nothing is sent anywhere.
  *
  * @package astravita
  */
 
 /**
- * Print the button and the panel.
+ * Print the panel.
  */
 function astravita_access_panel() {
 	if ( 'login_footer' === current_action() && ! astravita_is_login() ) {
@@ -15,10 +15,14 @@ function astravita_access_panel() {
 	}
 	$groups = array(
 		'size'     => array( __( 'Text size', 'astravita' ), array( '' => __( 'Normal', 'astravita' ), '125' => '125%', '150' => '150%', '200' => '200%' ) ),
-		'contrast' => array( __( 'Colours', 'astravita' ), array( '' => __( 'Black on white', 'astravita' ), 'dark' => __( 'White on black', 'astravita' ), 'yellow' => __( 'Yellow on black', 'astravita' ) ) ),
+		'contrast' => array( __( 'Colours', 'astravita' ), array( '' => __( 'As in the design', 'astravita' ), 'light' => __( 'Black on white', 'astravita' ), 'dark' => __( 'White on black', 'astravita' ), 'yellow' => __( 'Yellow on black', 'astravita' ) ) ),
 		'sound'    => array( __( 'Sounds for clicks', 'astravita' ), array( '' => __( 'Off', 'astravita' ), 'quiet' => __( 'Quiet', 'astravita' ), 'loud' => __( 'Loud', 'astravita' ) ) ),
 	);
+	if ( ! astravita_look_switch_on() ) {
+		unset( $groups['contrast'] ); // These colours belong to the "Accessible" look.
+	}
 	$checks = array(
+		'calm'   => array( 'on', __( 'Stop everything that moves', 'astravita' ) ),
 		'font'   => array( 'easy', __( 'Letters that are easier to tell apart (dyslexia)', 'astravita' ) ),
 		'space'  => array( 'on', __( 'More space between letters and lines', 'astravita' ) ),
 		'links'  => array( 'on', __( 'Outline every link and button', 'astravita' ) ),
@@ -28,7 +32,6 @@ function astravita_access_panel() {
 		'grey'   => array( 'on', __( 'No colours, only grey', 'astravita' ) ),
 	);
 	?>
-<button type="button" class="a-open" data-a-open aria-expanded="false" aria-controls="a-panel"><?php esc_html_e( 'Accessibility options', 'astravita' ); ?></button>
 <section class="a-panel" id="a-panel" role="dialog" aria-labelledby="a-title" hidden>
 	<header><h2 id="a-title" tabindex="-1"><?php esc_html_e( 'Accessibility options', 'astravita' ); ?></h2><button type="button" data-a-close><?php esc_html_e( 'Close', 'astravita' ); ?></button></header>
 	<div class="a-body">
@@ -41,6 +44,9 @@ function astravita_access_panel() {
 				<label><input type="radio" name="a-<?php echo esc_attr( $key ); ?>" data-a="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( $value ); ?>"<?php echo '' === $value ? ' checked' : ''; ?>> <?php echo esc_html( $label ); ?></label>
 			<?php endforeach; ?>
 			</div>
+			<?php if ( 'contrast' === $key ) : ?>
+			<p><?php esc_html_e( 'These three use the Accessible design.', 'astravita' ); ?></p>
+			<?php endif; ?>
 		</fieldset>
 		<?php endforeach; ?>
 		<fieldset>
