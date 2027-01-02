@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASTRAVITA_VERSION', '1.44.0' );
+define( 'ASTRAVITA_VERSION', '1.44.1' );
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/data.php';
@@ -196,6 +196,22 @@ function astravita_drop_elementor_kit( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'astravita_drop_elementor_kit', 99 );
+
+/**
+ * The theme draws the designed main page itself, so Elementor never prints its settings there, yet its scripts are
+ * still queued for the page behind it and stop with "elementorFrontendConfig is not defined". Leave them out then.
+ * When an Elementor header or footer is shown, the settings are there and the scripts stay.
+ */
+function astravita_drop_idle_elementor() {
+	if ( ! astravita_use_designed_home() || ! wp_script_is( 'elementor-frontend' ) ) {
+		return;
+	}
+	$before = implode( '', array_filter( (array) wp_scripts()->get_data( 'elementor-frontend', 'before' ) ) );
+	if ( false === strpos( $before, 'elementorFrontendConfig' ) ) {
+		wp_dequeue_script( 'elementor-frontend' );
+	}
+}
+add_action( 'wp_footer', 'astravita_drop_idle_elementor', 19 );
 
 /**
  * Front page mode: landing | guests | page.
