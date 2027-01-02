@@ -103,3 +103,7 @@ html:is([data-look=minimal],[data-look=access],[data-fx=still]) .look-switch but
 .page-wait{position:fixed;z-index:99990;top:0;left:0;right:0;height:3px;background:var(--m-on);transform-origin:0 0;animation:page-wait 6s cubic-bezier(.1,.7,.2,1) both;pointer-events:none}
 @keyframes page-wait{from{transform:scaleX(0)}to{transform:scaleX(.95)}}
 main:focus{outline:none}
+
+/* The tour shows deep thinking: only its card stays, out of the way of the part that is lit */
+html[data-avtp-demo] .look-switch>:not(.look-demo){display:none!important}
+html[data-avtp-demo] .look-demo{bottom:0!important;left:0!important;position:absolute}

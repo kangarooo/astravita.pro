@@ -169,6 +169,8 @@ function astravita_look_switch() {
 <div class="look-switch" role="group" aria-label="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>" data-look-switch data-count="<?php echo esc_url( rest_url( 'astravita/v1/look' ) ); ?>"
 	data-title="<?php esc_attr_e( 'Change the look here', 'astravita' ); ?>"
 	data-end="<?php esc_attr_e( 'Pick the one you like, any time.', 'astravita' ); ?>"
+	data-deep="<?php esc_attr_e( 'Deep thinking', 'astravita' ); ?>"
+	data-deep-text="<?php esc_attr_e( 'One thing at a time. Type D and press Enter.', 'astravita' ); ?>"
 	data-skip="<?php esc_attr_e( 'Skip', 'astravita' ); ?>">
 	<button type="button" data-look-open aria-expanded="false" aria-controls="look-menu" aria-label="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>" title="<?php esc_attr_e( 'Design, full screen and accessibility', 'astravita' ); ?>"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.800a9.200 9.200 0 1 0 0 18.400c1.700 0 2.300-1.200 1.900-2.500-.5-1.500.4-2.900 2-2.900h2.300c1.700 0 3-1.400 3-3.200 0-5.500-4.100-9.800-9.200-9.800z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/><circle cx="6.900" cy="12.600" r="1.700" fill="#d8323c"/><circle cx="8.700" cy="8" r="1.700" fill="#e0a01e"/><circle cx="13.300" cy="6.500" r="1.700" fill="#2f9a4c"/><circle cx="17.300" cy="9.600" r="1.700" fill="#2f86d8"/></svg></button>
 	<div class="look-menu" id="look-menu">

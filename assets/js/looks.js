@@ -419,13 +419,16 @@
 		box.append(card);
 		box.classList.add('is-demo');
 		let timer = 0;
+		let endDeep = null;   // deep thinking, shown last
 		const watch = e => {
+			if (endDeep && e.type === 'scroll') return;   // it goes through the page itself
 			if (e.type === 'keydown' ? e.key === 'Escape' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') : e.type === 'focusin' ? e.target.matches('input,textarea,select') : window.scrollY > innerHeight * 0.6) endDemo();
 		};
 		const events = ['keydown', 'focusin', 'scroll'];
 		endDemo = keep => {
 			endDemo = null;
 			clearTimeout(timer);
+			if (endDeep) { const stop = endDeep; endDeep = null; stop(); }
 			events.forEach(n => document.removeEventListener(n, watch, true));
 			card.remove();
 			box.classList.remove('is-demo');
@@ -441,15 +444,32 @@
 			if (i < turnOf.length && !still) {   // with reduced motion the page does not change by itself
 				wear(turnOf[i]);
 				text.textContent = picks.find(b => b.dataset.lookTo === turnOf[i]).title;
-				timer = setTimeout(next, 1400, i + 1);
+				timer = setTimeout(next, 1200, i + 1);
 			} else {
 				wear(home);
-				text.textContent = box.dataset.end;
-				timer = setTimeout(() => { if (endDemo) endDemo(); }, still ? 6000 : 2800);
+				const last = () => {
+					endDeep = null;
+					if (!endDemo) return;
+					title.textContent = box.dataset.title;
+					text.textContent = box.dataset.end;
+					timer = setTimeout(() => { if (endDemo) endDemo(); }, still ? 6000 : 2400);
+				};
+				const deep = window.AstraVitaDeep;   // from the menu plugin
+				if (still || !deep || !deep.demo) { last(); return; }
+				title.textContent = box.dataset.deep;
+				text.textContent = box.dataset.deepText;
+				timer = setTimeout(() => { if (endDemo) endDeep = deep.demo(last); }, 900);
 			}
 		};
 		timer = setTimeout(next, still ? 0 : 1700, 0);
 	}
+
+	/* Designs as commands of the search menu: type "matrix" or "design" and press Enter */
+	if (box && picks.length) (window.AstraVitaCommands = window.AstraVitaCommands || []).push(() => {
+		const svg = opener ? (opener.querySelector('svg') || {}).outerHTML || '' : '';
+		return [{ title: 'Change the design', about: 'Full screen and accessibility are there too', icon: svg, keywords: 'design, theme, look, colours, accessibility, dizains, izskats, krāsas', command: true, run: () => setTimeout(() => { fold(true); opener.focus(); }, 30) }]
+			.concat(picks.map(b => ({ title: b.title, about: b.dataset.lookTo === root.dataset.look ? 'The design you have now' : 'Change to this design', icon: svg, keywords: 'design, theme, look, dizains, izskats, ' + b.dataset.lookTo, command: true, typed: true, run: () => wear(b.dataset.lookTo, true, true) })));
+	});
 
 	picks.forEach(b => b.addEventListener('click', () => {
 		if (endDemo) endDemo(true);
