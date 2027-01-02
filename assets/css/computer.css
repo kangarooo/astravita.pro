@@ -1,0 +1,183 @@
+/* Four looks from the world of computers: "Terminal", "Matrix", "Linux desktop" and "Classic Windows".
+   They build on skin.css (shared boxes, fields, text). Nothing here moves by itself except the cursor of the terminal
+   and the code of Matrix, which assets/js/looks.js draws (.matrix-rain). Clicks on the sky: drawComputer in main.js. */
+
+/* ==================================================== Terminal: amber on a dark screen, one typeface, no pictures of things */
+html[data-look=terminal]{
+	--ink:#0f0c07;--ink-2:#17120a;--ink-3:#2b210f;
+	--line:#5a431a;--line-2:#a87c2c;
+	--text:#ffcb6b;--muted:#d0a050;
+	--red:#ffb000;--carmine:#ffb000;--gold:#ffb000;--green:#a6e06a;--violet:#ffb000;--sky:#8fd3ff;--star:#ffb000;
+	--box:#15110a;--box-r:0;--btn-r:0;--field:#0b0905;--field-r:0;--cta-r:0;--edge:#a87c2c;
+	--hot:#ffb000;--hot-2:#ffcb6b;--on-hot:#150f02;
+}
+html[data-look=matrix]{
+	--ink:#000603;--ink-2:#02110a;--ink-3:#073018;
+	--line:#0f5a2c;--line-2:#1fa354;
+	--text:#b9ffce;--muted:#7fdc9d;
+	--red:#3dff7c;--carmine:#3dff7c;--gold:#3dff7c;--green:#3dff7c;--violet:#3dff7c;--sky:#8dffd5;--star:#3dff7c;
+	--box:#010d07;--box-r:0;--btn-r:0;--field:#000;--field-r:0;--cta-r:0;--edge:#1fa354;
+	--hot:#3dff7c;--hot-2:#a8ffc4;--on-hot:#001a0a;
+}
+html:is([data-look=terminal],[data-look=matrix]){
+	--font-display:"JetBrains Mono","Cascadia Mono","Cascadia Code","Fira Code","SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;
+	--font-body:var(--font-display);
+	color-scheme:dark;
+}
+html[data-look=terminal] body{background:repeating-linear-gradient(180deg,rgba(255,176,0,.035) 0 1px,transparent 1px 4px),radial-gradient(90vw 70vh at 50% 20vh,#1d160a,#0f0c07)!important;background-attachment:scroll,fixed!important}
+html[data-look=matrix] body{background:#000603!important}
+html:is([data-look=terminal],[data-look=matrix]) body :is(h1,h2,h3,.h-xl,.h-lg){font-weight:700;letter-spacing:-.02em;word-spacing:0;line-height:1.2}
+html:is([data-look=terminal],[data-look=matrix]) body .h-xl{font-size:clamp(1.7rem,3.3vw,2.9rem)}
+html:is([data-look=terminal],[data-look=matrix]) body .h-lg{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+html:is([data-look=terminal],[data-look=matrix]) .scrub{font-size:clamp(1.1rem,1.9vw,1.5rem)}
+html:is([data-look=terminal],[data-look=matrix]) .hero--logo .hero-title{font-family:var(--font-display);font-weight:700;letter-spacing:.12em;padding-left:.12em;text-shadow:none}
+html:is([data-look=terminal],[data-look=matrix]) :is(.hero-pro i,.triad .dot){display:none}
+html:is([data-look=terminal],[data-look=matrix]) body .kicker{letter-spacing:0;text-transform:none;font-size:1rem}
+html:is([data-look=terminal],[data-look=matrix]) body .kicker::before{display:none}
+html:is([data-look=terminal],[data-look=matrix]) body .kicker.hero-kicker{padding:.3em .6em;border-radius:0;background-color:var(--ink)!important}
+html:is([data-look=terminal],[data-look=matrix]) body :is(.icon-orb,.badge){border-radius:0}
+html:is([data-look=terminal],[data-look=matrix]) body .badge{letter-spacing:0;text-transform:lowercase}
+html:is([data-look=terminal],[data-look=matrix]) body .badge::before{display:none}
+html:is([data-look=terminal],[data-look=matrix]) .josta{display:none}
+html:is([data-look=terminal],[data-look=matrix]) body .project-star.project-star{width:56px;height:56px;margin:0}
+html:is([data-look=terminal],[data-look=matrix]) body .project-star.project-star>i{display:none}
+html:is([data-look=terminal],[data-look=matrix]) body .project-star.project-star>svg{width:38px;height:38px;margin-right:auto;stroke:var(--red)}
+html:is([data-look=terminal],[data-look=matrix]) body .hero-signup.hero-signup{box-shadow:none!important}
+html:is([data-look=terminal],[data-look=matrix]) ::selection{background:var(--hot);color:var(--on-hot)}
+
+/* a command stands before a title, its output follows */
+html[data-look=terminal] body .kicker:not(.hero-kicker)::before{content:"$ cat ";display:inline;position:static;width:auto;height:auto;margin:0;background:none!important;color:var(--green)!important;transform:none;animation:none;border-radius:0}
+html[data-look=terminal] body .kicker.hero-kicker::before{content:"visitor@astravita:~$ ";display:inline;position:static;width:auto;height:auto;margin:0;background:none!important;color:var(--green)!important;transform:none;animation:none}
+html[data-look=terminal] body :is(.project,.principle) h3::before{content:"./";color:var(--green)!important}
+html[data-look=terminal] body .frame .page-hero h1::before{content:"~/";color:var(--green)!important}
+html[data-look=terminal] body .hero-tagline::before{content:"# ";color:var(--muted)!important}
+html[data-look=terminal] .hero-title::after{content:"";align-self:center;width:.56em;height:.95em;margin-left:-.28em;background:var(--hot)!important;animation:term-cursor 1.1s steps(1) infinite}
+@keyframes term-cursor{50%{opacity:0}}
+html[data-look=terminal]:is([data-fx=still],[data-a-still]) .hero-title::after{animation:none}
+@media (prefers-reduced-motion:reduce){html[data-look=terminal] .hero-title::after{animation:none}}
+html[data-look=terminal] body :is(.card,.stat,.newsletter,.season-step:not(.on),.cta){border-style:dashed!important}
+html[data-look=terminal] body .project .go::before{content:"> "}
+html[data-look=terminal] .progress{transform:none;clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0);height:4px;background:repeating-linear-gradient(90deg,var(--hot) 0 8px,transparent 8px 11px)!important}
+
+/* Matrix: green light, and a ground under the words so the code never runs through them */
+html[data-look=matrix] .matrix-rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.62}
+html[data-look=matrix] main>.section:not(.cta){background:linear-gradient(90deg,transparent,rgba(0,6,3,.86) 12%,rgba(0,6,3,.86) 88%,transparent)!important}
+html[data-look=matrix] body :is(.frame-main,.site-footer,.seasons){background:rgba(0,6,3,.86)!important}
+html[data-look=matrix] body .hero-inner{background:radial-gradient(closest-side,rgba(0,6,3,.9) 40%,transparent)!important}
+html[data-look=matrix] body .hero--logo .hero-title,html[data-look=matrix] body .hero--logo .hero-title .ch.ch{color:#e9fff0!important;text-shadow:0 0 6px #3dff7c,0 0 26px rgba(61,255,124,.75)!important}
+html[data-look=matrix] .hero-logo svg{filter:drop-shadow(0 0 7px rgba(61,255,124,.8))}
+html[data-look=matrix] body :is(.card,.stat,.hero-signup,.cta,.newsletter,.season-step:not(.on),.bp-panel,.frame-box){border-color:#1a7a40!important;box-shadow:inset 0 0 34px rgba(61,255,124,.09)!important}
+@media (hover:hover){html[data-look=matrix] body .card:hover{border-color:#3dff7c!important;box-shadow:inset 0 0 44px rgba(61,255,124,.2),0 0 20px rgba(61,255,124,.28)!important}}
+html[data-look=matrix] body .kicker::before{content:"[";display:inline;position:static;width:auto;height:auto;margin:0;background:none!important;animation:none;transform:none}
+html[data-look=matrix] body .kicker::after{content:"]"}
+html[data-look=matrix] .progress{height:3px;background:#3dff7c!important;box-shadow:0 0 12px #3dff7c}
+
+/* ==================================================== Windows of both desktops: a bar with a name on every box */
+html[data-look=linux]{
+	--ink:#2b0a22;--ink-2:#35102a;--ink-3:#4a4650;
+	--line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.34);
+	--text:#fbf9fa;--muted:#dccfd8;
+	--red:#ff9a6b;--carmine:#ff9a6b;--gold:#ffc06b;--green:#7fe0a0;--violet:#d6b3ff;--sky:#8fc7ff;--star:#ff7a45;
+	--box:#2e2b32;--box-r:12px;--btn-r:9px;--field:#1e1c21;--field-r:9px;--cta-r:12px;--edge:rgba(255,255,255,.4);
+	--hot:#c2410c;--hot-2:#d4500f;--on-hot:#fff;
+	--font-display:"Ubuntu","Cantarell","Manrope",system-ui,sans-serif;--font-body:var(--font-display);
+	--desk-bar:42px;--desk-name:"Astra Vita";
+	color-scheme:dark;
+}
+html[data-look=windows]{
+	--ink:#008080;--ink-2:#006d6d;--ink-3:#d8d8d8;
+	--line:rgba(255,255,255,.45);--line-2:#fff;
+	--text:#fff;--muted:#f1ffff;
+	--red:#ffff9c;--carmine:#ffff9c;--gold:#ffff9c;--green:#d6ffd6;--violet:#fff;--sky:#fff;--star:#c00;
+	--box:#c0c0c0;--box-r:0;--btn-r:0;--field:#fff;--field-r:0;--cta-r:0;--edge:#808080;
+	--hot:#000080;--hot-2:#1a1a9c;--on-hot:#fff;
+	--up:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
+	--down:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;
+	--font-display:"MS Sans Serif","Microsoft Sans Serif",Tahoma,"DejaVu Sans",Verdana,Arial,sans-serif;--font-body:var(--font-display);
+	--desk-bar:28px;--desk-name:"Astra Vita";
+	color-scheme:light;
+}
+/* inside a grey window the words are black */
+html[data-look=windows] :is(.card,.stat,.newsletter,.season-step,.hero-signup,.bp-panel,.bp-list>li,.activity-update-form,.bp-feedback,.comment-body,.sky-hint,.cta,.frame-main,.frame-box,.btn,.button,.elementor-button,.avid-btn,.wp-element-button,button[type=submit],input,select,textarea,#item-header,.season-name,.main-nav .sub-menu){
+	--ink:#c0c0c0;--ink-2:#dfdfdf;--ink-3:#d4d4d4;--line:#808080;--line-2:#404040;--text:#000;--muted:#262626;
+	--red:#000080;--carmine:#000080;--gold:#4f3500;--green:#004d00;--violet:#4b0082;--sky:#00009c}
+html[data-look=linux] body{background:
+	radial-gradient(70vw 60vh at 104% 106%,#b8401a,transparent 70%),
+	radial-gradient(80vw 70vh at 60% 110%,#7a1f58,transparent 72%),
+	radial-gradient(70vw 60vh at -10% -10%,#5a1a49,transparent 70%),#2b0a22!important;background-attachment:fixed!important}
+html[data-look=windows] body{background:#008080!important}
+
+html:is([data-look=linux],[data-look=windows]) body :is(.card,.hero-signup,.cta,.newsletter,.frame-main){position:relative;padding-top:calc(var(--desk-bar) + 26px)!important}
+html:is([data-look=linux],[data-look=windows]) body :is(.card,.hero-signup,.cta,.newsletter,.frame-main):is(.card,.hero-signup,.cta,.newsletter,.frame-main)::before{
+	content:var(--desk-name);display:block!important;position:absolute!important;inset:0 0 auto!important;width:auto!important;height:var(--desk-bar)!important;margin:0!important;box-sizing:border-box;
+	opacity:1!important;transform:none!important;z-index:1;pointer-events:none;text-align:center;white-space:nowrap;overflow:hidden;font:700 .84rem/var(--desk-bar) var(--font-body);letter-spacing:0;text-transform:none}
+html:is([data-look=linux],[data-look=windows]) #about .card{--desk-name:"About"}
+html:is([data-look=linux],[data-look=windows]) .project{--desk-name:"Projects"}
+html:is([data-look=linux],[data-look=windows]) .hero-signup{--desk-name:"Log in"}
+html:is([data-look=linux],[data-look=windows]) .av-signup .hero-signup{--desk-name:"Join"}
+html:is([data-look=linux],[data-look=windows]) .newsletter{--desk-name:"Mail"}
+html:is([data-look=linux],[data-look=windows]) :is(.card .card,.frame-main .frame-main){--desk-bar:0px}
+html:is([data-look=linux],[data-look=windows]) body .frame-main{padding:calc(var(--desk-bar) + 20px) 20px 22px!important;background-color:var(--box)!important}
+html:is([data-look=linux],[data-look=windows]) .hero--logo .hero-title{font-family:var(--font-display);font-weight:700;letter-spacing:.08em;padding-left:.08em}
+html:is([data-look=linux],[data-look=windows]) body :is(h1,h2,h3){letter-spacing:-.01em;word-spacing:0}
+html:is([data-look=linux],[data-look=windows]) body .h-xl{font-size:clamp(1.9rem,3.8vw,3.2rem)}
+html:is([data-look=linux],[data-look=windows]) body .frame-box{padding-top:0;overflow:hidden;background-color:var(--box)!important}
+html:is([data-look=linux],[data-look=windows]) body .frame-box h2.frame-box-h,html:is([data-look=linux],[data-look=windows]) body .frame-side .frame-box>h2{margin:0 -8px 6px!important;padding:0 12px;font-size:.86rem;line-height:var(--desk-bar)}
+html:is([data-look=linux],[data-look=windows]) :is(.josta--thin,.hero-logo .inf-dust,.hero-logo .inf-glow){display:none}
+
+/* Linux desktop: dark windows with round buttons, an orange accent */
+html[data-look=linux] body :is(.card,.hero-signup,.cta,.newsletter,.frame-main,.frame-box,.stat,.season-step:not(.on)){border:1px solid rgba(0,0,0,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 40px -18px rgba(0,0,0,.85)!important}
+html[data-look=linux] body .frame-main{border-radius:12px}
+html[data-look=linux] body :is(.card,.hero-signup,.cta,.newsletter,.frame-main):is(.card,.hero-signup,.cta,.newsletter,.frame-main)::before{
+	color:#fff!important;border-radius:11px 11px 0 0;border-bottom:1px solid rgba(0,0,0,.5)!important;
+	background:radial-gradient(circle at calc(100% - 21px) 50%,#e0531f 0 7.5px,transparent 8.200px),radial-gradient(circle at calc(100% - 45px) 50%,#77717f 0 7.5px,transparent 8.200px),radial-gradient(circle at calc(100% - 69px) 50%,#77717f 0 7.5px,transparent 8.200px),linear-gradient(#45414b,#3a363f)!important}
+html[data-look=linux] body .frame-side .frame-box>h2{background:linear-gradient(#45414b,#3a363f)!important;border-bottom:1px solid rgba(0,0,0,.5)!important}
+html[data-look=linux] body .icon-orb{border:0!important;border-radius:16px;background:linear-gradient(160deg,#f0743c,#a5325f)!important}
+html[data-look=linux] body .icon-orb svg{stroke:#fff}
+html[data-look=linux] body .project-star.project-star{width:64px;height:64px;margin:0}
+html[data-look=linux] body .project-star.project-star>i{clip-path:none;border-radius:16px;opacity:1!important;transform:none!important;background:linear-gradient(160deg,color-mix(in srgb,var(--p) 88%,#fff),color-mix(in srgb,var(--p) 42%,#1b1420))!important}
+html[data-look=linux] body .project-star.project-star>svg{width:32px;height:32px;stroke:#16101a;stroke-width:2}
+html[data-look=linux] .progress{height:4px;background:#ff7a45!important}
+html[data-look=linux] body .kicker::before{border-radius:50%;background-color:#ff7a45!important}
+
+/* Classic Windows: grey boxes with light from the top left, a blue bar, square buttons */
+html[data-look=windows] body :is(.card,.hero-signup,.cta,.newsletter,.frame-main,.frame-box,.season-step,.sky-hint,.bp-panel){border:0!important;border-radius:0;background-color:#c0c0c0!important;box-shadow:var(--up)!important}
+html[data-look=windows] body .season-step.on{background-color:#000080!important;--text:#fff}
+html[data-look=windows] body :is(.stat,.bp-list>li,.comment-body,.activity-update-form){border:0!important;border-radius:0;background-color:#fff!important;box-shadow:var(--down)!important}
+html[data-look=windows] body :is(.card,.hero-signup,.cta,.newsletter,.frame-main):is(.card,.hero-signup,.cta,.newsletter,.frame-main)::before{
+	inset:3px 3px auto!important;height:24px!important;padding-left:8px;line-height:24px;text-align:left;color:#fff!important;
+	background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='16' shape-rendering='crispEdges'%3E%3Cg id='b'%3E%3Cpath fill='%230a0a0a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M0 0h15v15H0z'/%3E%3Cpath fill='%23808080' d='M1 1h14v14H1z'/%3E%3Cpath fill='%23c0c0c0' d='M1 1h13v13H1z'/%3E%3C/g%3E%3Cuse href='%23b' x='16'/%3E%3Cuse href='%23b' x='36'/%3E%3Cpath d='M4 11h6v2H4zM19 3h9v9h-9zM20 5h7v6h-7z' fill-rule='evenodd'/%3E%3Cpath stroke='%23000' stroke-width='1.600' shape-rendering='auto' d='M40 4l7 7M47 4l-7 7'/%3E%3C/svg%3E") right 4px center no-repeat,linear-gradient(90deg,#000080,#1084d0)!important}
+html[data-look=windows] body .frame-side .frame-box{padding:3px 8px 8px}
+html[data-look=windows] body .frame-side .frame-box>h2{margin:0 -5px 8px!important;padding:0 8px;line-height:24px;color:#fff!important;background:linear-gradient(90deg,#000080,#1084d0)!important}
+html[data-look=windows] body .kicker::before{border-radius:0;transform:none;animation:none}
+html[data-look=windows] body .kicker.hero-kicker{border-radius:0;background-color:#006464!important}
+html[data-look=windows] body .icon-orb{border:0!important;border-radius:0;background:#fff!important;box-shadow:var(--down)!important}
+html[data-look=windows] body .icon-orb svg{stroke:#000080}
+html[data-look=windows] body .project-star.project-star{width:60px;height:60px;margin:0}
+html[data-look=windows] body .project-star.project-star>i{clip-path:none;opacity:1!important;transform:none!important;background:#fff!important;box-shadow:var(--down)!important}
+html[data-look=windows] body .project-star.project-star>svg{stroke-width:2}
+html[data-look=windows] body .season-bar{height:18px;background:#fff!important;box-shadow:var(--down)!important}
+html[data-look=windows] body .season-bar i{background:repeating-linear-gradient(90deg,#000080 0 11px,transparent 11px 13px)!important}
+html[data-look=windows] .progress{transform:none;clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0);height:8px;background:repeating-linear-gradient(90deg,#000080 0 11px,transparent 11px 13px)!important}
+html[data-look=windows] body .hero--logo .hero-title,html[data-look=windows] body .hero--logo .hero-title .ch.ch{text-shadow:3px 3px 0 #004a4a!important}
+html[data-look=windows] .hero-inner>:is(.hero-tagline,.hero-sub,.triad){text-shadow:none!important}
+html[data-look=windows] body :is(main,.site-main) :is(input:not([type=submit],[type=button],[type=checkbox],[type=radio],[type=file]),textarea,select):not(:where(.own-look *)){border:0!important;box-shadow:var(--down)!important}
+html[data-look=windows] ::selection{background:#000080;color:#fff}
+html[data-look=windows]::-webkit-scrollbar{width:17px;height:17px;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0/2px 2px}
+html[data-look=windows]::-webkit-scrollbar-thumb{background:#c0c0c0;box-shadow:var(--up)}
+html[data-look=windows] body .frame-main a:not(.btn,.button,:where(.own-look *)){text-underline-offset:.15em}
+@media (max-width:700px){html:is([data-look=linux],[data-look=windows]) body .frame-main{padding-inline:12px!important}}
+html:is([data-look=terminal],[data-look=matrix],[data-look=linux],[data-look=windows]) body :is(.hero-signup-title,.hero-pro){font-family:var(--font-display)}
+html:is([data-look=terminal],[data-look=matrix]) body .hero-signup.hero-signup :is(button,.button,.avid-btn,input:not([type=checkbox],[type=radio])){border-radius:0!important}
+html[data-look=linux] body .hero-signup.hero-signup :is(button,.button,.avid-btn,input:not([type=checkbox],[type=radio])){border-radius:9px!important}
+html[data-look=windows] body .hero-signup.hero-signup :is(button,.button,.avid-btn,input:not([type=checkbox],[type=radio])){border-radius:0!important}
+html[data-look=windows] body .hero-signup.hero-signup :is(.button,.button-primary,input[type=submit],button[type=submit]){background-color:#c0c0c0!important;color:#000!important;border:0!important;box-shadow:var(--up),0 0 0 1.5px #000!important}
+
+/* ---------- Activity, Members and the right column ---------- */
+html:is([data-look=terminal],[data-look=matrix],[data-look=windows]) body :is(.frame-main,.frame-side) :is(.frame-box,.feed-login,.feed-now a,select,input:not([type=checkbox],[type=radio]),button,.button,textarea,li.activity-item,ul.members-list>li,ul.members-list>li::before,.bp-member-activity-preview,.dir-search form,.select-wrap,.update,.activity-update,p.update,.list-title a::after,.badge):not(:where(.own-look *)),
+html:is([data-look=terminal],[data-look=matrix],[data-look=windows]) body.buddypress .bp-content #buddypress.buddypress-wrap :is(.activity-list>li,ul.members-list>li,ul.members-list>li::before,select,input,button,form,.select-wrap,.user-update *){border-radius:0!important}
+html[data-look=matrix] body .frame-side .frame-box{background:rgba(0,9,4,.94)!important}
+html[data-look=matrix] body .frame-end{background:rgba(0,6,3,.9);padding-block:4px}
+html:is([data-look=terminal],[data-look=matrix]) body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul.members-list>li::before{background:repeating-linear-gradient(90deg,var(--line-2) 0 2px,transparent 2px 7px),var(--ink-3)!important}
+html[data-look=windows] body.directory.buddypress .bp-content #buddypress.buddypress-wrap ul.members-list>li::before{background:linear-gradient(90deg,#000080,#1084d0)!important}
+html[data-look=windows] body .feed-login{border:0!important;background:#fff!important;box-shadow:var(--down)!important}

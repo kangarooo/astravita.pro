@@ -268,6 +268,46 @@
 		});
 	}
 
+	/* ---------- Matrix look: code falls behind the page. One sign for each column at a time, so it costs very little ---------- */
+	let rain = null;
+	function matrix(on) {
+		if (!on) { if (rain) { rain.end(); rain = null; } return; }
+		if (rain) return;
+		const c = document.createElement('canvas'), x = c.getContext('2d', { alpha: false }), S = 18;
+		const sign = () => { const r = Math.random(); return r < .16 ? String(Math.floor(Math.random() * 10)) : r < .2 ? '✦' : String.fromCharCode(0x30A2 + Math.floor(Math.random() * 82)); };
+		let drops = [], raf = 0, last = 0;
+		const fall = () => {
+			x.fillStyle = 'rgba(0,6,3,.1)'; x.fillRect(0, 0, c.width, c.height);
+			drops.forEach((d, i) => {
+				const px = i * S, py = Math.floor(d.y) * S;
+				if (d.s) { x.fillStyle = '#1fbf5a'; x.fillText(d.s, px, d.at); }   // the sign before it is not white any more
+				d.s = sign(); d.at = py;
+				x.fillStyle = '#d9ffe5'; x.fillText(d.s, px, py);
+				d.y += 1;
+				if (py > c.height && Math.random() > .96) { d.y = -Math.random() * 12; d.s = ''; }
+			});
+		};
+		const size = () => {
+			if (c.width === innerWidth && Math.abs(c.height - innerHeight) < 120) return;   // the address bar of a phone comes and goes
+			c.width = innerWidth; c.height = innerHeight;
+			x.font = `${S - 2}px "Noto Sans Mono CJK JP","MS Gothic","Hiragino Kaku Gothic ProN",monospace`; x.textBaseline = 'top';
+			x.fillStyle = '#000603'; x.fillRect(0, 0, c.width, c.height);
+			drops = Array.from({ length: Math.ceil(c.width / S) }, () => ({ y: -Math.random() * c.height / S, s: '', at: 0 }));
+			for (let i = 0; i < 90; i++) fall();   // it has been raining already
+		};
+		const resting = () => still || root.dataset.fx === 'still' || root.hasAttribute('data-a-still') || root.hasAttribute('data-a-calm');
+		const loop = t => {
+			raf = requestAnimationFrame(loop);
+			if (t - last < (root.dataset.fx === 'full' ? 62 : 120) || resting()) return;
+			last = t; fall();
+		};
+		c.className = 'matrix-rain'; c.setAttribute('aria-hidden', 'true');
+		document.body.append(c);
+		size(); addEventListener('resize', size);
+		if (!still) raf = requestAnimationFrame(loop);
+		rain = { end() { cancelAnimationFrame(raf); removeEventListener('resize', size); c.remove(); } };
+	}
+
 	/* ---------- Plain looks: every star of the dippers is a dot ---------- */
 	function dots(on) {
 		document.querySelectorAll('.hero-logo .star-dot').forEach(x => x.remove());
@@ -280,7 +320,7 @@
 	}
 
 	/* ---------- Changing the look ---------- */
-	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8', woven: '#f5f2ea', amber: '#fff8e8', aero: '#f7fdff', minimal: '#ffffff', access: '#ffffff' };   // browser bar on phones
+	const BAR = { space: '#060915', paper: '#fbfaf3', flowers: '#e4f2f8', woven: '#f5f2ea', amber: '#fff8e8', aero: '#f7fdff', terminal: '#15110a', matrix: '#010d07', linux: '#1d1a20', windows: '#c0c0c0', minimal: '#ffffff', access: '#ffffff' };   // browser bar on phones
 	const box = document.querySelector('[data-look-switch]');
 	const picks = box ? [...box.querySelectorAll('[data-look-to]')] : [];
 	const opener = box && box.querySelector('[data-look-open]');
@@ -294,7 +334,8 @@
 		woven(look === 'woven');
 		amber(look === 'amber');
 		aero(look === 'aero');
-		dots(look === 'minimal' || look === 'access');
+		matrix(look === 'matrix');
+		dots(/^(minimal|access|terminal|matrix)$/.test(look));
 		const tc = document.querySelector('meta[name=theme-color]');
 		if (tc) tc.content = BAR[look] || BAR.space;
 		picks.forEach(b => {
@@ -400,7 +441,7 @@
 			if (i < turnOf.length && !still) {   // with reduced motion the page does not change by itself
 				wear(turnOf[i]);
 				text.textContent = picks.find(b => b.dataset.lookTo === turnOf[i]).title;
-				timer = setTimeout(next, 2000, i + 1);
+				timer = setTimeout(next, 1400, i + 1);
 			} else {
 				wear(home);
 				text.textContent = box.dataset.end;

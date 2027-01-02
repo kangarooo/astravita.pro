@@ -16,7 +16,7 @@
 	// the first-visit demo of the looks has ended), and only a device that stays slow gets a lighter level.
 	const LEVELS = ['full', 'light', 'still'];
 	const fx = () => doc.dataset.fx || 'full';
-	const plainLook = () => doc.dataset.look === 'minimal' || doc.dataset.look === 'access';
+	const plainLook = () => /^(minimal|access|terminal|matrix|linux|windows)$/.test(doc.dataset.look);
 	const calm = () => reduce || fx() === 'still' || plainLook();   // nothing moves by itself
 	if (!reduce && !doc.dataset.fxFixed) {
 		const keep = l => { try { localStorage.setItem('astravita-fx2', JSON.stringify({ l, t: Date.now() })); } catch (e) { /* private mode */ } };
@@ -412,6 +412,7 @@
 			if (this.extra.length > this.goalExtra) this.extra.pop();
 			if (document.documentElement.dataset.look === 'access') return;   // no scenery
 			if (document.documentElement.dataset.look === 'minimal') { this.drawMinimal(); return; }
+			if (/^(terminal|matrix|linux|windows)$/.test(document.documentElement.dataset.look)) { this.drawComputer(document.documentElement.dataset.look); return; }
 			if (document.documentElement.dataset.look === 'paper') { this.drawPaper(t); return; }
 			if (document.documentElement.dataset.look === 'flowers') { this.drawFlowers(t); return; }
 			if (document.documentElement.dataset.look === 'woven') { this.drawWoven(t); return; }
@@ -830,6 +831,49 @@
 		}
 
 		/* Minimal look: an empty page; clicks leave dots joined by a thin line */
+		// Terminal, Matrix, Linux desktop, Classic Windows: what a click leaves, and the heart. Nothing else is on the canvas.
+		drawComputer(look) {
+			const { ctx, mine } = this, now = performance.now(), mono = '"JetBrains Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace';
+			const text = look === 'terminal' || look === 'matrix', code = m => String.fromCharCode(0x30A2 + Math.floor(m.t0 * 7 + m.x) % 80);
+			ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+			const sign = (x, y, s, size, color) => { ctx.font = `700 ${size}px ${mono}`; ctx.fillStyle = color; ctx.fillText(s, x, y); };
+			const pane = (x, y, k) => {   // a small window
+				const w = 46 * k, h = 34 * k, l = Math.round(x - w / 2), o = Math.round(y - h / 2);
+				if (look === 'linux') {
+					ctx.fillStyle = '#2e2b32'; ctx.beginPath(); ctx.roundRect(l, o, w, h, 6); ctx.fill();
+					ctx.fillStyle = '#4a4551'; ctx.beginPath(); ctx.roundRect(l, o, w, 11 * k, [6, 6, 0, 0]); ctx.fill();
+					ctx.fillStyle = '#ff7a45'; ctx.beginPath(); ctx.arc(l + w - 7 * k, o + 5.5 * k, 3 * k, 0, 7); ctx.fill();
+				} else {
+					ctx.fillStyle = '#0a0a0a'; ctx.fillRect(l, o, w, h); ctx.fillStyle = '#fff'; ctx.fillRect(l, o, w - 1, h - 1);
+					ctx.fillStyle = '#808080'; ctx.fillRect(l + 1, o + 1, w - 2, h - 2); ctx.fillStyle = '#c0c0c0'; ctx.fillRect(l + 1, o + 1, w - 3, h - 3);
+					ctx.fillStyle = '#000080'; ctx.fillRect(l + 3, o + 3, w - 7, 8 * k); ctx.fillStyle = '#fff'; ctx.fillRect(l + 4, o + 5 + 8 * k, w - 9, h - 10 - 8 * k);
+				}
+				sign(x, y + 6 * k, '✦', 13 * k, look === 'linux' ? '#ffc06b' : '#c00000');
+			};
+			const line = look === 'terminal' ? '#ffb000' : look === 'matrix' ? '#3dff7c' : look === 'linux' ? '#ffc06b' : '#fff';
+			for (let i = 1; i < mine.length; i++) {
+				const a = mine[i - 1], b = mine[i], k = reduce ? 1 : Math.min(1, (now - b.t0) / 400), d = Math.hypot(b.x - a.x, b.y - a.y);
+				ctx.globalAlpha = a.a;
+				if (text) { const step = 15; for (let q = step * 1.3; q < d * k - step * 0.8; q += step) sign(a.x + (b.x - a.x) * q / d, a.y + (b.y - a.y) * q / d, look === 'matrix' ? String(Math.floor(a.t0 + q) % 2) : '.', 13, line); } else {
+					ctx.strokeStyle = line; ctx.lineWidth = look === 'linux' ? 2 : 1; ctx.setLineDash(look === 'linux' ? [] : [3, 3]);
+					ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke(); ctx.setLineDash([]);
+				}
+			}
+			for (const m of mine) {
+				const k = reduce ? 1 : Math.min(1, 0.6 + (now - m.t0) / 400);
+				ctx.globalAlpha = m.a;
+				if (look === 'terminal') sign(m.x, m.y + 4, '*', 34, '#ffcb6b'); else if (look === 'matrix') { ctx.shadowColor = '#3dff7c'; ctx.shadowBlur = 12; sign(m.x, m.y, code(m), 26, '#eafff1'); ctx.shadowBlur = 0; } else pane(m.x, m.y, k);
+			}
+			for (const hz of this.hearts) {
+				const n = hz.pts.length, upto = (reduce ? 1 : Math.min(1, (now - hz.t0) / 900)) * n;
+				ctx.globalAlpha = hz.a;
+				for (let i = 0; i < upto; i++) {
+					const [x, y] = hz.pts[i];
+					if (look === 'terminal') sign(x, y, '♥', 20, '#ffcb6b'); else if (look === 'matrix') sign(x, y, String.fromCharCode(0x30A2 + i * 5 % 80), 18, '#3dff7c'); else if (look === 'linux') { ctx.fillStyle = '#ff7a45'; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); } else { ctx.fillStyle = '#ff2a2a'; ctx.fillRect(Math.round(x) - 7, Math.round(y) - 7, 14, 14); }
+				}
+			}
+			ctx.globalAlpha = 1; this.bursts = []; this.warp = 0;
+		}
 		drawMinimal() {
 			const { ctx, mine } = this, now = performance.now(), TAU = Math.PI * 2;
 			ctx.lineWidth = 1; ctx.strokeStyle = ctx.fillStyle = '#111';

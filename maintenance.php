@@ -7,9 +7,9 @@
  * It runs before plugins, the theme and translations are loaded, so it needs no WordPress functions
  * and nothing else from the theme: the theme may be the very thing being updated.
  *
- * Opened directly in a browser it is a preview: ?look=space, paper, flowers, woven, amber, aero, minimal or access.
+ * Opened directly in a browser it is a preview: ?look=space, paper, flowers, woven, amber, aero, terminal, matrix, linux, windows, minimal or access.
  *
- * Astra Vita maintenance drop-in, version 4
+ * Astra Vita maintenance drop-in, version 5
  */
 
 $av_live = defined( 'ABSPATH' );   // false: opened directly, as a preview
@@ -59,7 +59,7 @@ if ( $av_dir ) {
 <?php endif; ?>
 <script>
 // The look this visitor chose on the site
-(function(d){try{var l=(/[?&]look=(\w+)/.exec(location.search)||[])[1]||localStorage.getItem('astravita-look');if(['space','paper','flowers','woven','amber','aero','minimal','access'].indexOf(l)>-1)d.dataset.look=l}catch(e){}})(document.documentElement);
+(function(d){try{var l=(/[?&]look=(\w+)/.exec(location.search)||[])[1]||localStorage.getItem('astravita-look');if(['space','paper','flowers','woven','amber','aero','terminal','matrix','linux','windows','minimal','access'].indexOf(l)>-1)d.dataset.look=l}catch(e){}})(document.documentElement);
 </script>
 <style>
 <?php echo $av_fonts; // phpcs:ignore -- built above from fixed names and an escaped path ?>
@@ -72,6 +72,11 @@ if ( $av_dir ) {
 [data-look=aero]{--bg:#e2f6fd;--text:#0a2c45;--muted:#23465c;--accent:#a4e045;--on-accent:#10320a;--line:#0a5796;--display:"Frutiger","Segoe UI","Myriad Pro","Manrope",system-ui,sans-serif;--body:"Frutiger","Segoe UI","Myriad Pro","Manrope",system-ui,sans-serif;color-scheme:light}
 [data-look=minimal]{--bg:#fff;--text:#111;--muted:#555;--accent:#111;--on-accent:#fff;--line:#111;--display:"Manrope",system-ui,sans-serif;color-scheme:light}
 [data-look=access]{--bg:#fff;--text:#111;--muted:#2e2e2e;--accent:#0b3a94;--on-accent:#fff;--line:#2b2b2b;--display:system-ui,"Segoe UI",Arial,sans-serif;--body:system-ui,"Segoe UI",Arial,sans-serif;color-scheme:light}
+[data-look=terminal]{--bg:#0f0c07;--text:#ffcb6b;--muted:#d0a050;--accent:#ffb000;--on-accent:#150f02;--line:#a87c2c;--mono:1}
+[data-look=matrix]{--bg:#000603;--text:#b9ffce;--muted:#7fdc9d;--accent:#3dff7c;--on-accent:#001a0a;--line:#1fa354}
+:is([data-look=terminal],[data-look=matrix]){--display:"JetBrains Mono","Cascadia Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;--body:var(--display)}
+[data-look=linux]{--bg:#2b0a22;--text:#fbf9fa;--muted:#dccfd8;--accent:#c2410c;--on-accent:#fff;--line:#ff7a45;--display:"Ubuntu","Cantarell","Manrope",system-ui,sans-serif;--body:var(--display)}
+[data-look=windows]{--bg:#008080;--text:#fff;--muted:#f1ffff;--accent:#c0c0c0;--on-accent:#000;--line:#fff;--display:"MS Sans Serif",Tahoma,"DejaVu Sans",Verdana,sans-serif;--body:var(--display);color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
 [data-look=space] body{background:radial-gradient(60rem 40rem at 12% 8%,rgba(92,60,190,.34),transparent 70%),radial-gradient(60rem 42rem at 92% 88%,rgba(20,96,190,.4),transparent 70%),var(--bg)}
@@ -106,6 +111,12 @@ html:not([data-look=space]) .sky{display:none}
 :is([data-look=minimal],[data-look=access]) .ring{stroke:none}
 [data-look=minimal] button{border-radius:0}
 [data-look=access] body{font-size:1.25rem}[data-look=access] h1{font-weight:700}[data-look=access] button{border-radius:8px}[data-look=access] .turn{transition:none}
+[data-look=terminal]{--rod:#ffb000;--rod-w:4;--dot:#ffcb6b}[data-look=matrix]{--rod:#1fbf5a;--rod-w:4;--dot:#d9ffe5}[data-look=windows]{--rod:#fff;--rod-w:6}
+:is([data-look=terminal],[data-look=matrix]) .sun .fill{fill:var(--accent)}:is([data-look=terminal],[data-look=matrix]) .sun .edge,:is([data-look=terminal],[data-look=matrix],[data-look=windows]) .ring{stroke:none}
+:is([data-look=terminal],[data-look=matrix],[data-look=windows]) button{border-radius:0}[data-look=linux] button{border-radius:9px}
+[data-look=terminal] h1::before{content:"$ ";color:#a6e06a}
+[data-look=linux] body{background:radial-gradient(70vw 60vh at 104% 106%,#b8401a,transparent 70%),radial-gradient(80vw 70vh at 60% 110%,#7a1f58,transparent 72%),var(--bg);background-attachment:fixed}
+[data-look=windows] button{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf,0 0 0 1.5px #000}
 [data-look=aero] .aero{display:inline}
 [data-look=aero]{--rod:#fff;--rod-w:8}
 [data-look=aero] .ring{stroke:none}

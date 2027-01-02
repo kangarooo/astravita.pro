@@ -74,8 +74,8 @@ html[data-look=aero]{
 	--av-band:none;--av-band-room:0px
 }
 
-/* Minimal and Accessible: their own plain colours, whatever contrast is chosen. */
-html:is([data-look=minimal],[data-look=access]){
+/* Minimal, Accessible and the computer looks: their own plain colours, whatever contrast is chosen. */
+html:is([data-look=minimal],[data-look=access],[data-look=terminal],[data-look=matrix],[data-look=linux],[data-look=windows]){
 	--av-accent:var(--hot);--av-on-accent:var(--on-hot);--av-picked:var(--sky);
 	--av-ink:var(--text);--av-dim:var(--muted);--av-line:var(--line);--av-edge:var(--edge);--av-soft:var(--ink-3);
 	--av-field:var(--field);--av-ring:var(--focus,#111);--av-corner:var(--field-r);
@@ -83,5 +83,14 @@ html:is([data-look=minimal],[data-look=access]){
 	--av-mark:none;--av-mark-place:0;--av-mark-ring:var(--text);--av-band:none;--av-band-room:0px
 }
 
+/* Classic Windows: a grey window, white fields, a blue bar on top. */
+html[data-look=windows]{
+	--av-accent:#000080;--av-on-accent:#fff;--av-picked:#000080;
+	--av-ink:#000;--av-dim:#262626;--av-line:#808080;--av-edge:#404040;--av-soft:#d4d4d4;
+	--av-field:#fff;--av-ring:#000080;--av-corner:0;
+	--av-sheet:#c0c0c0;--av-sheet-corner:0;--av-sheet-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;--av-mark-ring:#000;
+	--av-band:linear-gradient(90deg,#000080,#1084d0);--av-band-place:3px 3px auto;--av-band-height:20px;--av-band-room:18px
+}
+
 /* Main button of the Projects plugin: the light looks clear plugin colours, this one keeps them */
-html:is([data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) body main .avpr .avpr-btn--main.avpr-btn--main{background-color:var(--av-accent)!important;border-color:var(--av-accent)!important;color:var(--av-on-accent)!important}
+html:is([data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access],[data-look=terminal],[data-look=matrix],[data-look=linux],[data-look=windows]) body main .avpr .avpr-btn--main.avpr-btn--main{background-color:var(--av-accent)!important;border-color:var(--av-accent)!important;color:var(--av-on-accent)!important}

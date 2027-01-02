@@ -1,6 +1,7 @@
 <?php
 /**
- * Looks: the visitor can switch between the space, paper sketch, flowers, woven belt, amber sea, Frutiger Aero, minimal and accessible looks.
+ * Looks: the visitor can switch between the space, paper sketch, flowers, woven belt, amber sea, Frutiger Aero, terminal, Matrix, Linux desktop,
+ * classic Windows, minimal and accessible looks.
  *
  * The look is an attribute on <html> (data-look), set by a tiny script in the
  * head before anything is painted. The choice is kept in the visitor's browser,
@@ -25,6 +26,10 @@ function astravita_looks() {
 		'woven'   => __( 'Woven belt', 'astravita' ),
 		'amber'   => __( 'Amber sea', 'astravita' ),
 		'aero'    => __( 'Frutiger Aero', 'astravita' ),
+		'terminal' => __( 'Terminal', 'astravita' ),
+		'matrix'  => __( 'Matrix', 'astravita' ),
+		'linux'   => __( 'Linux desktop', 'astravita' ),
+		'windows' => __( 'Classic Windows', 'astravita' ),
 		'minimal' => __( 'Minimal', 'astravita' ),
 		'access'  => __( 'Accessible', 'astravita' ),
 	);
@@ -127,10 +132,12 @@ function astravita_look_assets() {
 	wp_enqueue_style( 'astravita-plain', $uri . '/assets/css/plain.css', array( 'astravita-skin' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-minimal', $uri . '/assets/css/minimal.css', array( 'astravita-plain' ), ASTRAVITA_VERSION );
 	wp_enqueue_style( 'astravita-access', $uri . '/assets/css/access.css', array( 'astravita-minimal' ), ASTRAVITA_VERSION );
-	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers', 'astravita-woven', 'astravita-amber', 'astravita-aero', 'astravita-access' ), ASTRAVITA_VERSION );
+	wp_enqueue_style( 'astravita-computer', $uri . '/assets/css/computer.css', array( 'astravita-plain' ), ASTRAVITA_VERSION ); // Terminal, Matrix, Linux desktop, Classic Windows.
+	wp_enqueue_style( 'astravita-fx', $uri . '/assets/css/fx.css', array( 'astravita', 'astravita-paper', 'astravita-flowers', 'astravita-woven', 'astravita-amber', 'astravita-aero', 'astravita-access', 'astravita-computer' ), ASTRAVITA_VERSION );
 	wp_enqueue_script( 'astravita-access', $uri . '/assets/js/access.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	wp_enqueue_style( 'astravita-bar', $uri . '/assets/css/bar.css', array( 'astravita-skin', 'astravita-paper', 'astravita-flowers' ), ASTRAVITA_VERSION ); // The menu in every look.
 	wp_enqueue_style( 'astravita-finish', $uri . '/assets/css/finish.css', array( 'astravita-fx', 'astravita-bar' ), ASTRAVITA_VERSION ); // Type, cards, the old Elementor pages and motion, in every look.
+	wp_enqueue_style( 'astravita-buttons', $uri . '/assets/css/buttons.css', array( 'astravita-finish' ), ASTRAVITA_VERSION ); // Every look has its own buttons.
 	wp_enqueue_script( 'astravita-looks', $uri . '/assets/js/looks.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );
@@ -151,6 +158,10 @@ function astravita_look_switch() {
 		'woven'   => '✚',
 		'amber'   => '≈',
 		'aero'    => '◉',
+		'terminal' => '>_',
+		'matrix'  => '▚',
+		'linux'   => '▣',
+		'windows' => '⊞',
 		'minimal' => '○',
 		'access'  => 'Aa',
 	);

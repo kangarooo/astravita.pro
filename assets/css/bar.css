@@ -12,10 +12,14 @@ html[data-look=amber] #avtp-bar{--avtp-ink:rgb(255,248,232);--avtp-panel:rgb(255
 html[data-look=aero] #avtp-bar{--avtp-ink:rgba(250,254,255,0.93);--avtp-panel:rgba(250,254,255,0.93);--avtp-card:rgb(255,255,255);--avtp-text:rgb(10,44,69);--avtp-muted:rgb(43,77,99);--avtp-gold:rgb(29,92,18);--avtp-red:rgb(8,79,134);--avtp-line:rgba(9,82,130,0.22);--avtp-line-2:rgba(9,82,130,0.42);--avtp-fill:rgba(9,82,130,0.1);--avtp-fill-2:rgba(9,82,130,0.22);background:var(--avtp-ink);color:var(--avtp-text)}
 html[data-look=minimal] #avtp-bar{--avtp-ink:rgb(255,255,255);--avtp-panel:rgb(255,255,255);--avtp-card:rgb(255,255,255);--avtp-text:rgb(17,17,17);--avtp-muted:rgb(85,85,85);--avtp-gold:rgb(17,17,17);--avtp-red:rgb(17,17,17);--avtp-line:rgb(220,220,220);--avtp-line-2:#111;--avtp-fill:#f1f1f1;--avtp-fill-2:#e2e2e2;background:var(--avtp-ink);color:var(--avtp-text)}
 html[data-look=access] #avtp-bar{--avtp-ink:rgb(255,255,255);--avtp-panel:rgb(255,255,255);--avtp-card:rgb(255,255,255);--avtp-text:rgb(17,17,17);--avtp-muted:rgb(46,46,46);--avtp-gold:rgb(11,58,148);--avtp-red:rgb(11,58,148);--avtp-line:rgb(90,90,90);--avtp-line-2:rgb(43,43,43);--avtp-fill:rgb(227,235,251);--avtp-fill-2:rgb(227,235,251);background:var(--avtp-ink);color:var(--avtp-text)}
-html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar :is(.avtp-brand,h2,h3,.avs-hint),
-html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar :is(a,button,b,strong):not(.avtp-btn--gold,.avtp-btn--gold *,.avtp-badge,.avtp-star,.avtp-pin,.avtp-tick,.avtp-pill *){color:var(--avtp-text)}
-html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar .avtp-nav a.is-active{color:var(--avtp-red)}
-html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access]) #avtp-bar .avtp-tip{background:var(--avtp-text);color:var(--avtp-panel)}
+html[data-look=terminal] #avtp-bar{--avtp-ink:#15110a;--avtp-panel:#15110a;--avtp-card:#1d170d;--avtp-text:#ffcb6b;--avtp-muted:#d0a050;--avtp-gold:#ffb000;--avtp-red:#ffb000;--avtp-line:#5a431a;--avtp-line-2:#a87c2c;--avtp-fill:#2b210f;--avtp-fill-2:#3d2f15;background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=matrix] #avtp-bar{--avtp-ink:#010d07;--avtp-panel:#010d07;--avtp-card:#02160c;--avtp-text:#b9ffce;--avtp-muted:#7fdc9d;--avtp-gold:#3dff7c;--avtp-red:#3dff7c;--avtp-line:#0f5a2c;--avtp-line-2:#1fa354;--avtp-fill:#05260f;--avtp-fill-2:#0a3d1b;background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=linux] #avtp-bar{--avtp-ink:#1d1a20;--avtp-panel:#1d1a20;--avtp-card:#2e2b32;--avtp-text:#fbf9fa;--avtp-muted:#d3ccd6;--avtp-gold:#ffc06b;--avtp-red:#ff9a6b;--avtp-line:#3e3a44;--avtp-line-2:#6a6472;--avtp-fill:#3a363f;--avtp-fill-2:#4f4a56;background:var(--avtp-ink);color:var(--avtp-text)}
+html[data-look=windows] #avtp-bar{--avtp-ink:#c0c0c0;--avtp-panel:#c0c0c0;--avtp-card:#fff;--avtp-text:#000;--avtp-muted:#262626;--avtp-gold:#000080;--avtp-red:#000080;--avtp-line:#808080;--avtp-line-2:#404040;--avtp-fill:#d4d4d4;--avtp-fill-2:#e4e4e4;background:var(--avtp-ink);color:var(--avtp-text)}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access],[data-look=terminal],[data-look=matrix],[data-look=linux],[data-look=windows]) #avtp-bar :is(.avtp-brand,h2,h3,.avs-hint),
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access],[data-look=terminal],[data-look=matrix],[data-look=linux],[data-look=windows]) #avtp-bar :is(a,button,b,strong):not(.avtp-btn--gold,.avtp-btn--gold *,.avtp-badge,.avtp-star,.avtp-pin,.avtp-tick,.avtp-pill *){color:var(--avtp-text)}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access],[data-look=terminal],[data-look=matrix],[data-look=linux],[data-look=windows]) #avtp-bar .avtp-nav a.is-active{color:var(--avtp-red)}
+html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber],[data-look=aero],[data-look=minimal],[data-look=access],[data-look=terminal],[data-look=matrix],[data-look=linux],[data-look=windows]) #avtp-bar .avtp-tip{background:var(--avtp-text);color:var(--avtp-panel)}
 
 /* The edge of the bar: what each look is made of */
 html:is([data-look=paper],[data-look=flowers],[data-look=woven],[data-look=amber]) #avtp-bar{border-bottom-color:transparent}
@@ -77,3 +81,31 @@ html[data-look=access] #avtp-bar :is(.avtp-round,.avtp-search,.avtp-btn,.avtp-ch
 html[data-look=access] #avtp-bar .avtp-place{font-size:17px}
 html[data-look=access] #avtp-bar .avtp-rail--right .avtp-place{font-size:13px}
 html[data-look=access] #avtp-bar .avtp-place[aria-current]{outline:3px solid var(--avtp-red);outline-offset:-3px}
+
+/* Terminal and Matrix: one typeface, straight edges, the chosen place in reverse */
+html:is([data-look=terminal],[data-look=matrix]) #avtp-bar{font-family:"JetBrains Mono","Cascadia Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color-scheme:dark}
+html:is([data-look=terminal],[data-look=matrix],[data-look=windows]) #avtp-bar :is(.avtp-round,.avtp-search,.avtp-btn,.avtp-chip,.avtp-find,.avtp-place,.avtp-row,.avtp-sec,.avtp-menu,.avtp-panel,.avtp-all,.avtp-ico,.avtp-tile,.avtp-pop,.avtp-tip){border-radius:0}
+html:is([data-look=terminal],[data-look=matrix]) #avtp-bar :is(.avtp-search,.avtp-find,.avtp-chip,.avtp-btn:not(.avtp-btn--gold)){background:none;box-shadow:inset 0 0 0 1px var(--avtp-line-2)}
+html:is([data-look=terminal],[data-look=matrix]) #avtp-bar .avtp-place .avtp-tile,html:is([data-look=terminal],[data-look=matrix]) #avtp-bar .avtp-ico{background:none;color:var(--avtp-gold)}
+html:is([data-look=terminal],[data-look=matrix]) #avtp-bar .avtp-place[aria-current]{background:var(--avtp-gold)}
+html:is([data-look=terminal],[data-look=matrix]) #avtp-bar .avtp-place[aria-current] :is(span,span *){color:#120d02}
+html[data-look=matrix] #avtp-bar{border-bottom-color:#1fa354}
+
+/* Linux desktop: a dark panel, a dock with an orange light beside the open place */
+html[data-look=linux] #avtp-bar{font-family:"Ubuntu","Cantarell","Manrope",system-ui,sans-serif;color-scheme:dark}
+html[data-look=linux] #avtp-bar .avtp-place .avtp-tile{border-radius:13px}
+html[data-look=linux] #avtp-bar .avtp-place[aria-current]{background:#3a363f;box-shadow:inset 3px 0 #ff7a45}
+html[data-look=linux] #avtp-bar .avtp-foot .avtp-place[aria-current]{box-shadow:inset 0 3px #ff7a45}
+
+/* Classic Windows: the taskbar, its buttons stand out and the open one is pressed in */
+html[data-look=windows] #avtp-bar{font-family:"MS Sans Serif","Microsoft Sans Serif",Tahoma,"DejaVu Sans",Verdana,sans-serif;box-shadow:inset 0 1px #fff,inset 0 -1px #808080;border-bottom-color:#0a0a0a}
+html[data-look=windows] #avtp-bar :is(.avtp-round,.avtp-btn:not(.avtp-btn--gold),.avtp-chip){background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+html[data-look=windows] #avtp-bar :is(.avtp-round,.avtp-btn:not(.avtp-btn--gold),.avtp-chip):active{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+html[data-look=windows] #avtp-bar :is(.avtp-search,.avtp-find){background:#fff;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+html[data-look=windows] #avtp-bar :is(.avtp-menu,.avtp-pop){box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+html[data-look=windows] #avtp-bar .avtp-place[aria-current]{background:#e4e4e4;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+html[data-look=windows] #avtp-bar .avtp-btn--gold{background:#000080;color:#fff}
+html[data-look=windows] #avtp-bar{--text:#000}
+html:is([data-look=terminal],[data-look=matrix],[data-look=linux],[data-look=windows]) #avtp-bar .avtp-star{color:var(--avtp-gold)!important}
+html[data-look=windows] #avtp-bar .avtp-place .avtp-tile{background:none;color:#000080}
+html[data-look=windows] #avtp-bar .avtp-place .avtp-tile svg{color:#000080}
