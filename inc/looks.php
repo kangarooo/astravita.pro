@@ -138,6 +138,7 @@ function astravita_look_assets() {
 	wp_enqueue_style( 'astravita-bar', $uri . '/assets/css/bar.css', array( 'astravita-skin', 'astravita-paper', 'astravita-flowers' ), ASTRAVITA_VERSION ); // The menu in every look.
 	wp_enqueue_style( 'astravita-finish', $uri . '/assets/css/finish.css', array( 'astravita-fx', 'astravita-bar' ), ASTRAVITA_VERSION ); // Type, cards, the old Elementor pages and motion, in every look.
 	wp_enqueue_style( 'astravita-buttons', $uri . '/assets/css/buttons.css', array( 'astravita-finish' ), ASTRAVITA_VERSION ); // Every look has its own buttons.
+	wp_enqueue_style( 'astravita-scenes', $uri . '/assets/css/scenes.css', array( 'astravita-buttons' ), ASTRAVITA_VERSION ); // … and its own way to build the part under the first screen.
 	wp_enqueue_script( 'astravita-looks', $uri . '/assets/js/looks.js', array(), ASTRAVITA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'astravita_look_assets', 30 );

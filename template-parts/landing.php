@@ -183,7 +183,7 @@ $astravita_signup   = isset( $args['signup'] ) ? $args['signup'] : '';
 				<p class="lead"><?php esc_html_e( 'Join as a volunteer, partner with a project, or get updates from the ecosystem. A real person reads every message.', 'astravita' ); ?></p>
 				<div class="btn-row" style="margin-top:28px">
 					<a class="btn magnetic" href="<?php echo esc_url( astravita_opt( 'astravita_cta_volunteer' ) ); ?>"><?php esc_html_e( 'Volunteer', 'astravita' ); ?> <span class="arrow">→</span></a>
-					<a class="btn btn--gold magnetic" href="<?php echo esc_url( astravita_opt( 'astravita_cta_partner' ) ); ?>"><?php esc_html_e( 'Partner with us', 'astravita' ); ?></a>
+					<a class="btn btn--ghost magnetic" href="<?php echo esc_url( astravita_opt( 'astravita_cta_partner' ) ); ?>"><?php esc_html_e( 'Partner with us', 'astravita' ); ?></a>
 				</div>
 				<?php do_action( 'astravita_title_end' ); // Invite and Share of AstraVita Spread. ?>
 

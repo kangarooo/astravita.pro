@@ -1,0 +1,57 @@
+/* The part under the first screen, built differently in each of the older looks (the first screen was different already).
+   Only the three boxes of "What is Astra Vita" change their shape; order and words stay. */
+@media (min-width:901px){
+	html:is([data-look=space],[data-look=amber],[data-look=paper]) body main #about .cards{margin-bottom:96px}
+	html:is([data-look=space],[data-look=amber],[data-look=paper]) body main #about .cards>.card{top:var(--drop,0)}
+}
+
+/* Space: three stars of one constellation, each at its own height, with its own light */
+html[data-look=space] body main #about{background:radial-gradient(56% 40% at 82% 56%,rgba(124,108,255,.17),transparent 70%),radial-gradient(44% 34% at 12% 62%,rgba(255,51,72,.12),transparent 70%)}
+html[data-look=space] body main .projects{background:radial-gradient(70% 34% at 50% 30%,rgba(64,92,220,.2),transparent 70%)}
+html[data-look=space] body main #about .cards>.card{--lit:#ff5a6c;border-color:color-mix(in srgb,var(--lit) 34%,transparent);background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--lit) 20%,transparent),transparent 62%),rgba(13,17,38,.82)}
+html[data-look=space] body main #about .cards>.card:nth-child(2){--lit:#f0c06a;--drop:44px}
+html[data-look=space] body main #about .cards>.card:nth-child(3){--lit:#8b9dff;--drop:16px}
+html[data-look=space] body main #about .cards>.card p{color:#c3c9e4}
+html[data-look=space] body main #about .icon-orb{background:color-mix(in srgb,var(--lit) 22%,transparent)}
+html[data-look=space] body main #about .icon-orb svg{stroke:var(--lit)}
+
+/* Paper: three sticky notes, each held by a piece of tape */
+html[data-look=paper] body main #about .cards>.card[data-sk][data-sk]{--note:255,233,120;background:linear-gradient(rgba(var(--note),.62),rgba(var(--note),.62)) 7px 7px/calc(100% - 14px) calc(100% - 14px) no-repeat,var(--sk-bg) 0 0/100% 100% no-repeat!important}
+html[data-look=paper] body main #about .cards>.card:nth-child(2)[data-sk]{--note:255,190,196;--drop:30px}
+html[data-look=paper] body main #about .cards>.card:nth-child(3)[data-sk]{--note:176,217,245;--drop:8px}
+html[data-look=paper] body main #about .cards>.card::before{content:"";display:block!important;position:absolute;left:50%;top:-13px;width:96px;height:27px;margin:0 0 0 -48px;border:0;border-radius:0;opacity:1;background:rgba(226,205,150,.78)!important;transform:rotate(-3deg);clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
+html[data-look=paper] body main #about .cards>.card:nth-child(2)::before{transform:rotate(4deg)}
+
+/* Flowers: three petals, and the meadow they fell on */
+html[data-look=flowers] body main #about{padding-bottom:210px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='150' fill='none' stroke-linecap='round'%3E%3Cg stroke='%2369a86a' stroke-width='3'%3E%3Cpath d='M30 150Q34 110 26 78M92 150Q88 118 98 96M150 150Q156 96 146 52M214 150Q208 120 218 92M276 150Q282 104 272 70M338 150Q334 122 344 100M394 150Q400 112 390 84'/%3E%3Cpath d='M10 150Q12 130 4 112M58 150Q60 126 70 112M120 150Q118 128 110 118M182 150Q184 124 194 108M244 150Q242 130 234 116M306 150Q310 126 318 114M366 150Q364 132 358 120' stroke='%238fc48c'/%3E%3C/g%3E%3Cpath d='M0 148Q105 143 210 148T420 148' stroke='%238fc48c' stroke-width='4'/%3E%3Cg fill='%23dc2a31'%3E%3Cpath d='M128 46q-4-24 18-20 22-4 18 20-8 14-18 12-10 2-18-12zM258 64q-4-20 14-17 18-3 14 17-6 12-14 10-8 2-14-10z'/%3E%3C/g%3E%3Cg fill='%23281018'%3E%3Ccircle cx='146' cy='44' r='5'/%3E%3Ccircle cx='272' cy='62' r='4'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='7'%3E%3Cpath d='M26 62v28M12 76h28M16 66l20 20M36 66L16 86M218 78v26M205 91h26M209 82l18 18M227 82l-18 18'/%3E%3C/g%3E%3Cg fill='%23f0a92c'%3E%3Ccircle cx='26' cy='76' r='6'/%3E%3Ccircle cx='218' cy='91' r='5.500'/%3E%3C/g%3E%3Cg stroke='%234a74d6' stroke-width='5'%3E%3Cpath d='M98 96l-10-12M98 96l-3-16M98 96l6-15M98 96l12-10M344 100l-10-12M344 100l-3-16M344 100l6-15M344 100l12-10M390 84l-10-12M390 84l-3-16M390 84l6-15M390 84l12-10'/%3E%3C/g%3E%3C/svg%3E") 50% 100%/420px 150px repeat-x!important}
+html[data-look=flowers] body main #about .cards{gap:14px}
+html[data-look=flowers] body main #about .cards>.card{border:0!important;background:#fde4e6!important;padding:38px 34px 40px;border-radius:30px 30px 110px 30px!important}
+html[data-look=flowers] body main #about .cards>.card:nth-child(2){background:#fff0c2!important;border-radius:110px 110px 30px 30px!important;text-align:center}
+html[data-look=flowers] body main #about .cards>.card:nth-child(2) .icon-orb{margin-inline:auto}
+html[data-look=flowers] body main #about .cards>.card:nth-child(3){background:#dfe9fc!important;border-radius:30px 30px 30px 110px!important;text-align:right}
+html[data-look=flowers] body main #about .cards>.card:nth-child(3) .icon-orb{margin-left:auto}
+html[data-look=flowers] body main #about .cards>.card p{color:#3d5647!important}
+
+/* Woven: no boxes, one band between two belts */
+html[data-look=woven] body main #about .cards{gap:0;padding:42px 0;background:url(../img/josta.svg) 0 0/auto 34px repeat-x,url(../img/josta.svg) 0 100%/auto 34px repeat-x!important}
+html[data-look=woven] body main #about .cards>.card{border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;padding:40px 36px!important;background:#fbf8f1!important}
+html[data-look=woven] body main #about .cards>.card:nth-child(2){background:#a3182b!important}
+html[data-look=woven] body main #about .cards>.card:nth-child(2) :is(h3,p){color:#fff!important}
+html[data-look=woven] body main #about .cards>.card:nth-child(2) .icon-orb{background:#fbf8f1!important}
+html[data-look=woven] body main #about .cards>.card::before,html[data-look=woven] body main #about .cards>.card::after{display:none!important}
+
+/* Amber: steps down to the shore; the first is amber itself, the last already wet */
+html[data-look=amber] body main #about{padding-bottom:190px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='130'%3E%3Cpath d='M0 46Q75 20 150 46T300 46T450 46T600 46V100Q525 122 450 100T300 100T150 100T0 100Z' fill='%2392cbc0'/%3E%3Cpath d='M0 46Q75 20 150 46T300 46T450 46T600 46V74Q525 96 450 74T300 74T150 74T0 74Z' fill='%23bfe0d4'/%3E%3Cpath d='M0 46Q75 20 150 46T300 46T450 46T600 46' fill='none' stroke='%23fffaf0' stroke-width='5'/%3E%3Cpath d='M600 100Q525 122 450 100T300 100T150 100T0 100' fill='none' stroke='%23fffaf0' stroke-width='4'/%3E%3C/svg%3E") 50% 100%/600px 130px repeat-x!important}
+html[data-look=amber] body main #about .cards>.card:nth-child(1){border:0!important;background:radial-gradient(90% 70% at 24% 8%,#ffe3a0,transparent 62%),linear-gradient(160deg,#f6bd55,#e79a2b)!important;box-shadow:inset 0 2px 0 rgba(255,250,230,.8),inset 0 -14px 26px -14px rgba(140,62,4,.55),0 22px 34px -24px rgba(92,46,8,.9)!important}
+html[data-look=amber] body main #about .cards>.card:nth-child(1) :is(h3,p){color:#321703!important}
+html[data-look=amber] body main #about .cards>.card:nth-child(2){--drop:26px}
+html[data-look=amber] body main #about .cards>.card:nth-child(3){--drop:52px;background:#e3f2ea!important}
+
+/* Minimal and Accessible: one shape for every button, and a label that fits */
+html[data-look=minimal] #avtp-bar .avtp-btn{border-radius:0}
+html[data-look=minimal] body .hero-signup :is(button[type=submit],input[type=submit]){border-radius:0!important}
+@media (max-width:1560px){html[data-look=access] #avtp-bar .avtp-side>.avtp-search .avs-hint{display:none}}
+@media (max-width:900px){
+	html[data-look=flowers] body main #about .cards>.card{border-radius:30px 30px 80px 30px!important;text-align:left!important}
+	html[data-look=flowers] body main #about .cards>.card .icon-orb{margin-inline:0!important}
+}
